@@ -31,6 +31,7 @@ export default async function EditCheckinPage({ params }: { params: Promise<{ id
       <Form
         action={updateCheckin}
         submit="Guardar cambios"
+        event="checkin_updated"
         className="card form"
         mailTo={client.active ? client.email : null}
         ask={
