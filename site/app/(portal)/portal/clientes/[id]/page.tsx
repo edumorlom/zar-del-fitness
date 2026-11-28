@@ -248,6 +248,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
                             button="icon-btn icon-btn--sm icon-btn--danger"
                             label={`Borrar la evaluación del ${shortDate(c.date)}`}
                             className="inline-form"
+                            event="checkin_deleted"
                             confirm={{ title: "¿Borrar", accent: "la evaluación?", text: `La del ${shortDate(c.date)}. No se puede deshacer.`, yes: "Borrar" }}
                           >
                             <input type="hidden" name="id" value={c.id} />
@@ -304,6 +305,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             action={deleteClient}
             submit="Borrar cliente"
             button="btn btn--sm btn--danger"
+            event="client_deleted"
             className="card danger"
             confirm={{
               title: "¿Borrar",
