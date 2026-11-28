@@ -77,8 +77,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
             {children}
           </MotionProvider>
           <Analytics />
-          <DiguiChat />
         </SiteSession>
+        <DiguiChat />
       </body>
     </html>
   );

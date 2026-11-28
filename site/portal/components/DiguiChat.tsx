@@ -1,40 +1,32 @@
+import { cookies, headers } from "next/headers";
 import Script from "next/script";
-import { DIGUI_RECEPTIONIST, signVisitor } from "~/lib/digui";
-import { DiguiIdentify, DiguiVisitor } from "./DiguiIdentify";
+import { getViewer } from "~/lib/auth";
+import { hasClerkSession } from "~/lib/digui-cookie";
+import { CHAT_HOST, CHAT_PASS_PATH, DIGUI_RECEPTIONIST, signVisitor } from "~/lib/digui";
+import { requestHost } from "~/lib/host";
+import { DiguiIdentify } from "./DiguiIdentify";
 
-const CHAT_JS = "https://digui.ai/chat.js";
-
-/**
- * El chat de Digui, en toda la web. Con customerId, en el portal con la sesión iniciada (Shell y AdminShell): su id en
- * users (cliente, coach o admin) va firmado, así el primer chat (y una llamada desde él) sabe quién es. Sin
- * DIGUI_SIGNING_SECRET, anónimo también ahí.
- * Sin customerId, en el sitio (components/RootShell.tsx) y en el portal sin sesión (ingresar y sin-acceso, con forget),
- * cargado al terminar la página (lazyOnload, como Analytics.tsx). El sitio pasa el id firmado que el portal dejó en este
- * navegador (DiguiVisitor); el portal sin sesión lo borra.
- * Del sitio al portal la página se recarga entera (otro layout raíz): chat.js arranca de nuevo con lo de cada lado.
- */
-export function DiguiChat({ customerId, forget }: { customerId?: number; forget?: boolean }) {
+/** Cada layout raíz instala el mismo chat. La cuenta siempre sale de la sesión verificada en el servidor. */
+export async function DiguiChat() {
+  if (requestHost(await headers()) !== CHAT_HOST) return null;
   const secret = process.env.DIGUI_SIGNING_SECRET;
-  if (customerId === undefined || !secret)
-    return (
-      <>
-        <Script src={CHAT_JS} data-receptionist={DIGUI_RECEPTIONIST} strategy="lazyOnload" />
-        <DiguiVisitor forget={forget} />
-      </>
-    );
-  const params = { customer_id: String(customerId) };
-  const signed = signVisitor(secret, DIGUI_RECEPTIONIST, params);
+  const session = hasClerkSession((await cookies()).getAll());
+  const viewer = session && secret ? await getViewer().catch(() => null) : null;
+  const params = viewer && viewer !== "unregistered" ? { customer_id: String(viewer.id) } : undefined;
+  const signed = params && secret ? signVisitor(secret, DIGUI_RECEPTIONIST, params) : undefined;
   return (
     <>
       <Script
-        src={CHAT_JS}
+        src="https://digui.ai/chat.js"
         data-receptionist={DIGUI_RECEPTIONIST}
-        data-params={JSON.stringify(params)}
-        data-exp={String(signed.exp)}
-        data-signature={signed.signature}
-        strategy="afterInteractive"
+        data-params={params && JSON.stringify(params)}
+        data-exp={signed && String(signed.exp)}
+        data-signature={signed?.signature}
+        data-pass-url={CHAT_PASS_PATH}
+        async
+        strategy={signed ? "afterInteractive" : "lazyOnload"}
       />
-      <DiguiIdentify params={params} {...signed} />
+      <DiguiIdentify customerId={params?.customer_id} exp={signed?.exp} signature={signed?.signature} />
     </>
   );
 }

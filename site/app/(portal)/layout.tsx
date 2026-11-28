@@ -11,6 +11,7 @@ import { fonts } from "@/components/RootShell";
 import { Sparkles } from "@/components/Sparkles";
 import { content, portalUrl, siteUrl } from "@/lib/content";
 import { locales, pick } from "@/lib/i18n";
+import { DiguiChat } from "~/components/DiguiChat";
 import { getLang } from "~/lib/lang";
 
 export const generateMetadata = async (): Promise<Metadata> => ({
@@ -100,6 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* Lo mismo que el sitio: el scroll suave, el cursor dorado y la barra de progreso arriba */}
           <MotionProvider labels={{ video: content(lang).t.video }}>{children}</MotionProvider>
         </ClerkProvider>
+        <DiguiChat />
       </body>
     </html>
   );

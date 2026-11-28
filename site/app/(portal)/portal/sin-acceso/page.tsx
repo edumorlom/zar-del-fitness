@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { whatsapp } from "@/lib/content";
 import { pick } from "@/lib/i18n";
-import { DiguiChat } from "~/components/DiguiChat";
 import { LoginBackdrop } from "~/components/LoginBackdrop";
 import { SIGN_OUT, SignOut } from "~/components/Shell";
 import { SiteHeader } from "~/components/SiteHeader";
@@ -54,7 +53,6 @@ export default async function NoAccessPage() {
         </div>
       </div>
     </main>
-    <DiguiChat forget />
     </>
   );
 }

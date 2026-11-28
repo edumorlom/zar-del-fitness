@@ -1,7 +1,6 @@
 import { SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { DiguiChat } from "~/components/DiguiChat";
 import { LoginBackdrop } from "~/components/LoginBackdrop";
 import { SiteHeader } from "~/components/SiteHeader";
 import { Title } from "~/components/Title";
@@ -68,7 +67,6 @@ export default async function LoginPage() {
       </p>
 
     </main>
-    <DiguiChat forget />
     </>
   );
 }

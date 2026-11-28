@@ -1,6 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 import { siteUrl } from "@/lib/content";
+import { hasClerkSession } from "~/lib/digui-cookie";
+import { CHAT_HOST, CHAT_PASS_PATH, CHAT_SESSION, newChatSession, SESSION_SECONDS, validChatSession } from "~/lib/digui";
 import { isLocalhost, requestHost } from "~/lib/host";
 
 // Un solo servidor para el sitio y el portal:
@@ -107,17 +109,35 @@ async function site(req: NextRequest) {
   return NextResponse.next();
 }
 
-export default function proxy(req: NextRequest, event: NextFetchEvent) {
+const publicClerk = clerkMiddleware((_auth, req) => site(req));
+
+async function dispatch(req: NextRequest, event: NextFetchEvent) {
   const { pathname, search } = req.nextUrl;
   // Antes que todo: la misma URL sin los caracteres invisibles, que después pasa por las demás reglas.
   const visible = withoutInvisible(pathname);
   if (visible !== null) return NextResponse.redirect(new URL(visible + search, localOrigin(req) ?? siteUrl), 301);
-  if (!PORTAL.test(pathname)) return site(req);
+  if (pathname === CHAT_PASS_PATH) return NextResponse.next();
+  if (!PORTAL.test(pathname)) {
+    return hasClerkSession(req.cookies.getAll()) ? publicClerk(req, event) : site(req);
+  }
   if (NO_SESSION.test(pathname)) return NextResponse.next();
-  // El portal también, en el dominio del sitio: la sesión de Clerk y la cookie del chat de Digui (portal/lib/digui-cookie.ts)
-  // son de un dominio, y el sitio no vería las del .com.
+  // El portal comparte con el sitio el dominio de las cookies de sesión.
   if (isAlias(req)) return NextResponse.redirect(new URL(pathname + search, siteUrl), 308);
   return clerk(req, event);
+}
+
+export default async function proxy(req: NextRequest, event: NextFetchEvent) {
+  const response = await dispatch(req, event);
+  const secret = process.env.DIGUI_SIGNING_SECRET;
+  const document = req.headers.get("sec-fetch-dest") === "document" ||
+    (!req.headers.has("sec-fetch-dest") && req.headers.get("accept")?.includes("text/html"));
+  if (secret && document && req.method === "GET" && requestHost(req.headers) === CHAT_HOST &&
+      response instanceof Response && response.status === 200 && !validChatSession(secret, req.cookies.get(CHAT_SESSION)?.value)) {
+    const session = newChatSession(secret);
+    response.headers.append("Set-Cookie", `${CHAT_SESSION}=${session}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_SECONDS}`);
+    response.headers.set("Cache-Control", "private, no-store");
+  }
+  return response;
 }
 
 export const config = {

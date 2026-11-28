@@ -147,9 +147,9 @@ SSL "Full", delante de Railway:
 - Las variables (`.env.local` para `npm run dev`; en producción, las del servicio en Railway):
   `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, `ADMIN_EMAIL` (el primer admin) y las del
   bucket (`BUCKET_ENDPOINT`, `BUCKET_NAME`, `BUCKET_ACCESS_KEY_ID`, `BUCKET_SECRET_ACCESS_KEY`). `DIGUI_SIGNING_SECRET`
-  (el secreto de firma de la cuenta de Digui): con ella, el chat de Digui sabe quién entró (cliente, coach o admin)
-  (`portal/components/DiguiChat.tsx`), en el portal y también en el sitio, con una cookie que deja el portal
-  (`portal/lib/digui-cookie.ts`; se borra al cerrar la sesión); sin ella, el chat es anónimo.
+  es el secreto de la cuenta de Digui. En `/digui/chat-pass` el servidor verifica la sesión de navegación y pide
+  el pase para `zardelfitness.com.ar`. Un visitante puede chatear sin cuenta. Si inició sesión en el portal,
+  `portal/components/DiguiChat.tsx` también firma su ID de cliente por una hora. La clave queda en el servidor.
   `MP_ACCESS_TOKEN`: el access token de producción de la cuenta de Mercado Pago del Zar (Tus integraciones → la
   aplicación → Credenciales de producción); sin él, el botón de pagar no aparece y los pagos se cargan en el local. Los
   avisos no se configuran en el panel de Mercado Pago: cada pago lleva su `notification_url`.

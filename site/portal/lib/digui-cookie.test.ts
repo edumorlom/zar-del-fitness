@@ -1,10 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FORGET_VISITOR, readVisitor, signedIn, visitorCookie } from "./digui-cookie.ts";
-
-test("borrar: la misma cookie, vencida", () => {
-  assert.equal(FORGET_VISITOR, "digui_visitor=; path=/; max-age=0");
-});
+import { hasClerkSession, signedIn } from "./digui-cookie.ts";
 
 test("con sesión sólo si Clerk tiene un __client_uat que no es 0", () => {
   assert.equal(signedIn("a=1; __client_uat=1762530000"), true);
@@ -14,16 +10,9 @@ test("con sesión sólo si Clerk tiene un __client_uat que no es 0", () => {
   assert.equal(signedIn(""), false);
 });
 
-test("lo que guarda visitorCookie se lee igual entre otras cookies", () => {
-  const cookie = visitorCookie("42", 1800003600, "ab12", 1800000000);
-  assert.equal(cookie, "digui_visitor=42.1800003600.ab12; path=/; max-age=3600; samesite=lax");
-  const jar = `__client_uat=1; ${cookie.split(";")[0]}; otra=x`;
-  assert.deepEqual(readVisitor(jar), { params: { customer_id: "42" }, exp: 1800003600, signature: "ab12" });
-});
-
-test("sin cookie, borrada o con otra forma: null", () => {
-  assert.equal(readVisitor("a=1"), null);
-  assert.equal(readVisitor(FORGET_VISITOR.split(";")[0]), null);
-  assert.equal(readVisitor("digui_visitor=42.x.ab12"), null);
-  assert.equal(readVisitor("xdigui_visitor=42.1.ab12"), null);
+test("reconoce la cookie de sesión que luego verificará Clerk", () => {
+  assert.ok(hasClerkSession([{ name: "__session", value: "jwt" }]));
+  assert.ok(hasClerkSession([{ name: "__session_dev", value: "jwt" }]));
+  assert.equal(hasClerkSession([{ name: "__client_uat", value: "1" }]), false);
+  assert.equal(hasClerkSession([{ name: "__session", value: "" }]), false);
 });

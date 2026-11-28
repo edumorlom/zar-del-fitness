@@ -5,7 +5,6 @@ import type { Viewer } from "~/lib/auth";
 import { getLang } from "~/lib/lang";
 import { content } from "@/lib/content";
 import { pick } from "@/lib/i18n";
-import { DiguiChat } from "./DiguiChat";
 import { PostHogIdentify, PostHogSignOut } from "./DiguiIdentify";
 import { SiteHeader } from "./SiteHeader";
 
@@ -43,7 +42,6 @@ export async function Shell({ viewer, children }: { viewer: Viewer; children: Re
           <a href={pages.terminos}>{t.legal.terminos}</a>
         </nav>
       </main>
-      <DiguiChat customerId={viewer.id} />
       {/* Último: conecta las animaciones data-* una vez montado todo el contenido */}
       <Reveals />
     </>
