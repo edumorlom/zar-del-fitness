@@ -29,6 +29,8 @@ jobs:
       # sólo al correr. Es pública: puede ser una variable (vars) o un secret. Las demás (CLERK_SECRET_KEY,
       # DATABASE_URL, el bucket) viven sólo en las variables del servicio en Railway.
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+      NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN || secrets.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
+      NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST || secrets.NEXT_PUBLIC_POSTHOG_HOST }}
       # El servicio de Railway que sirve los dos dominios, si no se llama "portal".
       RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE || 'portal' }}
     defaults:

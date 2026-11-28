@@ -2,20 +2,19 @@ import posthog from "posthog-js";
 
 const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
+const isPortal = /^\/(?:portal|archivos)(?:\/|$)/.test(window.location.pathname);
 
-if (token && host) {
+// Los eventos explícitos del portal requieren que también se configure el host.
+if (token && (host || !isPortal)) {
   posthog.init(token, {
-    api_host: host,
+    api_host: host || "https://us.i.posthog.com",
     defaults: "2026-08-30",
+    capture_pageview: isPortal ? false : "history_change",
+    capture_pageleave: !isPortal,
+    autocapture: false,
+    disable_session_recording: true,
+    person_profiles: "identified_only",
     capture_exceptions: true,
     debug: process.env.NODE_ENV === "development",
   });
-} else if (process.env.NODE_ENV === "development") {
-  const missingVariable = token
-    ? "NEXT_PUBLIC_POSTHOG_HOST"
-    : "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN";
-
-  throw new Error(
-    `${missingVariable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missingVariable} is configured`,
-  );
 }

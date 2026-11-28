@@ -170,6 +170,9 @@ imagen con lo que ya se construyó en GitHub (con la historia de git, para las f
 Bing de las páginas que cambiaron (`scripts/indexnow.mjs`).
 
 En GitHub hacen falta `RAILWAY_TOKEN` (secret) y `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` (variable o secret).
+Para activar las visitas de PostHog en el sitio público, configurá `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` como variable
+de Actions antes del build o en `site/.env.local` para probarlo en local. Usá el token público del proyecto de PostHog.
+El sitio usa PostHog US por defecto. `NEXT_PUBLIC_POSTHOG_HOST` también habilita los eventos explícitos del portal.
 
 ## Pendientes
 
