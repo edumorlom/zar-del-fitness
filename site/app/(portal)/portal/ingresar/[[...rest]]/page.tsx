@@ -1,7 +1,6 @@
 import { SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { LoginBackdrop } from "~/components/LoginBackdrop";
 import { SiteHeader } from "~/components/SiteHeader";
 import { Title } from "~/components/Title";
 import { getViewer } from "~/lib/auth";
@@ -31,42 +30,37 @@ export default async function LoginPage() {
   const { t, pages } = content(lang);
   return (
     <>
-    <SiteHeader login={{ label: tr("Iniciar sesión", "Sign in"), href: "/portal/ingresar" }} lang={lang} />
-    <main id="main" className="login">
-      <LoginBackdrop />
-
-      {/* El panel no se anima: el formulario de Clerk llega después (lo baja de Clerk) y moverlo o achicarlo mientras
-          tanto se veía a los saltos. Entran el título y el texto; el formulario, en su lugar ya reservado (.signin). */}
-      <div className="panel">
-        <p className="eyebrow intro">
-          <span className="dot" /> {tr("Mi progreso", "My progress")}
-        </p>
-        <Title as="h1" className="h2" intro plain={tr("Bienvenido", "Welcome")} accent={tr("de vuelta", "back")} />
-        <p className="panel__lead intro">{tr("Entrá con Google o con tu correo.", "Sign in with Google or your email.")}</p>
-        <div className="signin">
-          <SignIn routing="path" path="/portal/ingresar" withSignUp fallbackRedirectUrl="/portal" signUpFallbackRedirectUrl="/portal" />
+      <SiteHeader login={{ label: tr("Iniciar sesión", "Sign in"), href: "/portal/ingresar" }} lang={lang} />
+      <main id="main" className="login login--welcome">
+        <div className="panel">
+          <p className="eyebrow intro">
+            <span className="dot" /> {tr("Mi progreso", "My progress")}
+          </p>
+          <Title as="h1" className="h2" intro plain={tr("Bienvenido", "Welcome")} accent={tr("de vuelta", "back")} />
+          <p className="panel__lead intro">{tr("Entrá con Google o con tu correo.", "Sign in with Google or your email.")}</p>
+          <div className="signin">
+            <SignIn routing="path" path="/portal/ingresar" withSignUp fallbackRedirectUrl="/portal" signUpFallbackRedirectUrl="/portal" />
+          </div>
+          {/* Antes de juntar datos, a la vista: quién los trata y para qué (art. 6 de la Ley 25.326). */}
+          <p className="panel__legal">
+            {tr("Tus datos se tratan según la ", "Your data is handled under our ")}
+            <a href={pages.privacidad}>{t.legal.privacidad}</a>
+            {tr(" y los ", " and ")}
+            <a href={pages.terminos}>{t.legal.terminos}</a>.
+          </p>
         </div>
-        {/* Antes de juntar datos, a la vista: quién los trata y para qué (art. 6 de la Ley 25.326). */}
-        <p className="panel__legal">
-          {tr("Tus datos se tratan según la ", "Your data is handled under our ")}
-          <a href={pages.privacidad}>{t.legal.privacidad}</a>
-          {tr(" y los ", " and ")}
-          <a href={pages.terminos}>{t.legal.terminos}</a>.
-        </p>
-      </div>
 
-      <p className="motto intro-lines">
-        <span className="ln">
-          <span>{tr("Nada se promete acá.", "Nothing is promised here.")}</span>
-        </span>{" "}
-        <span className="ln">
-          <span>
-            <em className="serif gold-text">{tr("Todo se entrena.", "Everything is earned.")}</em>
+        <p className="motto">
+          <span className="ln">
+            <span>{tr("Nada se promete acá.", "Nothing is promised here.")}</span>
+          </span>{" "}
+          <span className="ln">
+            <span>
+              <em className="serif gold-text">{tr("Todo se entrena.", "Everything is earned.")}</em>
+            </span>
           </span>
-        </span>
-      </p>
-
-    </main>
+        </p>
+      </main>
     </>
   );
 }

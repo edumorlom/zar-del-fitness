@@ -31,7 +31,7 @@ export default async function BroadcastPage() {
       <Form action={sendBroadcast} submit="Enviar correo" event="broadcast_sent" confirm={{
           title: "¿Enviar",
           accent: "el correo?",
-          text: "Les llega a todos los clientes elegidos, en los grupos y uno por uno. No se puede deshacer.",
+          text: "El correo llega a todos los destinatarios elegidos. No se puede deshacer.",
           yes: "Enviar",
         }} className="card form">
         <div className="fields">
@@ -83,7 +83,7 @@ export default async function BroadcastPage() {
               Clientes uno por uno
             </label>
             <ClientPicker id="broadcast-client" name="client" multiple options={clients.map((c) => ({ id: c.id, label: c.name }))} />
-            <span className="field__hint">Se suman a los grupos. A quien esté en más de uno le llega una sola vez.</span>
+            <span className="field__hint">Se suman a los grupos. Cada persona recibe un solo correo.</span>
           </div>
         </div>
       </Form>

@@ -102,7 +102,7 @@ export default async function ClientsPage({
         <Empty
           reveal
           title={filtered ? "No hay nadie con esos filtros" : inactive ? "No hay clientes dados de baja" : "Todavía no hay clientes"}
-          text={filtered ? "Probá con otros." : admin ? "Creá el primero con “Nuevo cliente”." : "El admin te los asigna desde su cuenta."}
+          text={filtered ? "Cambiá los filtros." : admin ? "Creá el primero con “Nuevo cliente”." : "El admin te asigna los clientes."}
         />
       ) : (
         <div className="card table-wrap" data-reveal>

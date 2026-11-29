@@ -51,7 +51,7 @@ export function Visit({ lang }: { lang: Lang }) {
           </ul>
 
           <div className={styles.ctas} data-reveal>
-            <a className="btn btn--gold" href={links.waPresencial} data-magnetic>
+            <a className="btn btn--gold" href={links.waPresencial}>
               <Icon name="wa" />
               <span>{v.boton}</span>
             </a>
@@ -78,7 +78,6 @@ export function Visit({ lang }: { lang: Lang }) {
             className={styles.mapLink}
             href={links.googleMaps}
             aria-label={fill(v.abrirMapa, { lugar: contact.gym })}
-            data-cursor={t.general.cursorMapa}
           />
         </div>
       </div>

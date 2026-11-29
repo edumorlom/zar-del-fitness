@@ -126,14 +126,14 @@
   font-variant-numeric: tabular-nums;
 }
 .cal__day[data-today="true"] .cal__n {
-  background: var(--grad-gold-flat);
+  background: var(--gold-light);
   color: var(--black);
   font-weight: 800;
 }
 .cal__item {
   overflow: hidden;
   padding: 3px 6px;
-  border-left: 2px solid var(--gold-bright);
+  border: 1px solid var(--line-gold);
   border-radius: 6px;
   background: var(--ink-2);
   color: var(--silver);
@@ -142,7 +142,7 @@
   white-space: nowrap;
 }
 .cal__item--requested {
-  border-left-color: #fab219;
+  border-color: var(--warning);
 }
 .cal__more {
   color: var(--muted);
@@ -159,7 +159,7 @@
   background: var(--gold-bright);
 }
 .cal__dot--requested {
-  background: #fab219;
+  background: var(--warning);
 }
 @media (max-width: 700px) {
   .cal__day {

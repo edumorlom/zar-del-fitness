@@ -41,7 +41,7 @@
   left: 0;
   width: 100%;
   height: 1px;
-  background: var(--grad-gold-flat);
+  background: var(--gold-light);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.7s var(--ease-out);

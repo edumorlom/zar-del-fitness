@@ -69,10 +69,6 @@ export function Footer({ lang }: { lang: Lang }) {
           {t.pie.arriba}
         </a>
       </div>
-
-      <div className={styles.mega} aria-hidden="true" data-reveal>
-        ZAR DEL FITNESS
-      </div>
     </footer>
   );
 }

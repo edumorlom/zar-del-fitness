@@ -10,9 +10,7 @@ export function Vip({ lang }: { lang: Lang }) {
       <div className={`container ${styles.grid}`}>
         <aside className={styles.aside}>
           <div className={styles.sticky}>
-            <p className="eyebrow" data-reveal>
-              <span className="num">05</span> {t.vip.antetitulo}
-            </p>
+
             <h2 className="h2" data-lines>
               <Lines lines={t.vip.titulo} />
             </h2>

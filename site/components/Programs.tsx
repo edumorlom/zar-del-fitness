@@ -1,7 +1,6 @@
 import { Icon } from "./Icon";
 import { ProgramArt } from "./ProgramArt";
 import { Lines } from "./Lines";
-import { TiltCard } from "./TiltCard";
 import { content } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import styles from "./Programs.module.css";
@@ -13,7 +12,7 @@ export function Programs({ lang }: { lang: Lang }) {
       <div className="container">
         <header className="section-head">
           <p className="eyebrow" data-reveal>
-            <span className="num">02</span> {t.programas.antetitulo}
+            {t.programas.antetitulo}
           </p>
           <h2 className="h2" data-lines>
             <Lines lines={t.programas.titulo} />
@@ -26,8 +25,7 @@ export function Programs({ lang }: { lang: Lang }) {
         <div className={styles.cards} data-reveal-stagger>
           {programs.map((p) => (
             <div key={p.title} className={styles.cell}>
-              <TiltCard className={`${styles.card} ${p.featured ? styles.featured : ""}`}>
-                <div className={styles.glow} aria-hidden="true" />
+              <article className={`${styles.card} ${p.featured ? styles.featured : ""}`}>
                 {p.featured && <span className={styles.ribbon}>{t.programas.destacado}</span>}
                 <div className={styles.media}>
                   <ProgramArt variant={p.art.variant} label={p.art.label} words={t.programas.arte} />
@@ -51,13 +49,13 @@ export function Programs({ lang }: { lang: Lang }) {
                     ))}
                   </ul>
                   <div className={styles.ctas}>
-                    <a className={`btn ${p.featured ? "btn--gold" : "btn--outline"}`} href={p.cta.href} data-magnetic={p.featured || undefined}>
+                    <a className={`btn ${p.featured ? "btn--gold" : "btn--outline"}`} href={p.cta.href}>
                       <span>{p.cta.label}</span>
                       <Icon name="arrow" />
                     </a>
                   </div>
                 </div>
-              </TiltCard>
+              </article>
             </div>
           ))}
         </div>

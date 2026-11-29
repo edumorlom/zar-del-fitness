@@ -30,8 +30,8 @@ function Move({ a, isAdmin }: { a: Appointment; isAdmin: boolean }) {
           <span className="field__label">Nuevo horario</span>
           <input name="start" type="datetime-local" required min={`${todayISO()}T00:00`} step={isAdmin ? 60 : SLOT_MINUTES * 60} defaultValue={toLocalInput(a.starts_at)} />
           <span className="field__hint">{isAdmin
-            ? "Elegí cualquier día y horario libre, en hora de Buenos Aires."
-            : `Sólo los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día, en el horario del gimnasio, a las y media o en punto.`}</span>
+            ? "Cualquier horario libre, en hora de Buenos Aires."
+            : `Viernes en horario del gimnasio, en punto o y media. Máximo ${MAX_DAILY_APPOINTMENTS} turnos por día.`}</span>
         </label>
       </Form>
     </details>
@@ -95,7 +95,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
 
   return (
     <AdminShell viewer={viewer}>
-      <PageHead title="Agenda" sub={`Los clientes pueden pedir turno para los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día. Los turnos confirmados van al Google Calendar del Zar.`} />
+      <PageHead title="Agenda" sub={`Los clientes eligen turnos para los viernes (hasta ${MAX_DAILY_APPOINTMENTS} por día). Al confirmar, se agrega al Google Calendar del Zar.`} />
 
       {status !== "connected" && (
         <Notice
@@ -103,7 +103,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
           text={
             status === "not-signed-in"
               ? `El Zar tiene que entrar al portal con ${CALENDAR_OWNER} y conectarlo acá. Mientras tanto se ofrecen los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día, y los turnos no van al calendario.`
-              : "Falta darle permiso al portal para ver lo ocupado y crear los turnos en su calendario."
+              : "Autorizá al portal a consultar horarios ocupados y crear turnos."
           }
           aside={viewer.email === CALENDAR_OWNER ? <ConnectCalendar scopes={CALENDAR_SCOPES} /> : undefined}
         />

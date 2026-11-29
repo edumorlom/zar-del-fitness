@@ -16,9 +16,9 @@
 .table th {
   border-top: 0;
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--label-size);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 .th-sort {
@@ -55,17 +55,17 @@ th[aria-sort] .th-sort {
   width: 100%;
   min-height: 48px;
   padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
   background: var(--ink-2);
   color: var(--white);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .search input {
   width: min(100%, 300px);
-  border-radius: 999px;
+  border-radius: var(--control-radius);
 }
 .search input::placeholder,
 .field input::placeholder {
@@ -74,9 +74,9 @@ th[aria-sort] .th-sort {
 .search input:focus,
 .field input:focus,
 .field select:focus {
-  border-color: var(--gold);
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(152, 136, 88, 0.18);
+  border-color: var(--gold-light);
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
 }
 /* Safari en el iPhone dibuja las fechas a su manera: más bajas que los otros campos, centradas y con un ancho propio que
    las saca de la tarjeta. Sin ese estilo toman el de los demás campos. */
@@ -103,11 +103,11 @@ th[aria-sort] .th-sort {
   margin-right: 12px;
   padding: 0 16px;
   border: 1px solid var(--line-gold);
-  border-radius: 999px;
+  border-radius: var(--control-radius);
   background: rgba(152, 136, 88, 0.12);
   color: var(--gold-light);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: var(--label-size);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -140,9 +140,9 @@ th[aria-sort] .th-sort {
 }
 .field__label {
   color: var(--silver);
-  font-size: 0.7rem;
+  font-size: var(--label-size);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 .field__hint {
@@ -173,7 +173,7 @@ th[aria-sort] .th-sort {
   font-weight: 600;
 }
 .form-msg--error {
-  color: #ff8a7a;
+  color: var(--danger);
 }
 button:disabled {
   opacity: 0.6;

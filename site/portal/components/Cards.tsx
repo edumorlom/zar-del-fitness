@@ -24,7 +24,7 @@ export function Kpi({
       <p className="label">{label}</p>
       <p className="kpi__sub">{sub}</p>
       <p className={money ? "kpi__big kpi__big--money" : "kpi__big"}>
-        {money ? value : <span data-count={value}>{value}</span>}
+        {value}
         {unit && <small>{unit}</small>}
         {of && <span className="muted kpi__of">{of}</span>}
       </p>

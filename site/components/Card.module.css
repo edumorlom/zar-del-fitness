@@ -4,17 +4,9 @@
   gap: 24px;
 }
 
-.card {
-  border-radius: var(--radius);
-  background: var(--ink);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
-}
-.card:hover {
-  border-color: var(--line-gold);
-  transform: translateY(-4px);
-}
+.card { min-width: 0; }
+.card:focus-within .title,
+.card:hover .title { text-decoration: underline; text-underline-offset: 0.13em; }
 
 .link {
   display: flex;
@@ -33,14 +25,15 @@
   transition: transform 0.8s var(--ease-out);
 }
 .card:hover .img img {
-  transform: scale(1.04);
+  transform: scale(1.015);
 }
 
 .body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 26px 28px;
+  padding: 16px 0 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .meta {

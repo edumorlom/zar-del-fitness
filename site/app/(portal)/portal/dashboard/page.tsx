@@ -54,7 +54,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
   return (
     <AdminShell viewer={viewer}>
-      <PageHead title="Dashboard" sub={`El seguimiento, al día de hoy · ${d.total} clientes activos en la selección`}>
+      <PageHead title="Dashboard" sub={`${d.total} clientes activos según los filtros`}>
         <Filters>
           {admin && <CoachSelect coaches={coaches} value={sp.coach} />}
           <PlanSelect value={plan} />
@@ -88,7 +88,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           unit="%"
           foot={`${d.improved} de ${d.comparable} con dos controles o más en el portal`}
         />
-        <Kpi label="Altas" sub="Clientes nuevos, últimos 30 días" value={d.newLast} foot={<Delta now={d.newLast} before={d.newPrev} />} />
+        <Kpi label="Altas" sub="Clientes nuevos en 30 días" value={d.newLast} foot={<Delta now={d.newLast} before={d.newPrev} />} />
         <Kpi
           label="Atrasados"
           sub={`Más de ${LATE_DAYS} días sin control`}

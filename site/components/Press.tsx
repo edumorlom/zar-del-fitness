@@ -11,14 +11,14 @@ export function Press({ lang }: { lang: Lang }) {
       <div className="container">
         <header className="section-head">
           <p className="eyebrow" data-reveal>
-            <span className="num">06</span> {t.trayectoria.antetitulo}
+            {t.trayectoria.antetitulo}
           </p>
           <h2 className="h2" data-lines>
             <Lines lines={t.trayectoria.titulo} />
           </h2>
         </header>
 
-        <PressList items={press} alt={t.trayectoria.imagen} />
+        <PressList items={press} />
       </div>
     </section>
   );

@@ -30,7 +30,7 @@ export default async function MyMeasuresPage() {
         <div className="block__head">
           <div>
             <Title plain={tr("Todas tus", "All your")} accent={tr("medidas", "measurements")} as="h1" />
-            <p className="sub">{tr("Cada evaluación, con la variación contra la anterior.", "Every evaluation, with the change from the previous one.")}</p>
+            <p className="sub">{tr("Compará cada control con el anterior.", "Compare each check-in with the last.")}</p>
           </div>
         </div>
         <EvaluationsTable checkins={checkins} lang={lang} />

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T15:48:44.547693+00:00",
+  "title": "Zar del Fitness",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Anton",
+        "purpose": "Titulares cortos y cifras destacadas."
+      },
+      "accent": {
+        "displayName": "Instrument Serif Italic",
+        "purpose": "Firma, énfasis verbal y saludo personal."
+      },
+      "body": {
+        "displayName": "Manrope",
+        "purpose": "Lectura, etiquetas y tareas."
+      }
+    },
+    "motion": [
+      {
+        "name": "button-state",
+        "value": "160ms",
+        "purpose": "Cambio de color al interactuar con el botón."
+      },
+      {
+        "name": "section-reveal",
+        "value": "420ms",
+        "purpose": "Entrada de un bloque público cuando se admite movimiento."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "portada en una columna",
+        "value": "700px"
+      },
+      {
+        "name": "ingreso en dos columnas",
+        "value": "840px"
+      },
+      {
+        "name": "menú móvil del equipo",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Inicio del recorrido o confirmación.",
+      "html": "<button class=\"action\">Empezar el reto</button>",
+      "css": ".action{background:#dfbd6a;color:#10100f;border:1px solid transparent;border-radius:6px;min-height:44px;padding:11px 18px;font:750 .92rem/1.25 Manrope,system-ui,sans-serif}.action:hover{background:#f3e3ad}.action:focus-visible{outline:2px solid #dfbd6a;outline-offset:3px}"
+    },
+    {
+      "name": "Campo del portal",
+      "kind": "input",
+      "description": "Etiqueta visible y borde de control.",
+      "html": "<label class=\"field\">Nombre o correo<input type=\"search\"></label>",
+      "css": ".field{display:grid;gap:6px;color:#f5f2ea;font:600 14px Manrope,system-ui,sans-serif}.field input{box-sizing:border-box;min-height:48px;background:#22221f;border:1px solid #79776e;border-radius:6px;color:#f5f2ea;font:400 16px Manrope,system-ui,sans-serif}.field input:focus{outline:2px solid #dfbd6a;outline-offset:2px}"
+    },
+    {
+      "name": "Secundario",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Variante de botón con radio de 6 px y altura mínima de 44 px.",
+      "html": "<button class=\"example\">Volver</button>",
+      "css": ".example{min-height:44px;padding:11px 18px;border:1px solid #79776e;border-radius:6px;background:transparent;color:#f5f2ea;font:750 .92rem/1.25 Manrope,system-ui,sans-serif}.example:focus-visible{outline:2px solid #dfbd6a;outline-offset:3px}"
+    },
+    {
+      "name": "Contorno",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Variante de botón con radio de 6 px y altura mínima de 44 px.",
+      "html": "<button class=\"example\">Ver planes</button>",
+      "css": ".example{min-height:44px;padding:11px 18px;border:1px solid #bcaa76;border-radius:6px;background:transparent;color:#dfbd6a;font:750 .92rem/1.25 Manrope,system-ui,sans-serif}.example:focus-visible{outline:2px solid #dfbd6a;outline-offset:3px}"
+    },
+    {
+      "name": "Destructivo",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Variante de botón con radio de 6 px y altura mínima de 44 px.",
+      "html": "<button class=\"example\">Borrar cliente</button>",
+      "css": ".example{min-height:44px;padding:11px 18px;border:1px solid #ff9b8b;border-radius:6px;background:transparent;color:#ff9b8b;font:750 .92rem/1.25 Manrope,system-ui,sans-serif}.example:focus-visible{outline:2px solid #dfbd6a;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Editorial de entrenamiento",
+    "overview": "Los controles de la web y el portal comparten geometría, tipografía y estados. El manual define las variantes con sus selectores y las medidas del CSS.",
+    "keyCharacteristics": [
+      "Controles de 6 px de radio",
+      "Paneles de 12 px de radio",
+      "Titulares condensados",
+      "Dorado mate",
+      "Foco visible"
+    ],
+    "rules": [
+      {
+        "name": "Dorado funcional",
+        "body": "Aplicá el dorado a la acción principal y a un énfasis breve.",
+        "section": "colors"
+      },
+      {
+        "name": "Texto de acción",
+        "body": "Un verbo por acción. Pedir turno crea una solicitud y Cancelar turno cancela la reserva.",
+        "section": "typography"
+      },
+      {
+        "name": "Mediciones",
+        "body": "Mostrá fecha, valor y unidad. Las variaciones de grasa corporal se expresan en puntos.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Mostrá cada cifra con su unidad.",
+      "Identificá el estado por escrito."
+    ],
+    "donts": [
+      "Evitá animar métricas desde cero.",
+      "Evitá los brillos recurrentes."
+    ]
+  }
+}

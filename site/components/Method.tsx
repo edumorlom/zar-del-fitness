@@ -75,7 +75,7 @@ export function Method({ t }: { t: Content["t"]["metodo"] }) {
         <div className={`container ${styles.head}`}>
           <div>
             <p className="eyebrow">
-              <span className="num">03</span> {t.antetitulo}
+              {t.antetitulo}
             </p>
             <h2 className="h2" data-lines>
               <Lines lines={t.titulo} />

@@ -2,7 +2,6 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { SmoothScroll } from "./SmoothScroll";
-import { Cursor } from "./Cursor";
 import { ScrollProgress } from "./ScrollProgress";
 import { VideoModal } from "./VideoModal";
 
@@ -19,7 +18,7 @@ export const useMotion = () => useContext(MotionContext);
 
 type MotionLabels = React.ComponentProps<typeof VideoModal>["labels"];
 
-export function MotionProvider({ labels, children }: { labels: MotionLabels; children: React.ReactNode }) {
+export function MotionProvider({ labels, children, nativeScroll = false }: { labels: MotionLabels; children: React.ReactNode; nativeScroll?: boolean }) {
   const [video, setVideo] = useState<string | null>(null);
   const pageTitle = useRef("");
 
@@ -57,9 +56,7 @@ export function MotionProvider({ labels, children }: { labels: MotionLabels; chi
 
   return (
     <MotionContext.Provider value={value}>
-      <SmoothScroll />
-      <Cursor />
-      <ScrollProgress />
+      {!nativeScroll && <><SmoothScroll /><ScrollProgress /></>}
       {children}
       <VideoModal id={video} onClose={closeVideo} labels={labels} />
     </MotionContext.Provider>

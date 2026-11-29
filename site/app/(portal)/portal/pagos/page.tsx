@@ -63,7 +63,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       <PageHead
         title="Pagos"
         accent="Premium"
-        sub="El pase de los clientes Premium. Lo pagan con Mercado Pago desde su perfil, cuando quieran, o acá, en efectivo o con tarjeta. Cada pago lo extiende un mes."
+        sub="Cada pago suma un mes al pase Premium. El cliente paga por Mercado Pago o en el gimnasio, en efectivo o con tarjeta."
       >
         <a className="btn btn--gold btn--sm" href="#registrar">
           Registrar pago
@@ -167,7 +167,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                 <input name="note" maxLength={300} placeholder="Comprobante, descuento…" autoComplete="off" />
               </label>
             </div>
-            <p className="field__hint">Extiende el pase un mes: desde el vencimiento si todavía no pasó, o desde hoy si ya venció.</p>
+            <p className="field__hint">Sumá un mes desde el vencimiento del pase vigente o desde hoy si ya venció.</p>
           </Form>
         )}
       </section>
@@ -237,7 +237,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       <section className="anchor">
         <h2 className="section-title">Últimos pagos</h2>
         {payments.length === 0 ? (
-          <Empty title="Todavía no hay pagos" text="Aparecen acá los de Mercado Pago y los que se carguen en el local." />
+          <Empty title="Todavía no hay pagos" text="Acá figuran los pagos de Mercado Pago y del gimnasio." />
         ) : (
           <div className="card table-wrap" data-reveal>
             <table className="table table--cards">

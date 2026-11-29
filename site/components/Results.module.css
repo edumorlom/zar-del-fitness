@@ -1,5 +1,5 @@
 .results {
-  background: radial-gradient(80% 60% at 50% 100%, rgba(152, 136, 88, 0.12), transparent 70%), var(--black);
+  background: var(--black);
   overflow: hidden;
 }
 
@@ -24,7 +24,7 @@
   position: relative;
   flex: none;
   height: clamp(220px, 30vw, 400px);
-  border-radius: 18px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--ink);
   border: 1px solid var(--line);

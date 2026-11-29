@@ -2,8 +2,8 @@
   {
     "pregunta": { "es": "¿Qué es el Reto de los 25 días?", "en": "What is the 25-day challenge?" },
     "respuesta": {
-      "es": "Es el programa online de Ronald Medina para bajar grasa sin perder músculo, en ciclos de 25 días. Al inscribirte completás un cuestionario sobre tus objetivos y con eso te arman un plan de entrenamiento, un plan de alimentación y, solo si hace falta, un plan de suplementación, todo individual. Entrenás con videos, en casa o en el gimnasio, cuando te queda cómodo. Los días 1, 15 y 25 enviás fotos y tu peso para controlar el avance, y tenés asistencia por WhatsApp todo el tiempo.",
-      "en": "It is Ronald Medina's online program to lose fat without losing muscle, in 25-day cycles. When you sign up you fill in a questionnaire about your goals, and from it they build your training plan, your nutrition plan and, only if needed, a supplementation plan, all individual. You train with videos, at home or at the gym, whenever it suits you. On days 1, 15 and 25 you send photos and your weight to track your progress, and you have support on WhatsApp the whole time."
+      "es": "Es el plan online de Ronald Medina para bajar grasa y mantener músculo. Según tu cuestionario, armamos tu rutina en video, tu plan de alimentación y, si hace falta, tu suplementación. Entrená en casa o en el gym a tu horario. Enviá fotos y peso los días 1, 15 y 25. Te acompañamos por WhatsApp durante todo el reto.",
+      "en": "It’s Ronald Medina’s online plan to lose fat and keep muscle. Your questionnaire guides your video workouts, nutrition and any supplements you need. Train at home or at the gym on your schedule. Send photos and your weight on days 1, 15 and 25. WhatsApp support runs throughout the challenge."
     }
   },
   {
@@ -12,8 +12,8 @@
       "en": "Is the 25-day challenge for anyone?"
     },
     "respuesta": {
-      "es": "Sí. El protocolo es individual: se diseña según tus objetivos, tu nivel y tus limitaciones.",
-      "en": "Yes. The protocol is individual: it's designed around your goals, your level and your limitations."
+      "es": "Sí. Adaptamos el reto a tus objetivos, tu nivel y tus limitaciones.",
+      "en": "Yes. We adapt the challenge to your goals, level and limitations."
     }
   },
   {
@@ -22,8 +22,8 @@
       "en": "I've never trained. Can I do the challenge?"
     },
     "respuesta": {
-      "es": "Claro que sí. Nuestro sistema responde a un protocolo que va de menor a mayor intensidad, según tu progreso.",
-      "en": "Of course. Our system follows a protocol that goes from lower to higher intensity as you progress."
+      "es": "Sí. Empezás de a poco y subimos la intensidad a medida que avanzás.",
+      "en": "Yes. You start slowly and build intensity as you progress."
     }
   },
   {
@@ -32,8 +32,8 @@
       "en": "Can I train at home or at the gym?"
     },
     "respuesta": {
-      "es": "Sí. Diseñamos la rutina de entrenamiento según tus requerimientos y el lugar donde vas a entrenar.",
-      "en": "Yes. We design your training routine around your needs and where you're going to train."
+      "es": "Sí. Armamos la rutina según tus necesidades y dónde entrenás.",
+      "en": "Yes. We tailor your routine to your needs and where you train."
     }
   },
   {
@@ -52,8 +52,8 @@
       "en": "Can minors do it?"
     },
     "respuesta": {
-      "es": "Sí, siempre y cuando la inscripción la haga su representante.",
-      "en": "Yes, as long as a parent or legal guardian signs them up."
+      "es": "Sí. Tu representante tiene que inscribirte.",
+      "en": "Yes. Your guardian must sign you up."
     }
   },
   {
@@ -79,8 +79,8 @@
   {
     "pregunta": { "es": "¿Dónde queda el gimnasio?", "en": "Where is the gym?" },
     "respuesta": {
-      "es": "En Colegiales (CABA), a pasos de Belgrano, Palermo y Chacarita: es The VIP by Zar del Fitness, el gimnasio de Ronald Medina. Si no vivís en Buenos Aires, podés hacer el Reto de los 25 días online desde cualquier país.",
-      "en": "In Colegiales, Buenos Aires, a short walk from Belgrano, Palermo and Chacarita: it's The VIP by Zar del Fitness, Ronald Medina's gym. If you don't live in Buenos Aires, you can do the 25-Day Challenge online from any country."
+      "es": "The VIP, el gimnasio de Ronald Medina, está en Colegiales (CABA), cerca de Belgrano, Palermo y Chacarita. El reto online se puede hacer desde cualquier país.",
+      "en": "Ronald Medina’s gym, The VIP, is in Colegiales, Buenos Aires, near Belgrano, Palermo and Chacarita. You can join the online challenge from any country."
     }
   },
   {
@@ -99,8 +99,8 @@
       "en": "Can I pause the Premium System?"
     },
     "respuesta": {
-      "es": "Sí, hasta por una semana en caso de viaje o eventualidades de fuerza mayor.",
-      "en": "Yes, for up to a week if you travel or for reasons beyond your control."
+      "es": "Sí, hasta una semana por viaje o fuerza mayor.",
+      "en": "Yes, for up to one week for travel or circumstances beyond your control."
     }
   },
   {
@@ -109,8 +109,8 @@
       "en": "Can I pause the Guided General System?"
     },
     "respuesta": {
-      "es": "No. No se pueden pausar días por viajes ni por situaciones ajenas a nuestro servicio.",
-      "en": "No. Days can't be paused for travel or for situations outside our service."
+      "es": "No se pausa por viajes ni por motivos ajenos al servicio.",
+      "en": "Travel or circumstances outside the service do not qualify for a pause."
     }
   }
 ]

@@ -60,7 +60,7 @@
   margin-top: 8px;
   text-align: center;
   color: var(--gold);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -156,11 +156,7 @@
   font-variant-numeric: tabular-nums;
 }
 .stat dd span {
-  background: var(--grad-gold);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--gold-light);
 }
 .stat dd small {
   font-family: var(--font-serif);

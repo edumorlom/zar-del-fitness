@@ -9,12 +9,12 @@
     ],
     "periodo": "por mes",
     "resumen": {
-      "es": "Entrená directamente con el Zar y sus dos asistentes premium en un gimnasio exclusivo, con horarios que se adaptan a vos.",
-      "en": "Train directly with the Zar and two premium assistants in an exclusive gym, with hours that adapt to you."
+      "es": "Entrená con el Zar y dos asistentes en The VIP, con horarios flexibles.",
+      "en": "Train with the Zar and two assistants at The VIP on a flexible schedule."
     },
     "descripcion": {
-      "es": "Más observación, más exclusividad y dinámicas de entrenamiento más individuales, con el acompañamiento cercano del Zar y sus dos asistentes premium.",
-      "en": "More attention, more exclusivity and more individual training, with close coaching from the Zar and two premium assistants."
+      "es": "El Zar y dos asistentes siguen de cerca cada entrenamiento.",
+      "en": "The Zar and two assistants coach you through each session."
     },
     "destacados": {
       "es": [
@@ -40,8 +40,8 @@
       {
         "titulo": { "es": "Consulta antropométrica", "en": "Body composition consultation" },
         "texto": {
-          "es": "Evaluación completa sobre tus objetivos y tu evolución física para optimizar tu entrenamiento de forma constante.",
-          "en": "A complete assessment of your goals and physical progress to keep optimizing your training."
+          "es": "Medimos tu evolución y ajustamos el entrenamiento a tu objetivo.",
+          "en": "We measure progress and adjust training to your goal."
         }
       },
       {
@@ -51,8 +51,8 @@
       {
         "titulo": { "es": "Plan de alimentación y suplementación", "en": "Nutrition and supplementation plan" },
         "texto": {
-          "es": "Tu plan de alimentación, armado para tu objetivo, y la suplementación que haga falta. Lo ajustamos en cada evaluación.",
-          "en": "Your nutrition plan, built around your goal, plus any supplements you need. We adjust it at every assessment."
+          "es": "Ajustamos tu alimentación y, si hacen falta, los suplementos en cada evaluación.",
+          "en": "At each assessment, we adjust your nutrition and any supplements you need."
         }
       },
       {
@@ -111,8 +111,8 @@
     ],
     "periodo": "por mes",
     "resumen": {
-      "es": "Entrená directamente con el Zar y su equipo de asistentes en The VIP, cuando te resulte más cómodo dentro de las franjas horarias.",
-      "en": "Train directly with the Zar and the team of assistants at The VIP, whenever it suits you within the time slots."
+      "es": "Entrená con el Zar y su equipo en The VIP. Elegí tu franja horaria.",
+      "en": "Train with the Zar and his team at The VIP. Choose your time slot."
     },
     "destacados": {
       "es": [
@@ -145,8 +145,8 @@
     ],
     "periodo": "por mes",
     "resumen": {
-      "es": "Entrená en casa o en el gym con videos diseñados para tu sistema, a tu ritmo y en tu horario.",
-      "en": "Train at home or at the gym with videos designed for your system, at your own pace and on your own schedule."
+      "es": "Seguí tu rutina en video en casa o en el gym, a tu ritmo.",
+      "en": "Follow your video routine at home or at the gym, at your own pace."
     },
     "destacados": {
       "es": [
@@ -177,8 +177,8 @@
     ],
     "periodo": "por mes",
     "resumen": {
-      "es": "El mismo método, desde cualquier país. Seguimiento por WhatsApp durante todo el reto.",
-      "en": "The same method, from any country. Follow-up on WhatsApp throughout the challenge."
+      "es": "Entrená desde cualquier país con seguimiento por WhatsApp.",
+      "en": "Train from any country with coaching on WhatsApp."
     },
     "destacados": {
       "es": [

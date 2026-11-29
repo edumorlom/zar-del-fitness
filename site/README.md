@@ -1,7 +1,7 @@
 # Zar del Fitness — sitio y portal
 
 Rediseño de [zardelfitness.com.ar](https://zardelfitness.com.ar/) con Next.js 16 (App Router), GSAP + ScrollTrigger y Lenis.
-Mantiene la paleta original: negro `#000 / #131313 / #1B1B1B`, dorado `#988858 / #A7892F / #D6A61D`, plata `#DCDCDC`.
+El sitio y el portal comparten fondos carbón, texto marfil, dorado mate y las familias Anton, Instrument Serif y Manrope. La [guía de diseño](../DESIGN.md) reúne los valores y ejemplos de uso. También está [disponible en PDF](../docs/lenguaje-de-diseno.pdf).
 
 En el mismo proyecto y el mismo build está el portal de los clientes,
 en `/portal/` (ver [Portal](#portal)): un solo servidor de Next.js en Railway sirve los dos.
@@ -84,13 +84,9 @@ y bajan a la sección (ver `components/RootShell.tsx` y `components/motion/Motio
 
 ## Animaciones
 
-- `components/motion/Reveals.tsx`: controlador global. Las secciones son Server Components y declaran su
-  animación con atributos: `data-lines`, `data-reveal` (`="left"`, `="scale"`), `data-reveal-stagger`,
-  `data-reveal-img`, `data-speed`, `data-words`, `data-count`, `data-magnetic`.
-- Intro del hero, cursor dorado, scroll suave (Lenis), cintas infinitas que
-  reaccionan a la velocidad del scroll, sección "Cómo funciona" fijada con scroll horizontal y contador de días,
-  galería de transformaciones con lightbox, lista de prensa con preview que sigue al cursor.
-- Respeta `prefers-reduced-motion`: sin scroll suave, contenido visible de inmediato.
+- En el sitio público, `components/motion/Reveals.tsx` controla la entrada de títulos, imágenes y bloques al recorrer la página. La portada y la franja de precios se leen desde el primer cuadro.
+- La sección «Cómo funciona» recorre los pasos del método. La galería muestra las transformaciones y la lista de prensa presenta miniaturas junto a cada nota en escritorio.
+- El portal usa desplazamiento nativo y presenta los datos al cargar. La web respeta la preferencia de movimiento reducido.
 
 ## Portal
 
