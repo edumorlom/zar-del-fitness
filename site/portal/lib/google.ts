@@ -63,6 +63,26 @@ export async function busy(from: Date, to: Date, connection: Pick<PoolClient, "q
   return list ? list.map((b) => ({ start: new Date(b.start), end: new Date(b.end) })) : null;
 }
 
+/** freeBusy junta los eventos superpuestos. Para mover un evento propio hay que distinguirlo por id. */
+export async function calendarConflict({ start, end }: Interval, exceptId: string | null, connection: PoolClient) {
+  if (!exceptId) return Boolean((await busy(start, end, connection))?.length);
+  const params = new URLSearchParams({
+    timeMin: start.toISOString(),
+    timeMax: end.toISOString(),
+    singleEvents: "true",
+    fields: "nextPageToken,items(id,status,transparency,attendees(self,responseStatus))",
+  });
+  type CalendarEvent = { id: string; status?: string; transparency?: string; attendees?: { self?: boolean; responseStatus?: string }[] };
+  while (true) {
+    const page = await call("GET", `/calendars/primary/events?${params}`, undefined, connection);
+    const events: CalendarEvent[] = page?.items ?? [];
+    if (events.some((e) => e.id !== exceptId && e.status !== "cancelled" && e.transparency !== "transparent"
+      && !e.attendees?.some((a) => a.self && a.responseStatus === "declined"))) return true;
+    if (!page?.nextPageToken) return false;
+    params.set("pageToken", page.nextPageToken);
+  }
+}
+
 type Event = { start: Date; end: Date; client: string; email: string | null; coach: string | null };
 
 const eventBody = (e: Event) => ({

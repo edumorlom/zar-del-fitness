@@ -12,8 +12,8 @@ import type { FormState } from "~/lib/form";
 import { dateOf, fromLocalInput, longDate, longDateTime, timeOf } from "~/lib/format";
 import { createEvent, moveEvent } from "~/lib/google";
 import { getLang } from "~/lib/lang";
-import { DAILY_LIMIT_MESSAGE, ONLY_FRIDAYS, SLOT_MINUTES } from "~/lib/slots";
-import { appointmentDayError, cancelAppointmentRow, requestSlot, withAvailableSlot } from "~/lib/turnos";
+import { DAILY_LIMIT_MESSAGE, ONLY_FRIDAYS } from "~/lib/slots";
+import { cancelAppointmentRow, requestSlot, withAvailableSlot } from "~/lib/turnos";
 
 const event = (a: Appointment, start: Date, end: Date) => ({
   start,
@@ -86,8 +86,7 @@ export async function confirmAppointment(_: FormState, form: FormData): Promise<
   const viewer = await requireViewer();
   const a = await load(viewer, Number(form.get("id")), false);
   if (!a || a.status !== "requested") return { error: "Ese pedido ya no está." };
-  const error = await appointmentDayError(a.starts_at, a.id);
-  if (error) return { error };
+  // El pedido ya ocupa su lugar aunque el admin haya movido otro turno a un viernes lleno.
   const eventId = await createEvent(event(a, a.starts_at, a.ends_at));
   await db.query("update appointments set status = 'confirmed', google_event_id = $2, decided_by = $3 where id = $1", [
     a.id,
@@ -104,10 +103,11 @@ export async function moveAppointment(_: FormState, form: FormData): Promise<For
   const viewer = await requireViewer();
   const a = await load(viewer, Number(form.get("id")), false);
   if (!a || (a.status !== "requested" && a.status !== "confirmed")) return { error: "Ese turno ya no está." };
-  const start = fromLocalInput(String(form.get("start") ?? "")) ?? new Date(NaN);
+  const start = fromLocalInput(String(form.get("start") ?? ""));
+  if (!start) return { error: "Elegí un horario." };
   if (start.getTime() === a.starts_at.getTime()) return { error: "Es el mismo horario." };
-  const end = new Date(start.getTime() + SLOT_MINUTES * 60_000);
-  const result = await withAvailableSlot(start, a.id, async (connection) => {
+  const policy = viewer.scopes.includes("admin") ? "adminMove" : "booking";
+  const result = await withAvailableSlot(start, a, policy, async (connection, end) => {
     let eventId = a.google_event_id;
     if (eventId) await moveEvent(eventId, event(a, start, end), connection);
     else eventId = await createEvent(event(a, start, end), connection);

@@ -112,9 +112,10 @@ SSL "Full", delante de Railway:
 - El sitio también sabe si hay sesión: el botón del menú dice "Mi Portal" o "Iniciar sesión" según Clerk, que se
   pregunta en el navegador al terminar la página (`components/Session.tsx`; el sitio es estático), lo mismo que vería
   el portal. Mientras Clerk no responde (o si falla), vale lo que dice su cookie `__client_uat`.
-- Los turnos de control se piden y se mueven sólo a viernes, con un máximo de 5 pedidos o confirmados por día para
-  todo el gimnasio. Cancelados y rechazados liberan cupo. El portal y el servidor MCP comparten la disponibilidad; un bloqueo
-  transaccional por fecha impide superar el cupo con reservas simultáneas. Los horarios de apertura del gimnasio siguen en `db/horarios.json`.
+- Los clientes pueden pedir o mover un control a un horario libre de los viernes. Se ofrecen horarios mientras haya
+  menos de 5 turnos pedidos o confirmados ese día. El coach usa esos mismos horarios para mover turnos de sus clientes.
+  El admin puede mover un turno a cualquier día y minuto futuro que tenga 30 minutos libres en la agenda y el calendario.
+  El portal y el servidor MCP comparten la disponibilidad y el bloqueo por fecha. El horario del gimnasio está en `db/horarios.json`.
 - **Pagos** (`/portal/pagos`; las reglas en `portal/lib/payments.ts`): por ahora, sólo del plan Premium (`PAYABLE_PLANS`), al
   precio de `db/planes.json`. Cada pago aprobado extiende el pase (`pass_expires`) un mes: desde el vencimiento si todavía
   no pasó, o desde hoy si ya venció. El cliente Premium activo ve siempre en Mi progreso (su perfil) el botón para

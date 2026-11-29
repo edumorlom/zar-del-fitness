@@ -7,8 +7,8 @@ import { dateOf, longDateTime, timeOf } from "./format";
 import { after } from "next/server";
 import { renderRequestEmail } from "./appointment-emails";
 import { sendMail } from "./email-layout";
-import { busy, CALENDAR_OWNER, deleteEvent } from "./google";
-import { DAILY_LIMIT_MESSAGE, daySlots, freeSlots, hoursFrom, MAX_DAILY_APPOINTMENTS, ONLY_FRIDAYS, SLOT_MINUTES } from "./slots";
+import { busy, CALENDAR_OWNER, calendarConflict, deleteEvent } from "./google";
+import { DAILY_LIMIT_MESSAGE, daySlots, freeSlots, hoursFrom, MAX_DAILY_APPOINTMENTS, overlaps, SLOT_MINUTES, SLOT_UNAVAILABLE, slotTimeError, type Interval, type SlotPolicy } from "./slots";
 import { phoneTail } from "./digui-api";
 
 export const HOURS = hoursFrom(horarios);
@@ -19,58 +19,46 @@ const dayWindow = (day: string) => {
   return { from, to: new Date(from.getTime() + 86_400_000) };
 };
 
-const availabilityOn = async (day: string, exceptId: number | null = null, connection: Pick<PoolClient, "query"> = db) => {
-  const { from, to } = dayWindow(day);
-  const appointments = await takenIntervals(from, to, exceptId, connection);
-  if (appointments.length >= MAX_DAILY_APPOINTMENTS) return { slots: [], error: DAILY_LIMIT_MESSAGE };
-  const taken = [...appointments, ...((await busy(from, to, connection)) ?? [])];
-  return { slots: freeSlots(day, HOURS, taken, new Date(), appointments.length), error: null };
-};
-
-function bookingDayError(start: Date) {
-  if (Number.isNaN(start.getTime())) return "Elegí un horario.";
-  return daySlots(dateOf(start), HOURS).length ? null : ONLY_FRIDAYS;
-}
-
-/** Confirmar un pedido existente también respeta el día y el cupo, sin exigir otras 12 horas de anticipación. */
-export async function appointmentDayError(start: Date, exceptId: number) {
-  const error = bookingDayError(start);
-  if (error) return error;
-  const { from, to } = dayWindow(dateOf(start));
-  return (await takenIntervals(from, to, exceptId)).length >= MAX_DAILY_APPOINTMENTS ? DAILY_LIMIT_MESSAGE : null;
-}
+// Un turno que empezó el jueves y termina el viernes bloquea ese intervalo, pero su cupo es del jueves.
+const startingOnDay = (appointments: Interval[], from: Date) => appointments.filter((a) => a.start >= from).length;
 
 /** La misma disponibilidad para el portal y el servidor MCP. */
 export async function availableSlots(day: string) {
   if (!daySlots(day, HOURS).length) return [];
-  return (await availabilityOn(day)).slots;
-}
-
-/** ¿Se puede dar ese turno? Tiene que ser uno de los tramos libres del día (gimnasio, portal y Google). */
-async function slotError(start: Date, exceptId: number | null, connection: PoolClient) {
-  const dayError = bookingDayError(start);
-  if (dayError) return dayError;
-  const day = dateOf(start);
-  const { slots, error } = await availabilityOn(day, exceptId, connection);
-  if (error) return error;
-  const ok = slots.some((s) => s.start.getTime() === start.getTime());
-  return ok ? null : "Ese horario ya no está libre: elegí otro.";
+  const { from, to } = dayWindow(day);
+  const appointments = await takenIntervals(from, to);
+  const count = startingOnDay(appointments, from);
+  if (count >= MAX_DAILY_APPOINTMENTS) return [];
+  return freeSlots(day, HOURS, [...appointments, ...((await busy(from, to)) ?? [])], new Date(), count);
 }
 
 type Result = { ok: true; mensaje: string } | { ok: false; mensaje: string };
 
 /** Serializa pedidos y movimientos hacia un mismo día para que dos reservas no consuman el último cupo. */
-export async function withAvailableSlot<T>(start: Date, exceptId: number | null, save: (connection: PoolClient) => Promise<T>): Promise<{ ok: true; value: T } | { ok: false; mensaje: string }> {
-  const dayError = bookingDayError(start);
-  if (dayError) return { ok: false, mensaje: dayError };
+export async function withAvailableSlot<T>(
+  start: Date,
+  current: { id: number; google_event_id: string | null } | null,
+  policy: SlotPolicy,
+  save: (connection: PoolClient, end: Date) => Promise<T>
+): Promise<{ ok: true; value: T } | { ok: false; mensaje: string }> {
+  const timeError = slotTimeError(start, HOURS, new Date(), policy);
+  if (timeError) return { ok: false, mensaje: timeError };
+  const end = new Date(start.getTime() + SLOT_MINUTES * 60_000);
+  const day = dateOf(start);
   try {
     return await tx(async (connection) => {
-      // Espacio propio de la agenda y fecha argentina como entero: el bloqueo dura hasta el final de la transacción.
-      await connection.query("select pg_advisory_xact_lock(1937076076, $1::int)", [Number(dateOf(start).replaceAll("-", ""))]);
-      const error = await slotError(start, exceptId, connection);
-      // Hasta acá no se escribió nada: confirmar la transacción vacía suelta el bloqueo igual que deshacerla.
-      if (error) return { ok: false as const, mensaje: error };
-      return { ok: true as const, value: await save(connection) };
+      // Si el turno cruza la medianoche, bloquear ambas fechas en orden para evitar superposiciones.
+      for (const date of new Set([day, dateOf(new Date(end.getTime() - 1))])) {
+        await connection.query("select pg_advisory_xact_lock(1937076076, $1::int)", [Number(date.replaceAll("-", ""))]);
+      }
+      const { from, to } = policy === "booking" ? dayWindow(day) : { from: start, to: end };
+      const appointments = await takenIntervals(from, to, current?.id ?? null, connection);
+      if (policy === "booking" && startingOnDay(appointments, from) >= MAX_DAILY_APPOINTMENTS)
+        return { ok: false as const, mensaje: DAILY_LIMIT_MESSAGE };
+      const slot = { start, end };
+      if (appointments.some((a) => overlaps(a, slot)) || await calendarConflict(slot, current?.google_event_id ?? null, connection))
+        return { ok: false as const, mensaje: SLOT_UNAVAILABLE };
+      return { ok: true as const, value: await save(connection, end) };
     });
   } catch (e) {
     if ((e as { code?: string }).code === "23505") return { ok: false, mensaje: "Ese horario ya está tomado: elegí otro." };
@@ -85,7 +73,7 @@ export async function requestSlot(clientId: number, start: Date): Promise<Result
     [clientId]
   );
   if (rowCount) return { ok: false, mensaje: "Ya tenés un turno pedido. Si querés otro horario, cancelalo primero." };
-  const result = await withAvailableSlot(start, null, async (connection) => {
+  const result = await withAvailableSlot(start, null, "booking", async (connection) => {
     await connection.query(
       `insert into appointments (client_id, starts_at, ends_at, created_by)
        values ($1, $2, $2::timestamptz + make_interval(mins => $3), $1)`,
@@ -143,7 +131,7 @@ export async function moveSlot(clientId: number, start: Date): Promise<Result> {
   const a = await nextAppointment(clientId);
   if (!a) return { ok: false, mensaje: "No tenés un turno para mover: pedí uno nuevo." };
   if (a.starts_at.getTime() === start.getTime()) return { ok: false, mensaje: "Tu turno ya es en ese horario." };
-  const result = await withAvailableSlot(start, a.id, async (connection) => {
+  const result = await withAvailableSlot(start, a, "booking", async (connection) => {
     await connection.query(
       `update appointments set starts_at = $2, ends_at = $2::timestamptz + make_interval(mins => $3), status = 'requested',
               google_event_id = null, requested_at = null, decided_by = null

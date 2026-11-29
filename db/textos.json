@@ -530,6 +530,10 @@
         "es": "No se puede conocer el local ni las instalaciones sin ser miembro.",
         "en": "You can't visit the gym or its facilities unless you are a member."
       },
+      "turnos": {
+        "es": "Los clientes pueden pedir turnos de control para los viernes. El administrador puede reprogramar un turno para cualquier día y horario libre.",
+        "en": "Clients can book check-ins for Fridays. An administrator can reschedule an appointment for any available day and time."
+      },
       "incluye": { "es": "Incluye", "en": "Includes" },
       "porMes": { "es": "por mes", "en": "per month" },
       "gimnasio": { "es": "El gimnasio", "en": "The gym" },

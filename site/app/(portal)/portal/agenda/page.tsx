@@ -21,7 +21,7 @@ const WEEK = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const first = (name: string) => name.split(/\s+/)[0];
 
 /** Mover un turno: a otro horario libre, y queda confirmado. */
-function Move({ a }: { a: Appointment }) {
+function Move({ a, isAdmin }: { a: Appointment; isAdmin: boolean }) {
   return (
     <details className="move">
       <summary className="btn btn--ghost btn--sm">Mover</summary>
@@ -29,15 +29,17 @@ function Move({ a }: { a: Appointment }) {
         <input type="hidden" name="id" value={a.id} />
         <label className="field">
           <span className="field__label">Nuevo horario</span>
-          <input name="start" type="datetime-local" step={1800} defaultValue={toLocalInput(a.starts_at)} />
-          <span className="field__hint">Sólo los viernes, hasta {MAX_DAILY_APPOINTMENTS} turnos por día, en el horario del gimnasio, a las y media o en punto.</span>
+          <input name="start" type="datetime-local" required min={`${todayISO()}T00:00`} step={isAdmin ? 60 : 1800} defaultValue={toLocalInput(a.starts_at)} />
+          <span className="field__hint">{isAdmin
+            ? "Elegí cualquier día y horario libre, en hora de Buenos Aires."
+            : `Sólo los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día, en el horario del gimnasio, a las y media o en punto.`}</span>
         </label>
       </Form>
     </details>
   );
 }
 
-function Row({ a, pending }: { a: Appointment; pending?: boolean }) {
+function Row({ a, pending, isAdmin }: { a: Appointment; pending?: boolean; isAdmin: boolean }) {
   return (
     <li className={`appt appt--${a.status}`}>
       <div className="appt__main">
@@ -60,7 +62,7 @@ function Row({ a, pending }: { a: Appointment; pending?: boolean }) {
             <input type="hidden" name="id" value={a.id} />
           </Form>
         )}
-        <Move a={a} />
+        <Move a={a} isAdmin={isAdmin} />
         {a.status === "requested" ? (
           <Form action={rejectAppointment} submit="Rechazar" button="link-sm" event="appointment_rejected" className="inline-form" confirm={{ title: "¿Rechazar", accent: "el pedido?", text: `El pedido de turno de ${a.client_name}.`, yes: "Rechazar", no: "Volver" }}>
             <input type="hidden" name="id" value={a.id} />
@@ -78,6 +80,7 @@ function Row({ a, pending }: { a: Appointment; pending?: boolean }) {
 export default async function AgendaPage({ searchParams }: { searchParams: Promise<{ mes?: string; dia?: string }> }) {
   const viewer = await requireViewer();
   if (!isTeam(viewer)) redirect(viewer.scopes.includes("user") ? "/portal/turno" : homeOf(viewer));
+  const isAdmin = viewer.scopes.includes("admin");
   const sp = await searchParams;
   const today = todayISO();
   const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(sp.mes ?? "") ? sp.mes! : today.slice(0, 7);
@@ -93,7 +96,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
 
   return (
     <AdminShell viewer={viewer}>
-      <PageHead title="Agenda" sub={`Controles los viernes, con un máximo de ${MAX_DAILY_APPOINTMENTS} turnos por día. Van al Google Calendar del Zar.`} />
+      <PageHead title="Agenda" sub={`Los clientes pueden pedir turno para los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día. Los turnos confirmados van al Google Calendar del Zar.`} />
 
       {status !== "connected" && (
         <Notice
@@ -114,7 +117,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
           </h2>
           <ul className="appts">
             {pending.map((a) => (
-              <Row key={a.id} a={a} pending />
+              <Row key={a.id} a={a} isAdmin={isAdmin} pending />
             ))}
           </ul>
         </section>
@@ -176,7 +179,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
           ) : (
             <ul className="appts">
               {(byDay.get(day) ?? []).map((a) => (
-                <Row key={a.id} a={a} />
+                <Row key={a.id} a={a} isAdmin={isAdmin} />
               ))}
             </ul>
           )}

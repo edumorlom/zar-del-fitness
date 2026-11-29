@@ -2,6 +2,7 @@
 // (turnos del portal y lo que tenga el Zar en su Google Calendar). Sin base ni Google: se puede probar solo.
 
 import { WEEKDAYS_ES } from "../../lib/i18n.ts";
+import { dateOf } from "./format.ts";
 
 export type Interval = { start: Date; end: Date };
 export type Hours = { days: number[]; windows: { from: string; to: string }[] };
@@ -11,6 +12,7 @@ export const DAYS_AHEAD = 30;
 export const MAX_DAILY_APPOINTMENTS = 5;
 export const ONLY_FRIDAYS = "Los turnos se agendan únicamente los viernes.";
 export const DAILY_LIMIT_MESSAGE = `Ese viernes ya tiene ${MAX_DAILY_APPOINTMENTS} turnos: elegí otro.`;
+export const SLOT_UNAVAILABLE = "Ese horario ya no está libre: elegí otro.";
 /** No se pide para dentro de menos de 12 horas: el turno lo tiene que confirmar alguien. */
 export const MIN_HOURS_AHEAD = 12;
 
@@ -36,12 +38,25 @@ export function daySlots(date: string, hours: Hours): Interval[] {
   return slots;
 }
 
-const overlaps = (a: Interval, b: Interval) => a.start < b.end && b.start < a.end;
+export const overlaps = (a: Interval, b: Interval) => a.start < b.end && b.start < a.end;
+const earliestRequest = (now: Date) => now.getTime() + MIN_HOURS_AHEAD * 3_600_000;
+
+export type SlotPolicy = "booking" | "adminMove";
+
+export function slotTimeError(start: Date, hours: Hours, now: Date, policy: SlotPolicy) {
+  if (Number.isNaN(start.getTime())) return "Elegí un horario.";
+  if (policy === "adminMove") return start > now ? null : "Elegí un horario futuro.";
+  const slots = daySlots(dateOf(start), hours);
+  if (!slots.length) return ONLY_FRIDAYS;
+  return start.getTime() >= earliestRequest(now) && slots.some((s) => s.start.getTime() === start.getTime())
+    ? null
+    : SLOT_UNAVAILABLE;
+}
 
 /** Los tramos libres: hasta 5 turnos del portal por día; Google sólo bloquea horarios, no consume cupo. */
 export function freeSlots(date: string, hours: Hours, taken: Interval[], now: Date, appointmentCount = 0): Interval[] {
   if (appointmentCount >= MAX_DAILY_APPOINTMENTS) return [];
-  const earliest = now.getTime() + MIN_HOURS_AHEAD * 3_600_000;
+  const earliest = earliestRequest(now);
   return daySlots(date, hours).filter((s) => s.start.getTime() >= earliest && !taken.some((t) => overlaps(s, t)));
 }
 
