@@ -1,7 +1,9 @@
+import { GYM_TIME_ZONE } from "../../lib/gym-time.ts";
+import { SCOPES } from "./access";
+import { CONSENT_KINDS, CONSENT_SOURCES } from "./consent-policy";
 import { db } from "./db";
-
-// Las tablas. Corre al arrancar el servidor (instrumentation.ts): sólo crea lo que falta, nunca borra.
-// El ingreso lo maneja Clerk: acá no hay contraseñas, sólo el id de Clerk de cada cuenta (se enlaza por correo).
+import { METHODS, PAYMENT_STATUSES } from "./payments";
+import { APPOINTMENT_STATUSES, RESERVES_SLOT } from "./appointment-status";
 
 /**
  * Las columnas con una lista de valores (las de portal/lib/consent.ts, payments.ts y turnos.ts). `create table if not
@@ -9,17 +11,19 @@ import { db } from "./db";
  * base creada con db91f6c, siete minutos antes de 'transferencia', le faltaba ese valor).
  */
 const CHECKS = {
-  "consents.kind": ["terminos", "transferencia", "salud", "huella", "imagen", "marketing"],
-  "consents.source": ["portal", "equipo"],
-  "appointments.status": ["requested", "confirmed", "cancelled", "rejected"],
-  "payments.method": ["mercadopago", "cash", "card"],
-  "payments.status": ["pending", "approved", "cancelled"],
+  "users.scopes": SCOPES,
+  "consents.kind": CONSENT_KINDS,
+  "consents.source": CONSENT_SOURCES,
+  "appointments.status": APPOINTMENT_STATUSES,
+  "payments.method": METHODS,
+  "payments.status": PAYMENT_STATUSES,
 };
 type Checked = keyof typeof CHECKS;
 const quoted = (col: Checked) => CHECKS[col].map((v) => `'${v}'`).join(", ");
-const check = (col: Checked) => `check (${col.split(".")[1]} in (${quoted(col)}))`;
+const check = (col: Checked) => col === "users.scopes"
+  ? `check (scopes <> '{}' and scopes <@ array[${quoted(col)}])`
+  : `check (${col.split(".")[1]} in (${quoted(col)}))`;
 
-/** Saca los checks de la columna que no aceptan alguno de sus valores y, si no le queda ninguno, le pone el de ahora. */
 function fixCheck(col: Checked) {
   const [table, column] = col.split(".");
   const ofColumn = `conrelid = '${table}'::regclass and contype = 'c'
@@ -40,8 +44,7 @@ end $$;`;
 const SCHEMA = `
 create table if not exists users (
   id serial primary key,
-  -- Una cuenta puede tener varios scopes (portal/lib/access.ts).
-  scopes text[] not null default '{user}' check (scopes <> '{}' and scopes <@ array['admin', 'coach', 'user', 'receptionist']),
+  scopes text[] not null default '{user}' ${check("users.scopes")},
   email text unique,
   clerk_id text unique,
   name text not null,
@@ -49,7 +52,7 @@ create table if not exists users (
   phone text,
   photo_url text,
   plan text,
-  client_since date not null default (now() at time zone 'America/Argentina/Buenos_Aires')::date,
+  client_since date not null default (now() at time zone '${GYM_TIME_ZONE}')::date,
   pass_expires date,
   next_control_at timestamptz,
   goal text,
@@ -128,7 +131,7 @@ create table if not exists appointments (
 );
 create index if not exists appointments_time on appointments(starts_at);
 -- Un solo calendario: dos turnos vivos no pueden empezar a la misma hora.
-create unique index if not exists appointments_slot on appointments(starts_at) where status in ('requested', 'confirmed');
+create unique index if not exists appointments_slot on appointments(starts_at) where ${RESERVES_SLOT};
 
 -- Las fotos de progreso del cliente, en el bucket (/archivos/alumnos/<external_id>/progreso/<uuid>.jpg). Las suben su
 -- coach o el admin; las ven él, su coach y el admin.
@@ -136,7 +139,7 @@ create table if not exists progress_photos (
   id serial primary key,
   client_id int not null references users(id) on delete cascade,
   key text not null unique,
-  taken_on date not null default (now() at time zone 'America/Argentina/Buenos_Aires')::date,
+  taken_on date not null default (now() at time zone '${GYM_TIME_ZONE}')::date,
   uploaded_by int references users(id) on delete set null,
   created_at timestamptz not null default now()
 );
@@ -199,8 +202,6 @@ alter table users add column if not exists evaluation_reminder_on date;
 export async function migrate() {
   await db.query(SCHEMA);
 
-  // El primer admin: el correo de ADMIN_EMAIL (variable de Railway), si todavía no hay ninguno. Entra con Google o con
-  // el código que le manda Clerk a ese correo.
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   if (email) {
     await db.query(

@@ -1,12 +1,10 @@
-// Los correos de los turnos: al Zar, cuando alguien pide uno (desde el portal o por Digui), y al cliente, cuando el
-// admin o su coach se lo confirma (o se lo mueve, que también lo deja confirmado).
-import { ANTON, bandRow, box, buttonRow, esc, F, greeting, heading, heroRow, image, page, SITE, smallLabel, textRow } from "./email-layout.ts";
+import gym from "../../../db/gimnasio.json" with { type: "json" };
+import { gymStreet, portalUrl } from "../../lib/site-address.ts";
+import { ANTON, bandRow, box, buttonRow, esc, F, greeting, heading, heroRow, image, page, smallLabel, textRow } from "./email-layout.ts";
 import { dateOf, longDate, longDateTime, timeOf, waNumber } from "./format.ts";
 
-/** "viernes 13 de noviembre a las 10:00 h", para ir a mitad de una frase. */
 const when = (d: Date) => longDateTime(d).toLowerCase();
 
-/** El día y la hora, grandes, entre dos líneas. */
 const whenRow = (label: string, d: Date) =>
   bandRow(
     box(
@@ -14,13 +12,11 @@ const whenRow = (label: string, d: Date) =>
     )
   );
 
-/** Una línea "Dato: valor" chica, gris. */
 const fact = (label: string, value: string) =>
   `<div style="${F};font-size:15px;line-height:26px;color:#a3a3a3">${label}: <span style="color:#ffffff">${value}</span></div>`;
 
-export type RequestEmail = { name: string; email: string | null; phone: string | null; coach: string | null; start: Date };
+type RequestEmail = { name: string; email: string | null; phone: string | null; coach: string | null; start: Date };
 
-/** Al Zar: alguien pidió un turno. Lo que viene de la base va escapado. */
 export function renderRequestEmail(r: RequestEmail) {
   const phone = r.phone && waNumber(r.phone);
   const facts = [
@@ -35,7 +31,7 @@ export function renderRequestEmail(r: RequestEmail) {
     whenRow("Para el", r.start) +
     `<tr><td class="p" style="padding:24px 40px 0">${box(facts.join(""))}</td></tr>\n` +
     textRow("Confirmalo, movelo o rechazalo desde la agenda. Cuando lo confirmes, al cliente le llega un correo.") +
-    buttonRow(`${SITE}/portal/agenda`, "Ver en la agenda", 238);
+    buttonRow(`${portalUrl}/agenda`, "Ver en la agenda", 238);
   return {
     subject: `Pedido de turno: ${r.name}, ${when(r.start)}`,
     html: page({ title: "Nuevo pedido de turno", preheader: `${esc(r.name)} pidió un turno para el ${when(r.start)}.`, rows }),
@@ -43,9 +39,8 @@ export function renderRequestEmail(r: RequestEmail) {
   };
 }
 
-export type ConfirmedEmail = { name: string; start: Date; requested: Date | null };
+type ConfirmedEmail = { name: string; start: Date; requested: Date | null };
 
-/** Al cliente: su turno está confirmado. `requested` es lo que había pedido, si se lo movieron. */
 export function renderConfirmedEmail(c: ConfirmedEmail) {
   const moved = c.requested && c.requested.getTime() !== c.start.getTime();
   const rows =
@@ -54,9 +49,9 @@ export function renderConfirmedEmail(c: ConfirmedEmail) {
     whenRow("Tu turno", c.start) +
     (moved ? textRow(`Lo habías pedido para el ${when(c.requested!)}: te lo pasamos a este horario.`, 20) : "") +
     textRow(
-      `<strong style="color:#ffffff">Dónde:</strong> The VIP by Zar del Fitness, Av. Álvarez Thomas 847, Colegiales.<br>Si no podés venir, cancelalo desde Mi Portal así liberás el horario.`
+      `<strong style="color:#ffffff">Dónde:</strong> ${esc(gym.gimnasio)}, ${esc(gymStreet)}.<br>Si no podés venir, cancelalo desde Mi Portal así liberás el horario.`
     ) +
-    buttonRow(`${SITE}/portal/turno`, "Ver mi turno", 198);
+    buttonRow(`${portalUrl}/turno`, "Ver mi turno", 198);
   return {
     subject: "Tu turno está confirmado",
     html: page({

@@ -61,7 +61,6 @@
   color: var(--black);
 }
 
-/* Alto animado con grid-template-rows 0fr → 1fr */
 .a {
   display: grid;
   grid-template-rows: 0fr;

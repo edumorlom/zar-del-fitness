@@ -1,9 +1,10 @@
 import { Reveals } from "@/components/motion/Reveals";
 import { canHandlePayments, isTeam, SCOPE_LABEL } from "~/lib/access";
 import type { Viewer } from "~/lib/auth";
-import { PostHogIdentify } from "./DiguiIdentify";
+import { PostHogIdentify } from "./PostHogIdentify";
 import { initials } from "./Person";
-import { SIGN_OUT, SignOut } from "./Shell";
+import { SIGN_OUT } from "@/lib/portal-path";
+import { SignOut } from "~/components/SignOut";
 import { Sidebar, type NavItem } from "./Sidebar";
 import { SiteHeader } from "./SiteHeader";
 import { Title } from "./Title";

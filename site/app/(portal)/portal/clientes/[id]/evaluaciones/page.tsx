@@ -9,7 +9,6 @@ import { getCheckins, getClient } from "~/lib/data";
 
 export const metadata: Metadata = { title: "Detalle de evaluaciones" };
 
-/** Todos los parámetros de todas las evaluaciones, con la variación contra la anterior. */
 export default async function EvaluationsPage({ params }: { params: Promise<{ id: string }> }) {
   const viewer = await requireViewer();
   const id = Number((await params).id);

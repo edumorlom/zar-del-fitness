@@ -5,6 +5,9 @@
    ========================================================= */
 
 :root {
+  --motion-spin: spin;
+  --motion-shimmer: shimmer 7s linear infinite;
+  --motion-pulse: pulse;
   --black: #000000;
   --ink: #131313;
   --ink-2: #1b1b1b;
@@ -309,7 +312,7 @@ ol {
   }
   /* La línea dorada sigue con el brillo de .gold-text: el `animation` de arriba lo pisaría. */
   [data-lines][data-anim="in"] .ln > .gold-text {
-    animation: reveal-line 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards, shimmer 7s linear infinite;
+    animation: reveal-line 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards, var(--motion-shimmer);
   }
 
   [data-reveal-img][data-anim="wait"] {
@@ -351,7 +354,7 @@ ol {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: shimmer 7s linear infinite;
+  animation: var(--motion-shimmer);
   /* área extra para que los acentos (Á, Í) también reciban el degradé */
   padding-block: 0.16em;
   margin-block: -0.16em;

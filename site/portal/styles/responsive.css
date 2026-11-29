@@ -1,0 +1,174 @@
+.table-wrap {
+  /* Ancla los textos sólo para lectores de pantalla (.sr-only, absolutos): si no, se escapan del scroll y ensanchan la página */
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+/* Degradado en el borde que todavía tiene columnas: avisa que la tabla se desliza (ScrollTable) */
+.table-scroll {
+  position: relative;
+  overflow: hidden;
+}
+.table-scroll::before,
+.table-scroll::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 56px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.table-scroll::before {
+  left: 0;
+  background: linear-gradient(to right, var(--ink), transparent);
+}
+.table-scroll::after {
+  right: 0;
+  background: linear-gradient(to left, var(--ink) 15%, transparent);
+}
+.table-scroll[data-more-right]::after {
+  opacity: 1;
+}
+
+.table-scroll[data-more-left]:not(:has(.table--pin, .matrix))::before {
+  opacity: 1;
+}
+.table-scroll[data-more-left] .table--pin th:first-child,
+.table-scroll[data-more-left] .table--pin td:first-child,
+.table-scroll[data-more-left] .matrix th[scope="row"] {
+  box-shadow: 12px 0 16px -8px rgba(0, 0, 0, 0.85);
+}
+
+.table--pin th:first-child,
+.table--pin td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--ink);
+}
+
+.matrix th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--ink);
+}
+.chip {
+  max-width: 100%;
+}
+.move[open] {
+  flex-basis: 100%;
+}
+@media (max-width: 760px) {
+
+  .chip {
+    white-space: normal;
+  }
+  .table:not(.table--compact) th,
+  .table:not(.table--compact) td {
+    padding: 14px;
+  }
+  .table--compact th,
+  .table--compact td {
+    padding: 12px 6px;
+  }
+  .matrix th[scope="row"] {
+    max-width: 128px;
+    white-space: normal;
+  }
+  .page-head__actions,
+  .page-head__actions > * {
+    flex: 1 1 auto;
+  }
+  .page-head__actions .btn {
+    justify-content: center;
+  }
+  .appt__actions {
+    width: 100%;
+  }
+  .stat,
+  .kpi,
+  .panel-card,
+  .profile,
+  .comp,
+  .evo {
+    padding-inline: 18px;
+  }
+  .evo__tabs {
+    width: 100%;
+  }
+  .evo__tab {
+    flex: 1 1 auto;
+  }
+  .search input {
+    width: 100%;
+  }
+  .danger {
+    padding: 18px;
+  }
+  .win {
+    padding: 18px;
+    gap: 14px;
+  }
+  .coach__body {
+    padding: 0 18px 22px;
+  }
+  .cal__head {
+    padding: 16px;
+  }
+  .cal__wd {
+    letter-spacing: 0.08em;
+  }
+  .tile {
+    padding: 14px 16px;
+  }
+}
+@media (max-width: 380px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .seg__legend {
+    grid-template-columns: 1fr;
+  }
+}
+/* iOS agranda la página al tocar un campo con letra de menos de 16px */
+@media (pointer: coarse), (max-width: 760px) {
+  .search input,
+  .field input,
+  .field select,
+  .field textarea,
+  .filters select,
+  .filters__search,
+  .move__form input {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .back,
+  .link-sm,
+  .link-arrow,
+  .kpi__foot a,
+  .kpi__note a {
+    display: inline-block;
+    padding-block: 11px;
+    margin-block: -11px;
+  }
+  .back {
+    margin-block: -11px calc(-11px - clamp(40px, 7vw, 72px));
+  }
+  .admin__main .back {
+    margin-bottom: -27px;
+  }
+  .check input {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stat:hover {
+    transform: none;
+  }
+}

@@ -1,12 +1,14 @@
-// Los pagos del pase: qué planes se pagan desde el portal, cuándo se ofrece pagar, hasta cuándo extiende cada pago y
-// cómo se lee lo que manda Mercado Pago. Sin base ni servidor: lo usan las páginas, las acciones y los tests.
 import { locales, type Lang } from "../../lib/i18n.ts";
-import { daysBetween } from "./clients.ts";
+import { addMonths, daysBetween } from "./calendar.ts";
+import plans from "../../../db/planes.json" with { type: "json" };
 
-export const METHODS = ["mercadopago", "cash", "card"] as const;
+export const IN_PERSON = ["cash", "card"] as const;
+export type InPersonMethod = (typeof IN_PERSON)[number];
+export const isInPerson = (method: string): method is InPersonMethod => IN_PERSON.some((m) => m === method);
+export const METHODS = ["mercadopago", ...IN_PERSON] as const;
 export type Method = (typeof METHODS)[number];
-/** Lo que carga el equipo en el gimnasio. Mercado Pago lo paga el cliente desde su portal. */
-export const IN_PERSON = ["cash", "card"] as const satisfies readonly Method[];
+export const PAYMENT_STATUSES = ["pending", "approved", "cancelled"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
 export const METHOD_LABEL: Record<Method, { es: string; en: string }> = {
   mercadopago: { es: "Mercado Pago", en: "Mercado Pago" },
@@ -14,14 +16,13 @@ export const METHOD_LABEL: Record<Method, { es: string; en: string }> = {
   card: { es: "Tarjeta en el local", en: "Card at the gym" },
 };
 
-/**
- * Los planes de la ficha (users.plan) que se pagan desde el portal, con su id en db/planes.json (de ahí sale el precio).
- * Por ahora, sólo Premium: para sumar otro, agregarlo acá.
- */
-export const PAYABLE_PLANS: Record<string, string> = { Premium: "premium" };
-export const isPayable = (plan: string | null): plan is string => plan !== null && Object.hasOwn(PAYABLE_PLANS, plan);
+export const PASS_PLAN = "Premium";
+export const isPayable = (plan: string | null): plan is typeof PASS_PLAN => plan === PASS_PLAN;
+const premium = plans.find((p) => p.id === "premium");
+const price = premium?.precios[0];
+export const planPrice = (plan: string | null) =>
+  isPayable(plan) && premium && price ? { amount: price.monto, currency: price.moneda, name: premium.nombre.es } : null;
 
-/** Cuántos días antes de vencer el pase está "por vencer": se le avisa al cliente y el equipo lo ve en Pagos. */
 export const PASS_DUE_DAYS = 7;
 
 export type PassStatus = "al-dia" | "por-vencer" | "vencido" | "sin-fecha";
@@ -44,30 +45,17 @@ export function passStatus(expires: string | null, today: string): PassStatus {
  * ¿Puede pagar con Mercado Pago desde su perfil? Si su plan se paga desde el portal y está activo, en cualquier momento:
  * pagar antes no le hace perder días (extendPass suma el mes a su vencimiento), y sin vencimiento cargado arranca hoy.
  */
-export const canPayOnline = (c: { plan: string | null; active: boolean }) => isPayable(c.plan) && c.active;
-
-/** "AAAA-MM-DD" + n meses. Si ese día no existe en el mes, el último (31/01 + 1 → 28/02), como hace Postgres. */
-export function addMonths(date: string, n: number) {
-  const [y, m, d] = date.split("-").map(Number);
-  const total = y * 12 + (m - 1) + n;
-  const year = Math.floor(total / 12);
-  const month = total - year * 12;
-  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  return `${year}-${String(month + 1).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
-}
+export const canPayOnline = <T extends { plan: string | null; active: boolean }>(c: T): c is T & { plan: typeof PASS_PLAN } => isPayable(c.plan) && c.active;
 
 /**
  * El vencimiento después de pagar: un mes más desde el vencimiento si todavía no pasó (pagar antes no le hace perder
  * días), o desde hoy si ya venció o no tenía.
  */
-export const extendPass = (expires: string | null, today: string, months = 1) =>
-  addMonths(expires && expires >= today ? expires : today, months);
+export const extendPass = (expires: string | null, today: string) =>
+  addMonths(expires && expires >= today ? expires : today, 1);
 
-/** 450000 → "$ 450.000" ("ARS 450,000" en inglés). */
 export const money = (n: number, currency = "ARS", lang: Lang = "es") =>
   new Intl.NumberFormat(locales[lang].intl, { style: "currency", currency, maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(n);
-
-// ---------- Mercado Pago ----------
 
 /** Lo que importa de un pago de Mercado Pago (GET /v1/payments/:id). */
 export type MpPayment = {
@@ -83,6 +71,17 @@ export const MP_IN_PROCESS = ["pending", "in_process", "authorized"];
 /** Estados de un pago aprobado que se devolvió: el pase vuelve a como estaba. */
 export const MP_REVERSED = ["refunded", "charged_back", "cancelled"];
 
+export function paymentState(p: { status: PaymentStatus; mp_status: string | null }) {
+  if (p.status !== "pending") return p.status;
+  return MP_IN_PROCESS.includes(p.mp_status ?? "") ? "processing" : "review";
+}
+
+export function mpPaymentId(value: unknown) {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const id = String(value);
+  return /^\d{1,20}$/.test(id) ? id : null;
+}
+
 /**
  * El id del pago de un aviso de Mercado Pago, o null si no es de un pago. Llegan en dos formatos: Webhooks
  * (?type=payment&data.id=…, o en el cuerpo { type, data: { id } }) e IPN (?topic=payment&id=…).
@@ -91,8 +90,7 @@ export function notifiedPaymentId(query: URLSearchParams, body: unknown): string
   const b = (typeof body === "object" && body !== null ? body : {}) as { type?: unknown; topic?: unknown; data?: { id?: unknown } };
   const type = query.get("type") ?? query.get("topic") ?? b.type ?? b.topic;
   if (type !== "payment") return null;
-  const id = String(query.get("data.id") ?? b.data?.id ?? query.get("id") ?? "");
-  return /^\d{1,20}$/.test(id) ? id : null;
+  return mpPaymentId(query.get("data.id") ?? b.data?.id ?? query.get("id"));
 }
 
 /**

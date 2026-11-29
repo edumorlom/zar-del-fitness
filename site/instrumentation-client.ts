@@ -1,8 +1,9 @@
+import { isPortalPath } from "@/lib/portal-path";
 import posthog from "posthog-js";
 
 const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
-const isPortal = /^\/(?:portal|archivos)(?:\/|$)/.test(window.location.pathname);
+const isPortal = isPortalPath(window.location.pathname);
 
 // Los eventos explícitos del portal requieren que también se configure el host.
 if (token && (host || !isPortal)) {

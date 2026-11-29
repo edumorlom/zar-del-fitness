@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hasClerkSession, signedIn } from "./digui-cookie.ts";
+import { hasClerkSession, signedIn } from "./clerk-cookies.ts";
 
 test("con sesión sólo si Clerk tiene un __client_uat que no es 0", () => {
   assert.equal(signedIn("a=1; __client_uat=1762530000"), true);

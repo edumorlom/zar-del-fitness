@@ -85,7 +85,6 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
-/** Un ícono: apunta con <use> a su dibujo en el IconSprite, para no repetir el dibujo en cada uso. */
 export function Icon({ name, className = "icon", ...rest }: { name: IconName } & SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...rest}>

@@ -3,10 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
-/**
- * Los filtros de una lista: un formulario GET (la búsqueda y los filtros quedan en la URL, se pueden compartir) que se
- * manda solo al cambiar un desplegable. La búsqueda se manda sola al dejar de escribir (o con Enter).
- */
 export function Filters({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);

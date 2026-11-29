@@ -2,10 +2,11 @@ import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { whatsapp } from "@/lib/content";
+import { whatsapp } from "@/lib/site-address";
 import { pick } from "@/lib/i18n";
 import { LoginBackdrop } from "~/components/LoginBackdrop";
-import { SIGN_OUT, SignOut } from "~/components/Shell";
+import { SIGN_OUT } from "@/lib/portal-path";
+import { SignOut } from "~/components/SignOut";
 import { SiteHeader } from "~/components/SiteHeader";
 import { Title } from "~/components/Title";
 import { getViewer } from "~/lib/auth";
@@ -13,7 +14,6 @@ import { getLang } from "~/lib/lang";
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Sin acceso", "No access") });
 
-// Entró con Clerk, pero su correo no está cargado en el portal.
 export default async function NoAccessPage() {
   const viewer = await getViewer();
   if (!viewer) redirect("/portal/ingresar");

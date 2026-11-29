@@ -1,8 +1,6 @@
 import { PLANS, STATUS_LABEL, type ControlStatus } from "~/lib/clients";
 import type { Coach } from "~/lib/data";
 
-// Los desplegables de los filtros (Filters.tsx) que se repiten entre el dashboard y la lista de clientes.
-
 export function CoachSelect({ coaches, value }: { coaches: Coach[]; value?: string }) {
   return (
     <select name="coach" defaultValue={value ?? ""} aria-label="Coach">
@@ -16,7 +14,6 @@ export function CoachSelect({ coaches, value }: { coaches: Coach[]; value?: stri
   );
 }
 
-/** "-": sin plan (listClients lo entiende así). */
 export function PlanSelect({ value }: { value?: string }) {
   return (
     <select name="plan" defaultValue={value ?? ""} aria-label="Plan">

@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n";
 import styles from "./FinalCta.module.css";
 
 export function FinalCta({ lang }: { lang: Lang }) {
-  const { t, contact, links } = content(lang);
+  const { t, contact, links, onlineOffer } = content(lang);
   return (
     <section className={styles.cta}>
       <div className={styles.glow} aria-hidden="true" />
@@ -17,7 +17,7 @@ export function FinalCta({ lang }: { lang: Lang }) {
           <em className="serif">{t.final.subtitulo}</em>
         </p>
         <div className={styles.ctas} data-reveal>
-          <a className="btn btn--gold btn--lg" href={links.retoOnline} data-magnetic>
+          <a className="btn btn--gold btn--lg" href={onlineOffer.href} data-magnetic>
             <span>{t.final.boton}</span>
             <Icon name="arrow" />
           </a>

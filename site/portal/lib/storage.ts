@@ -2,7 +2,7 @@
 // revisa quién pide y lo manda a un enlace firmado que vence en minutos. Firma S3 (SigV4) a mano, sin el SDK de AWS.
 import { createHash, createHmac } from "node:crypto";
 
-export type Bucket = { endpoint: string; name: string; accessKeyId: string; secretAccessKey: string; region: string };
+type Bucket = { endpoint: string; name: string; accessKeyId: string; secretAccessKey: string; region: string };
 
 export function bucketFromEnv(): Bucket | null {
   const { BUCKET_ENDPOINT, BUCKET_NAME, BUCKET_ACCESS_KEY_ID, BUCKET_SECRET_ACCESS_KEY } = process.env;
@@ -15,12 +15,6 @@ export function bucketFromEnv(): Bucket | null {
     region: process.env.BUCKET_REGION || "auto",
   };
 }
-
-/**
- * Las claves que puede pedir el portal, por el id del portal anterior del cliente: su foto, su certificado o una de sus
- * fotos de progreso (progreso/<uuid>).
- */
-export const FILE_KEY = /^alumnos\/([0-9a-f-]{36})\/(foto|certificado|progreso\/[0-9a-f-]{36})\.(jpg|jpeg|png|pdf)$/;
 
 const encode = (s: string) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -50,29 +44,6 @@ export function signedUrl(bucket: Bucket, key: string, now = new Date(), expires
   return `https://${host}${path}?${query}&X-Amz-Signature=${signature}`;
 }
 
-/** Una foto del celular. Con el resto del formulario tiene que entrar en serverActions.bodySizeLimit (next.config.ts). */
-export const PHOTO_MAX_MB = 5;
-
-export type Photo = { bytes: Uint8Array<ArrayBuffer>; type: "jpg" | "png"; contentType: string };
-
-/** La foto que vino en un formulario, leída y revisada (JPG o PNG de verdad, hasta PHOTO_MAX_MB), o por qué no sirve. */
-export async function readPhoto(file: unknown): Promise<Photo | { error: string }> {
-  if (!(file instanceof File) || file.size === 0) return { error: "Elegí una foto." };
-  if (file.size > PHOTO_MAX_MB * 1024 * 1024) return { error: `La foto pesa más de ${PHOTO_MAX_MB} MB.` };
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const type = imageType(bytes);
-  if (!type) return { error: "La foto tiene que ser JPG o PNG." };
-  return { bytes, type, contentType: type === "png" ? "image/png" : "image/jpeg" };
-}
-
-/** JPG o PNG según los primeros bytes (lo que dice el navegador no alcanza); null si es otra cosa. */
-export function imageType(bytes: Uint8Array): "jpg" | "png" | null {
-  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpg";
-  if ([0x89, 0x50, 0x4e, 0x47].every((b, i) => bytes[i] === b)) return "png";
-  return null;
-}
-
-/** Sube un archivo al bucket con un PUT firmado. */
 export async function putObject(bucket: Bucket, key: string, body: Uint8Array<ArrayBuffer>, contentType: string) {
   const res = await fetch(signedUrl(bucket, key, new Date(), 300, "PUT"), {
     method: "PUT",
@@ -82,7 +53,6 @@ export async function putObject(bucket: Bucket, key: string, body: Uint8Array<Ar
   if (!res.ok) throw new Error(`Bucket PUT ${key}: ${res.status} ${await res.text()}`);
 }
 
-/** Borra un archivo del bucket con un DELETE firmado. */
 export async function deleteObject(bucket: Bucket, key: string) {
   const res = await fetch(signedUrl(bucket, key, new Date(), 300, "DELETE"), { method: "DELETE" });
   if (!res.ok && res.status !== 404) throw new Error(`Bucket DELETE ${key}: ${res.status} ${await res.text()}`);

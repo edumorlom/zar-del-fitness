@@ -1,29 +1,18 @@
 import "server-only";
 import type { PoolClient } from "pg";
-import planes from "@db/planes.json";
 import { PHOTO_URL } from "./data";
-import { db, tx } from "./db";
+import { GYM_TIME_ZONE } from "../../lib/gym-time.ts";
+import { db, isRowId, tx } from "./db";
 import { todayISO } from "./format";
-import { getPayment } from "./mercadopago";
-import { extendPass, isPayable, MP_IN_PROCESS, MP_REVERSED, mpMatches, PAYABLE_PLANS, type Method } from "./payments";
+import { createPreference, getPayment } from "./mercadopago";
+import { extendPass, MP_IN_PROCESS, MP_REVERSED, mpMatches, PASS_PLAN, type InPersonMethod, type Method, type PaymentStatus } from "./payments";
 
-// Los pagos en la base: acreditarlos (extender el pase), anularlos y listarlos. Las reglas están en payments.ts.
 // Cada cambio bloquea la fila del pago y después la del cliente, siempre en ese orden: dos avisos de Mercado Pago al
 // mismo tiempo, o un aviso y la vuelta del cliente al portal, no extienden el pase dos veces.
 
-type PlanJson = { id: string; nombre: { es: string }; precios: { monto: number; moneda: string }[] };
-
-/** El precio del pase de un plan que se paga desde el portal, de db/planes.json (el mismo que muestra el sitio). */
-export function planPrice(plan: string | null) {
-  if (!isPayable(plan)) return null;
-  const p = (planes as PlanJson[]).find((x) => x.id === PAYABLE_PLANS[plan]);
-  const price = p?.precios[0];
-  return p && price ? { amount: price.monto, currency: price.moneda, name: p.nombre.es } : null;
-}
-
-/** Aprueba el pago y le extiende el pase al cliente un mes. Devuelve el vencimiento nuevo. */
 async function credit(c: PoolClient, paymentId: number, clientId: number, mp: { id: string; status: string } | null = null) {
-  const { rows } = await c.query<{ pass_expires: string | null }>("select pass_expires from users where id = $1 for update", [clientId]);
+  // La FK de cada pago ya retiene KEY SHARE. NO KEY UPDATE permite acreditar otros pagos del mismo cliente en serie.
+  const { rows } = await c.query<{ pass_expires: string | null }>("select pass_expires from users where id = $1 for no key update", [clientId]);
   const before = rows[0]?.pass_expires ?? null;
   const after = extendPass(before, todayISO());
   await c.query("update users set pass_expires = $2 where id = $1", [clientId, after]);
@@ -36,7 +25,7 @@ async function credit(c: PoolClient, paymentId: number, clientId: number, mp: { 
   return after;
 }
 
-type Locked = { id: number; client_id: number; status: "pending" | "approved" | "cancelled"; amount: number; currency: string; plan: string; mp_payment_id: string | null; pass_before: string | null; pass_after: string | null };
+type Locked = { id: number; client_id: number; status: PaymentStatus; amount: number; currency: string; plan: string; mp_payment_id: string | null; pass_before: string | null; pass_after: string | null };
 const LOCKED = "id, client_id, status, amount, currency, plan, mp_payment_id, pass_before, pass_after";
 
 /**
@@ -53,8 +42,7 @@ async function revert(c: PoolClient, p: Locked, by: number | null, mpStatus: str
   return Boolean(rowCount);
 }
 
-/** Un pago en efectivo o con tarjeta en el local: ya cobrado, extiende el pase al guardarlo. */
-export async function recordInPerson(r: { clientId: number; plan: string; method: Method; amount: number; currency: string; note: string | null; by: number }) {
+export async function recordInPerson(r: { clientId: number; plan: string; method: InPersonMethod; amount: number; currency: string; note: string | null; by: number }) {
   return tx(async (c) => {
     const { rows } = await c.query<{ id: number }>(
       `insert into payments (client_id, method, plan, amount, currency, note, created_by) values ($1, $2, $3, $4, $5, $6, $7) returning id`,
@@ -64,7 +52,6 @@ export async function recordInPerson(r: { clientId: number; plan: string; method
   });
 }
 
-/** El admin anula un pago aprobado (un error de carga, o un pago que se devolvió). */
 export async function cancelPayment(id: number, by: number) {
   return tx(async (c) => {
     const { rows } = await c.query<Locked & { method: Method }>(`select ${LOCKED}, method from payments where id = $1 for update`, [id]);
@@ -74,7 +61,7 @@ export async function cancelPayment(id: number, by: number) {
   });
 }
 
-export type Settled =
+type Settled =
   | { state: "error" | "unknown" }
   | { state: "approved"; clientId: number; passAfter: string | null }
   | { state: "pending" | "rejected" | "review" | "reversed"; clientId: number };
@@ -85,13 +72,16 @@ export type Settled =
  * vez; uno devuelto (refunded, charged_back) se anula. "error": no se pudo preguntar a Mercado Pago (que vuelva a avisar).
  */
 export async function settleMercadoPago(mpId: string): Promise<Settled> {
-  const p = await getPayment(mpId);
-  if (!p) return { state: "error" };
-  const ref = Number(p.external_reference);
-  if (!Number.isSafeInteger(ref) || ref <= 0) return { state: "unknown" };
-  const id = String(p.id);
-
   return tx(async (c): Promise<Settled> => {
+    // Una devolución puede hacerse visible en el proveedor mientras la respuesta a un aviso anterior sigue en tránsito.
+    const charge = mpId.replace(/^0+(?=\d)/, "");
+    await c.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [`mercadopago:${charge}`]);
+    const p = await getPayment(mpId);
+    if (!p) return { state: "error" };
+    const ref = Number(p.external_reference);
+    if (!isRowId(ref)) return { state: "unknown" };
+    const id = String(p.id);
+
     const { rows } = await c.query<Locked & { method: string }>(`select ${LOCKED}, method from payments where id = $1 for update`, [ref]);
     const row = rows[0];
     if (!row || row.method !== "mercadopago") return { state: "unknown" };
@@ -130,22 +120,23 @@ export async function settleMercadoPago(mpId: string): Promise<Settled> {
   });
 }
 
-/** Una fila nueva para pagar con Mercado Pago: queda 'pending' hasta que Mercado Pago avisa que se aprobó. */
-export async function startMercadoPago(clientId: number, plan: string, amount: number, currency: string) {
+export async function beginCheckout(client: { id: number; plan: string; email: string | null }, price: { name: string; amount: number; currency: string }, base: string) {
   const { rows } = await db.query<{ id: number }>(
     "insert into payments (client_id, method, plan, amount, currency, created_by) values ($1, 'mercadopago', $2, $3, $4, $1) returning id",
-    [clientId, plan, amount, currency]
+    [client.id, client.plan, price.amount, price.currency]
   );
-  return rows[0].id;
+  const reference = rows[0].id;
+  const preference = await createPreference({
+    reference, title: `${price.name} · 1 mes`, amount: price.amount, currency: price.currency, email: client.email, base,
+  });
+  if (!preference) {
+    await db.query("delete from payments where id = $1 and status = 'pending'", [reference]);
+    return null;
+  }
+  await db.query("update payments set mp_preference_id = $2 where id = $1", [reference, preference.id]);
+  return preference.init_point;
 }
 
-export async function setPreference(id: number, preferenceId: string | null) {
-  // Sin preferencia (Mercado Pago no respondió), la fila no sirve: se borra para que no quede un pago fantasma.
-  if (preferenceId) await db.query("update payments set mp_preference_id = $2 where id = $1", [id, preferenceId]);
-  else await db.query("delete from payments where id = $1 and status = 'pending'", [id]);
-}
-
-/** ¿Tiene un pago de Mercado Pago en proceso (un ticket sin pagar, una tarjeta en revisión)? */
 export async function mpInProcess(clientId: number) {
   const { rowCount } = await db.query(
     "select 1 from payments where client_id = $1 and status = 'pending' and mp_status = any($2) and created_at > now() - interval '30 days'",
@@ -154,12 +145,12 @@ export async function mpInProcess(clientId: number) {
   return Boolean(rowCount);
 }
 
-export type PaymentRow = {
+type PaymentRow = {
   id: number;
   client_id: number;
   client_name: string;
   method: Method;
-  status: "pending" | "approved" | "cancelled";
+  status: PaymentStatus;
   amount: number;
   currency: string;
   pass_before: string | null;
@@ -188,7 +179,7 @@ export async function listPayments(limit = 100, clientId: number | null = null) 
   return rows;
 }
 
-export type PassRow = {
+type PassRow = {
   id: number;
   name: string;
   email: string | null;
@@ -206,9 +197,9 @@ export async function payablePasses() {
      from users u
      left join lateral (select approved_at, method from payments where client_id = u.id and status = 'approved'
                         order by approved_at desc limit 1) lp on true
-     where 'user' = any(u.scopes) and u.active and u.plan = any($1)
+     where 'user' = any(u.scopes) and u.active and u.plan = $1
      order by u.pass_expires nulls first, u.name`,
-    [Object.keys(PAYABLE_PLANS)]
+    [PASS_PLAN]
   );
   return rows;
 }
@@ -217,9 +208,9 @@ export async function payablePasses() {
 export async function totalsSince(day: string) {
   const { rows } = await db.query<{ method: Method; currency: string; total: number; n: number }>(
     `select method, currency, sum(amount)::numeric as total, count(*)::int as n from payments
-     where status = 'approved' and (approved_at at time zone 'America/Argentina/Buenos_Aires')::date >= $1
+     where status = 'approved' and (approved_at at time zone $2)::date >= $1
      group by method, currency`,
-    [day]
+    [day, GYM_TIME_ZONE]
   );
   return rows;
 }

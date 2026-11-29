@@ -17,7 +17,6 @@
 
 .cell {
   display: flex;
-  /* El tamaño del texto de la tarjeta escala con su ancho (4, 2 o 1 columnas) */
   container-type: inline-size;
 }
 
@@ -36,7 +35,6 @@
   isolation: isolate;
 }
 
-/* Borde que se ilumina donde está el puntero */
 .card::before {
   content: "";
   position: absolute;
@@ -70,7 +68,6 @@
   opacity: 1;
 }
 
-/* Destacada: borde dorado giratorio permanente */
 .featured {
   background: linear-gradient(180deg, #1b1b1b 0%, #131313 100%);
   border-color: transparent;

@@ -7,7 +7,6 @@ const COLORS = ["#D6A61D", "#E7C152", "#988858", "#DCDCDC", "#F3E3AD"];
 
 type P = { x: number; y: number; r: number; vy: number; vx: number; t: number; s: number; c: string };
 
-/** Destellos dorados/diamante que flotan, en referencia al logo. Se pausa fuera de pantalla. */
 export function Sparkles({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -46,7 +45,6 @@ export function Sparkles({ className }: { className?: string }) {
       ctx.globalAlpha = a;
       ctx.fillStyle = p.c;
       if (p.r > 1.6) {
-        // destello de 4 puntas
         const l = p.r * 3.2 * (0.6 + a * 0.6);
         ctx.beginPath();
         ctx.moveTo(p.x, p.y - l);

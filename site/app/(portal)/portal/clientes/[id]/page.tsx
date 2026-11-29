@@ -1,8 +1,10 @@
+import { daysBetween } from "~/lib/calendar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { addCheckin, deleteCheckin, deleteClient, saveDiet } from "~/actions";
+import { addCheckin, deleteCheckin, saveDiet } from "~/checkin-actions";
+import { deleteClient } from "~/client-actions";
 import { saveClientConsents } from "~/consent-actions";
 import { AdminShell, PageHead } from "~/components/AdminShell";
 import { CheckinFields } from "~/components/CheckinFields";
@@ -14,8 +16,9 @@ import { initials } from "~/components/Person";
 import { ProgressPhotos } from "~/components/ProgressPhotos";
 import { canManage } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
-import { age, bmi, bodyPoint, controlStatus, daysBetween, leanMass, STATUS_LABEL } from "~/lib/clients";
-import { CONSENT_KINDS, CONSENT_TEXT, getConsents, REQUIRED_CONSENTS } from "~/lib/consent";
+import { age, bmi, bodyPoint, controlStatus, leanMass, STATUS_LABEL } from "~/lib/clients";
+import { getConsents } from "~/lib/consent";
+import { CONSENT_KINDS, CONSENT_TEXT, requiredConsent } from "~/lib/consent-policy";
 import { getCheckins, getClient, getCoaches, getDiet, getProgressPhotos } from "~/lib/data";
 import { days, num, shortDate, todayISO } from "~/lib/format";
 import { isPayable, PASS_DUE_DAYS } from "~/lib/payments";
@@ -36,7 +39,6 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const client = await getClient(id);
-  // Un cliente que no es suyo es, para el coach, un cliente que no existe.
   if (!client || !canManage(viewer, client)) notFound();
   const admin = viewer.scopes.includes("admin");
   const [checkins, coaches, photos, diet, consents] = await Promise.all([
@@ -55,7 +57,6 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   const passLeft = client.pass_expires ? daysBetween(today, client.pass_expires) : null;
   const years = age(client.birth_year, today);
   const index = bmi(lastWeight, client.height_cm);
-  // A quién le llegan los correos de la evaluación y del plan (el cartel de Form dice "Enviando…" mientras salen).
   const mailTo = client.active ? client.email : null;
 
   return (
@@ -167,7 +168,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
           {CONSENT_KINDS.map((k) => {
             const c = consents[k];
             const title = CONSENT_TEXT[k].es.title.replace(/ \(opcional\)$/, "");
-            const cls = c?.granted ? "chip chip--gold" : c || REQUIRED_CONSENTS.includes(k) ? "chip chip--warn" : "chip chip--quiet";
+            const cls = c?.granted ? "chip chip--gold" : c || requiredConsent(k) ? "chip chip--warn" : "chip chip--quiet";
             return (
               <li key={k} className={cls} title={c ? `${c.source === "equipo" ? `Cargado por ${c.recorded_by_name ?? "el equipo"}` : "En el portal"} · versión ${c.version}` : undefined}>
                 {c?.granted ? "✓" : "✗"} {title}

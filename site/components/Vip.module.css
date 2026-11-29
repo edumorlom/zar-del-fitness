@@ -34,7 +34,6 @@
 .perk:last-child {
   border-bottom: 1px solid var(--line);
 }
-/* Línea dorada que crece al hover */
 .perk::before {
   content: "";
   position: absolute;

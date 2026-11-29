@@ -1,6 +1,7 @@
 [
   {
     "id": "ronald",
+    "imagen": "/img/ronald-hero.jpg",
     "nombre": "Ronald Medina",
     "apodo": { "es": "El Zar del Fitness", "en": "The Zar del Fitness" },
     "rol": { "es": "Fundador · Head coach", "en": "Founder · Head coach" },
@@ -28,6 +29,7 @@
   },
   {
     "id": "edwards",
+    "imagen": "/img/edwards-chacin.jpg",
     "nombre": "Edwards Chacín",
     "rol": { "es": "Entrenador", "en": "Trainer" },
     "bio": {

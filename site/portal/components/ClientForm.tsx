@@ -1,4 +1,4 @@
-import { saveClient } from "~/actions";
+import { saveClient } from "~/client-actions";
 import { SCOPE_LABEL, SCOPES } from "~/lib/access";
 import type { Viewer } from "~/lib/auth";
 import { age, BODY_TYPES, CONDITIONS, PLANS } from "~/lib/clients";
@@ -18,7 +18,6 @@ function Field({ label, hint, wide, children }: { label: string; hint?: string; 
   );
 }
 
-/** Lo que el coach también puede cambiar de sus clientes. */
 function Plan({ client }: { client?: Client }) {
   return (
     <>
@@ -32,10 +31,6 @@ function Plan({ client }: { client?: Client }) {
   );
 }
 
-/**
- * La ficha de un cliente (o de un coach o un admin: son la misma cuenta). El admin edita todo, en pasos, y crea cuentas
- * (sin `client`); recepción también las crea, sin elegir roles; el coach, el objetivo y el próximo control de sus clientes.
- */
 export function ClientForm({ viewer, client, coaches }: { viewer: Viewer; client?: Client; coaches: Coach[] }) {
   const admin = viewer.scopes.includes("admin");
   if (client && !admin)

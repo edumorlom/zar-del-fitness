@@ -1,7 +1,3 @@
-// Los episodios del podcast son videos de YouTube (db/podcasts.json). Lo usan lib/podcasts.ts y el script que baja
-// las miniaturas (scripts/copy-images.mjs). En JavaScript y no en TypeScript para que el script lo pueda importar con
-// Node.
-
 /**
  * El id de un video, de cualquiera de sus links: youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…, /embed/…
  * o /live/…. Si no es un link de YouTube, undefined.

@@ -1,6 +1,3 @@
-/* Las páginas legales: el encabezado y el cuerpo son los de las notas (BlogPost.module.css); acá, el índice, las tablas
-   y el recuadro de contacto. */
-
 .toc {
   margin-top: clamp(8px, 2vw, 24px);
   padding: 24px 28px;

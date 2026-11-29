@@ -11,7 +11,6 @@ import { Rich } from "./Rich";
 import type { Content } from "@/lib/content";
 import styles from "./Hero.module.css";
 
-/** Los textos y links del inicio, ya en el idioma de la página (los arma components/HomePage.tsx). */
 type HeroProps = {
   t: Content["t"]["inicio"];
   hashtag: { text: string; href: string };
@@ -155,7 +154,6 @@ export function Hero({ t, hashtag, cta, trailer, featuredPress, chips, cursorVid
   );
 }
 
-/** El contenido de la etiqueta de prensa del hero (un botón si es un video de YouTube, si no un link). */
 function PressTag({ label, title }: { label: string; title: string }) {
   return (
     <>

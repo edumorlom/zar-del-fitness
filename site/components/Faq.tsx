@@ -6,7 +6,6 @@ import { Lines } from "./Lines";
 import type { Content } from "@/lib/content";
 import styles from "./Faq.module.css";
 
-/** Los textos de db/textos.json (preguntas) y las preguntas de db/preguntas.json, ya en el idioma de la página. */
 export function Faq({ t, faqs, askHref }: { t: Content["t"]["preguntas"]; faqs: Content["faqs"]; askHref: string }) {
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();

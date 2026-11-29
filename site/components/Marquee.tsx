@@ -11,7 +11,6 @@ function Row({ items, direction, gold }: { items: Item[]; direction: 1 | -1; gol
   const ref = useRef<HTMLDivElement>(null);
   useMarquee(ref, `.${styles.track}`, { direction, speed: 2, skew: true });
 
-  // Duplicado dos veces para que el loop sea continuo.
   const content = [0, 1].map((k) => (
     <Fragment key={k}>
       {items.map((item, i) => (
@@ -33,7 +32,6 @@ function Row({ items, direction, gold }: { items: Item[]; direction: 1 | -1; gol
   );
 }
 
-/** Los textos de db/textos.json (cinta), ya en el idioma de la página. En la fila de arriba, uno sí y uno no van calados. */
 export function Marquee({ label, top, bottom }: { label: string; top: string[]; bottom: string[] }) {
   return (
     <section className={styles.band} aria-label={label}>

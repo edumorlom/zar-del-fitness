@@ -5,37 +5,15 @@ import { AdminShell, PageHead } from "~/components/AdminShell";
 import { ClientPicker } from "~/components/ClientPicker";
 import { Form } from "~/components/Form";
 import { requireViewer } from "~/lib/auth";
-import { DEFAULT_TEMPLATE } from "~/lib/broadcast-email";
-import { PLANS } from "~/lib/clients";
-import { marketingOptOuts } from "~/lib/consent";
-import { getBroadcastTemplate, listClients } from "~/lib/data";
-import { isEmail } from "~/lib/form";
+import { BODY_LIMIT, SUBJECT_LIMIT, broadcastAudience, broadcastGroups, getBroadcastTemplate } from "~/lib/broadcast";
 
 export const metadata: Metadata = { title: "Broadcast" };
 
-/** Un correo a muchos clientes a la vez (sólo el admin): la plantilla, y a quiénes, por grupo o uno por uno. */
 export default async function BroadcastPage() {
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("admin")) notFound();
-  const [all, saved, optedOut] = await Promise.all([listClients(viewer, { active: true }), getBroadcastTemplate(), marketingOptOuts()]);
-  const template = saved ?? DEFAULT_TEMPLATE;
-  const clients = all.filter((c) => isEmail(c.email));
-  const noEmail = all.length - clients.length;
-
-  // Cuántos hay en cada grupo y, de ellos, cuántos no reciben promociones (un aviso sí les llega).
-  const group = (value: string, label: string, f: (c: (typeof clients)[number]) => boolean) => {
-    const members = clients.filter(f);
-    return { value, label, n: members.length, out: members.filter((c) => optedOut.has(c.id)).length };
-  };
-  const coaches = [...new Map(clients.filter((c) => c.coach_id).map((c) => [c.coach_id!, c.coach_name ?? "Coach"])).entries()].sort((a, b) =>
-    a[1].localeCompare(b[1])
-  );
-  const groups = [
-    group("all", "Todos los clientes", () => true),
-    ...PLANS.map((p) => group(`plan:${p.id}`, `Plan ${p.label}`, (c) => c.plan === p.id)),
-    group("plan:-", "Sin plan", (c) => !c.plan),
-    ...coaches.map(([id, name]) => group(`coach:${id}`, `Clientes de ${name}`, (c) => c.coach_id === id)),
-  ];
+  const [{ clients, noEmail }, template] = await Promise.all([broadcastAudience(), getBroadcastTemplate()]);
+  const groups = broadcastGroups(clients);
   const outAll = groups[0].out;
 
   return (
@@ -59,11 +37,11 @@ export default async function BroadcastPage() {
         <div className="fields">
           <label className="field field--wide">
             <span className="field__label">Asunto</span>
-            <input name="subject" defaultValue={template.subject} maxLength={200} required />
+            <input name="subject" defaultValue={template.subject} maxLength={SUBJECT_LIMIT} required />
           </label>
           <label className="field field--wide">
             <span className="field__label">Mensaje</span>
-            <textarea name="body" defaultValue={template.body} rows={12} maxLength={10_000} required />
+            <textarea name="body" defaultValue={template.body} rows={12} maxLength={BODY_LIMIT} required />
             <span className="field__hint">
               {"{nombre}"} se cambia por el nombre de cada cliente. Una línea en blanco separa párrafos. Al enviar, la plantilla queda guardada para la
               próxima.

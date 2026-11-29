@@ -1,6 +1,3 @@
-// Las tarjetas que se repiten en las páginas del equipo: una cuenta (KPI), un aviso y "no hay nada".
-
-/** Una cuenta del dashboard o de Pagos: la etiqueta, la aclaración, el número grande (animado) y un pie. */
 export function Kpi({
   label,
   sub,
@@ -16,14 +13,10 @@ export function Kpi({
   sub: string;
   value: number | string;
   unit?: string;
-  /** Al lado del número, en gris: de cuántos ("12 de 40"). */
   of?: string;
-  /** Un monto ya escrito ("$ 450.000"): más chico y sin animar. */
   money?: boolean;
-  /** Debajo del número: un texto (va en gris) o algo propio (un link, una comparación). */
   foot?: React.ReactNode;
   wide?: boolean;
-  /** Lo demás de la tarjeta (la cobertura del dashboard): después del número. */
   children?: React.ReactNode;
 }) {
   return (
@@ -41,7 +34,6 @@ export function Kpi({
   );
 }
 
-/** Un aviso con borde dorado: el título en negrita y el texto en gris. Con `aside`, algo a la derecha (un botón). */
 export function Notice({
   title,
   text,
@@ -76,7 +68,6 @@ export function Notice({
   );
 }
 
-/** "Todavía no hay…": una tarjeta con el título grande y, si hace falta, por qué o qué hacer. */
 export function Empty({ title, text, reveal }: { title: string; text?: React.ReactNode; reveal?: boolean }) {
   return (
     <div className="card empty" data-reveal={reveal || undefined}>

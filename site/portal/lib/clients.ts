@@ -1,5 +1,4 @@
-// Lo que se elige de una lista en la ficha del cliente, y las reglas del seguimiento. Sin base ni servidor: lo usan las
-// páginas, los formularios y los tests.
+import { daysBetween } from "./calendar.ts";
 
 /** Los planes (los mismos que el sitio: db/planes.json "premium" y "general", más el online). */
 export const PLANS = [
@@ -22,8 +21,7 @@ export const CONDITIONS = [
 
 export const BODY_TYPES = ["Ectomorfo", "Mesomorfo", "Endomorfo"] as const;
 
-/** Cada cuánto se controla: al día hasta 30 días desde el último control, por vencer hasta 45, después atrasado. */
-export const DUE_DAYS = 30;
+const DUE_DAYS = 30;
 export const LATE_DAYS = 45;
 
 export type ControlStatus = "al-dia" | "por-vencer" | "atrasado" | "sin-control";
@@ -35,9 +33,6 @@ export const STATUS_LABEL: Record<ControlStatus, string> = {
   "sin-control": "Sin control",
 };
 
-/** Días entre dos fechas "AAAA-MM-DD" (b − a). */
-export const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
-
 export function controlStatus(last: string | null, today: string): ControlStatus {
   if (!last) return "sin-control";
   const d = daysBetween(last, today);
@@ -47,13 +42,9 @@ export function controlStatus(last: string | null, today: string): ControlStatus
 /** Edad aproximada: del portal anterior vino la edad, no la fecha de nacimiento (se guarda el año). */
 export const age = (birthYear: number | null, today: string) => (birthYear ? Number(today.slice(0, 4)) - birthYear : null);
 
-/** Índice de masa corporal, con un decimal. */
 export const bmi = (weightKg: number | null, heightCm: number | null) =>
   weightKg && heightCm ? Math.round((weightKg / (heightCm / 100) ** 2) * 10) / 10 : null;
 
-// ---------- La composición corporal ----------
-
-/** Lo que trae toda evaluación: el peso y el % graso. */
 export type Measured = { weight_kg: number; body_fat_pct: number };
 export const leanMass = (c: Measured) => c.weight_kg * (1 - c.body_fat_pct / 100);
 export const fatMass = (c: Measured) => (c.weight_kg * c.body_fat_pct) / 100;
@@ -68,26 +59,22 @@ export const BODY_STATS = [
   { key: "lean", label: "Masa magra", en: "Lean mass", unit: "kg", better: 1, delta: "kg", of: leanMass },
   { key: "fatKg", label: "Grasa", en: "Fat", unit: "kg", better: -1, delta: "kg", of: fatMass },
 ] as const;
-export type BodyStat = (typeof BODY_STATS)[number];
+type BodyStat = (typeof BODY_STATS)[number];
 export type BodyStatKey = BodyStat["key"];
 
-/** Una evaluación como punto de la evolución: las cuatro medidas, con su fecha. */
 export type BodyPoint = { date: string } & Record<BodyStatKey, number>;
-export const bodyPoint = (c: Measured & { date: string }): BodyPoint => ({
-  date: c.date,
-  weight: c.weight_kg,
-  fatPct: c.body_fat_pct,
-  lean: leanMass(c),
-  fatKg: fatMass(c),
-});
+export function bodyPoint(checkin: Measured & { date: string }): BodyPoint {
+  const point = { date: checkin.date } as BodyPoint;
+  for (const stat of BODY_STATS) point[stat.key] = stat.of(checkin);
+  return point;
+}
 
-/** Lo opcional de una evaluación, en el orden del detalle: perímetros (cm) y lo que da la balanza. */
 export const MEASURES = [
   { key: "chest_cm", label: "Pecho", en: "Chest", unit: "cm", group: "Perímetros", min: 40, max: 200, int: false },
-  { key: "bust_cm", label: "Busto", en: "Bust", unit: "cm", group: "Perímetros", min: 40, max: 200, int: false },
-  { key: "waist_cm", label: "Cintura", en: "Waist", unit: "cm", group: "Perímetros", min: 40, max: 220, int: false },
+  { key: "bust_cm", womenOnly: true, label: "Busto", en: "Bust", unit: "cm", group: "Perímetros", min: 40, max: 200, int: false },
+  { key: "waist_cm", womenOnly: true, label: "Cintura", en: "Waist", unit: "cm", group: "Perímetros", min: 40, max: 220, int: false },
   { key: "abdomen_cm", label: "Abdomen", en: "Abdomen", unit: "cm", group: "Perímetros", min: 40, max: 220, int: false },
-  { key: "hip_cm", label: "Cadera", en: "Hips", unit: "cm", group: "Perímetros", min: 40, max: 220, int: false },
+  { key: "hip_cm", womenOnly: true, label: "Cadera", en: "Hips", unit: "cm", group: "Perímetros", min: 40, max: 220, int: false },
   { key: "biceps_r_cm", label: "Bíceps derecho", en: "Right biceps", unit: "cm", group: "Perímetros", min: 10, max: 80, int: false },
   { key: "biceps_l_cm", label: "Bíceps izquierdo", en: "Left biceps", unit: "cm", group: "Perímetros", min: 10, max: 80, int: false },
   { key: "leg_r_cm", label: "Pierna derecha", en: "Right leg", unit: "cm", group: "Perímetros", min: 20, max: 120, int: false },
@@ -97,11 +84,7 @@ export const MEASURES = [
   { key: "bmr_kcal", label: "Metabolismo basal", en: "Basal metabolic rate", unit: "kcal", group: "Balanza", min: 500, max: 6000, int: true },
 ] as const;
 
-/** Lo que se mide sólo a las mujeres: a los hombres, la evaluación no lo pide. */
-const WOMEN_ONLY: readonly MeasureKey[] = ["bust_cm", "waist_cm", "hip_cm"];
-
-/** Lo que se le mide a un cliente según su sexo. Sin el sexo cargado, todo (mejor de más que perder una medida). */
-export const measuresFor = (sex: "M" | "F" | null) => MEASURES.filter((m) => sex !== "M" || !WOMEN_ONLY.includes(m.key));
+export const measuresFor = (sex: "M" | "F" | null) => MEASURES.filter((m) => sex !== "M" || !("womenOnly" in m));
 // El plan de alimentación, en el orden del día. Los nombres salen del portal anterior (sumar-to-sqlite.mjs).
 export const MEALS = [
   { key: "breakfast", label: "Desayuno", en: "Breakfast" },
@@ -111,4 +94,7 @@ export const MEALS = [
   { key: "dinner", label: "Cena", en: "Dinner" },
   { key: "supplements", label: "Suplementos", en: "Supplements" },
 ] as const;
+export const DIET_FIELDS = ["goal", ...MEALS.map((m) => m.key)] as const;
+export type DietFields = Record<(typeof DIET_FIELDS)[number], string | null>;
+
 export type MeasureKey = (typeof MEASURES)[number]["key"];

@@ -1,5 +1,6 @@
 // Arte de las tarjetas de programas. SVG inline (no <img>) para que use las tipografías del sitio.
-import type { Content, ProgramArtVariant } from "@/lib/content";
+import type { ProgramArtVariant } from "@/lib/programs";
+import type { Content } from "@/lib/content";
 import styles from "./ProgramArt.module.css";
 
 const W = 800;
@@ -8,7 +9,6 @@ const CX = W / 2;
 const CY = H / 2;
 const INK = "#1a1407";
 
-// Las palabras de las ilustraciones, de db/textos.json (programas.arte).
 type Words = Content["t"]["programas"]["arte"];
 
 // Borde festoneado del sello: r(θ) = R + a·cos(nθ)
@@ -70,7 +70,6 @@ function Backdrop({ id, double }: { id: string; double?: boolean }) {
   );
 }
 
-// Texto con sombra para darle volumen sobre el fondo
 function Title({ y, size, fill, className, spacing = 0, children }: {
   y: number;
   size: number;

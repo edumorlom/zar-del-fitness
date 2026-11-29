@@ -1,11 +1,7 @@
-/* Lo propio de la página de un episodio: el encabezado y las columnas vienen de BlogPost.module.css. */
-
 .guest {
   margin-top: 20px;
   color: var(--gold-light);
 }
-
-/* ---------- Video y resumen ---------- */
 
 .video {
   aspect-ratio: 16 / 9;

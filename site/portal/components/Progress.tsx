@@ -1,9 +1,9 @@
-// Mi progreso (app/(portal)/portal/mi-progreso): lo que ve el cliente de sí mismo, en su idioma y hablándole de vos.
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { payWithMercadoPago } from "~/payment-actions";
 import { BODY_STATS, bodyPoint, fatMass, leanMass } from "~/lib/clients";
-import type { Appointment, Checkin, Client } from "~/lib/data";
+import type { Appointment } from "~/lib/appointment-data";
+import type { Checkin, Client } from "~/lib/data";
 import { dateOf, days, daysUntil, longDate, monthYear, num, shortDate, timeOf, todayISO, waNumber } from "~/lib/format";
 import { Empty } from "./Cards";
 import { Evolution } from "./Evolution";
@@ -11,10 +11,10 @@ import { Form } from "./Form";
 import { initials } from "./Person";
 import { ScrollTable } from "./ScrollTable";
 import { Title } from "./Title";
-import { content } from "@/lib/content";
+import { legalPaths } from "@/lib/public-routes";
+import { siteCopy } from "@/lib/site-copy";
 import { pick, type Lang } from "@/lib/i18n";
 
-/** Lo que logró desde el primer control, si hay algo para festejar. */
 function win(checkins: Checkin[], lang: Lang) {
   const n = (v: number) => num(v, 1, lang);
   if (checkins.length < 2) return null;
@@ -22,27 +22,24 @@ function win(checkins: Checkin[], lang: Lang) {
   const last = checkins[checkins.length - 1];
   const fatDrop = first.body_fat_pct - last.body_fat_pct;
   const leanGain = leanMass(last) - leanMass(first);
-  if (lang === "en") {
-    if (fatDrop >= 0.5 && leanGain >= 0.5)
-      return {
-        title: "Body recomposition!",
-        text: <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat and gained <b>{n(leanGain)} kg</b> of lean mass. That&apos;s how it&apos;s done.</>,
-      };
-    if (fatDrop >= 0.5) return { title: "Losing fat!", text: <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat.</> };
-    if (leanGain >= 0.5) return { title: "Building muscle!", text: <>Since you started, you&apos;ve gained <b>{n(leanGain)} kg</b> of lean mass.</> };
-    return null;
-  }
-  if (fatDrop >= 0.5 && leanGain >= 0.5)
-    return {
-      title: "¡Recomposición corporal!",
-      text: (
-        <>
-          Desde que empezaste bajaste <b>{num(fatDrop)} puntos</b> de grasa y sumaste <b>{num(leanGain)} kg</b> de masa magra. Así se hace.
-        </>
-      ),
-    };
-  if (fatDrop >= 0.5) return { title: "¡Bajando grasa!", text: <>Desde que empezaste bajaste <b>{num(fatDrop)} puntos</b> de grasa.</> };
-  if (leanGain >= 0.5) return { title: "¡Sumando músculo!", text: <>Desde que empezaste sumaste <b>{num(leanGain)} kg</b> de masa magra.</> };
+  const tr = pick(lang);
+  const lostFat = fatDrop >= 0.5;
+  const gainedLean = leanGain >= 0.5;
+  if (lostFat && gainedLean) return {
+    title: tr("¡Recomposición corporal!", "Body recomposition!"),
+    text: tr(
+      <>Desde que empezaste bajaste <b>{n(fatDrop)} puntos</b> de grasa y sumaste <b>{n(leanGain)} kg</b> de masa magra. Así se hace.</>,
+      <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat and gained <b>{n(leanGain)} kg</b> of lean mass. That&apos;s how it&apos;s done.</>
+    ),
+  };
+  if (lostFat) return {
+    title: tr("¡Bajando grasa!", "Losing fat!"),
+    text: tr(<>Desde que empezaste bajaste <b>{n(fatDrop)} puntos</b> de grasa.</>, <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat.</>),
+  };
+  if (gainedLean) return {
+    title: tr("¡Sumando músculo!", "Building muscle!"),
+    text: tr(<>Desde que empezaste sumaste <b>{n(leanGain)} kg</b> de masa magra.</>, <>Since you started, you&apos;ve gained <b>{n(leanGain)} kg</b> of lean mass.</>),
+  };
   return null;
 }
 
@@ -66,13 +63,8 @@ function pass(expires: string | null, lang: Lang) {
   return { fact: n < 0 ? tr(`Venció el ${on}`, `Expired on ${on}`) : tr(`Vence el ${on}`, `Expires on ${on}`), note, warn: n <= 3 };
 }
 
-/**
- * El botón de Mercado Pago del pase: `amount`, el precio ya escrito; `processing`, si tiene un pago en proceso; `early`,
- * si el pase todavía no está por vencer (pagar es adelantar un mes).
- */
 export type PayOffer = { amount: string; processing: boolean; early: boolean };
 
-/** El saludo, los datos del plan y el coach. `pay`: puede pagar el pase con Mercado Pago (mi-progreso decide si su plan se paga desde el portal). */
 export function Hero({ client, checkins, appointment, pay, lang }: { client: Client; checkins: Checkin[]; appointment: Appointment | null; pay: PayOffer | null; lang: Lang }) {
   const tr = pick(lang);
   const firstName = client.name.split(/\s+/)[0];
@@ -138,10 +130,9 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
                       )}
                     </p>
                   )}
-                  {/* Antes de pagar, a la vista: los términos (art. 1107 del CCyC). */}
                   <p className="note note--legal">
                     {tr("Al pagar aceptás los ", "By paying you accept the ")}
-                    <a href={content(lang).pages.terminos}>{content(lang).t.legal.terminos}</a>
+                    <a href={legalPaths.terminos[lang]}>{siteCopy(lang).legal.terminos}</a>
                     {tr(". Sin débitos automáticos.", ". No automatic debits.")}
                   </p>
                   <Form action={payWithMercadoPago} submit={tr(`Pagar ${pay.amount}`, `Pay ${pay.amount}`)} button="btn btn--gold btn--sm" event="payment_checkout_started" className="inline-form" />
@@ -196,7 +187,6 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
   );
 }
 
-/** Mini gráfico de la serie, de izquierda (el primero) a derecha (el último). */
 function Spark({ values }: { values: number[] }) {
   if (values.length < 2) return null;
   const min = Math.min(...values);
@@ -211,8 +201,7 @@ function Spark({ values }: { values: number[] }) {
   );
 }
 
-/** El último control, la composición corporal, la evolución y el historial. Las secciones van numeradas desde `number`. */
-export function Results({ checkins, number = "01", lang }: { checkins: Checkin[]; number?: string; lang: Lang }) {
+export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang }) {
   const tr = pick(lang);
   const n = (v: number) => num(v, 1, lang);
   const last = checkins[checkins.length - 1];
@@ -224,7 +213,7 @@ export function Results({ checkins, number = "01", lang }: { checkins: Checkin[]
         <div className="block__head">
           <div>
             <p className="eyebrow">
-              <span className="num">{number}</span> {tr("Resultados", "Results")}
+              <span className="num">01</span> {tr("Resultados", "Results")}
             </p>
             <Title plain={tr("Tus", "Your")} accent={tr("controles", "check-ins")} />
           </div>
@@ -244,7 +233,7 @@ export function Results({ checkins, number = "01", lang }: { checkins: Checkin[]
         <div className="block__head">
           <div>
             <p className="eyebrow">
-              <span className="num">{number}</span> {tr("Resultados", "Results")}
+              <span className="num">01</span> {tr("Resultados", "Results")}
             </p>
             <Title plain={tr("Tu último", "Your latest")} accent={tr("control", "check-in")} />
             <p className="sub">
@@ -310,7 +299,6 @@ export function Results({ checkins, number = "01", lang }: { checkins: Checkin[]
           </div>
         </div>
 
-        {/* La tendencia necesita al menos dos controles */}
         {prev && <Evolution you lang={lang} points={checkins.map(bodyPoint)} />}
       </section>
 
@@ -318,7 +306,7 @@ export function Results({ checkins, number = "01", lang }: { checkins: Checkin[]
         <div className="block__head">
           <div>
             <p className="eyebrow">
-              <span className="num">{String(Number(number) + 1).padStart(2, "0")}</span> {tr("Historial", "History")}
+              <span className="num">02</span> {tr("Historial", "History")}
             </p>
             <Title plain={tr("Todos tus", "All your")} accent={tr("controles", "check-ins")} />
           </div>

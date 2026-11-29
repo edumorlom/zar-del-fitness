@@ -144,7 +144,6 @@
   transform: scaleX(0);
 }
 
-/* Sin animaciones: grilla normal en vez de scroll horizontal */
 @media (min-width: 960px) and (prefers-reduced-motion: reduce) {
   .track {
     flex-wrap: wrap;

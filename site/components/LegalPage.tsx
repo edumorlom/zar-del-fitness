@@ -1,14 +1,12 @@
-// Una página legal (términos y condiciones, política de privacidad), de db/legal/: ver lib/legal.ts.
-// Usa el encabezado y el cuerpo de las notas del blog (BlogPost.module.css), con un índice de las secciones.
-
 import { JsonLd } from "./JsonLd";
-import { Crumbs } from "./PageHero";
+import { ArticleHeader } from "./ArticleHeader";
 import { PageShell } from "./PageShell";
 import { content } from "@/lib/content";
 import { formatDate, otherLang, type Lang } from "@/lib/i18n";
-import { LEGAL_IDS, legalDocs, legalPaths, type LegalId } from "@/lib/legal";
+import { LEGAL_IDS, legalPaths, type LegalId } from "@/lib/public-routes";
+import { legalDocs } from "@/lib/legal";
 import { breadcrumbLd, pageMetadata, webPageLd } from "@/lib/seo";
-import post from "./BlogPost.module.css";
+import post from "./Article.module.css";
 import styles from "./LegalPage.module.css";
 
 export function legalMetadata(lang: Lang, id: LegalId) {
@@ -18,32 +16,26 @@ export function legalMetadata(lang: Lang, id: LegalId) {
 
 export function LegalPage({ lang, id }: { lang: Lang; id: LegalId }) {
   const doc = legalDocs[id][lang];
-  const { t, pages, contact } = content(lang);
+  const { t, contact } = content(lang);
   const others = LEGAL_IDS.filter((o) => o !== id).map((o) => legalDocs[o][lang]);
 
+  const crumbs = [{ name: doc.title, path: doc.path }];
   return (
     <PageShell lang={lang} alternate={legalPaths[id][otherLang(lang)]}>
       <JsonLd
         data={[
           { ...webPageLd({ lang, path: doc.path, name: doc.title, description: doc.description }), dateModified: doc.updated },
-          breadcrumbLd(lang, [{ name: doc.title, path: doc.path }]),
+          breadcrumbLd(lang, crumbs),
         ]}
       />
 
       <article>
-        <header className={post.head} id="top">
-          <div className={post.glow} aria-hidden="true" />
-          <div className={post.narrow}>
-            <Crumbs home={{ name: t.general.inicio, path: pages.home }} crumbs={[{ name: doc.title, path: doc.path }]} label={t.general.migasDePan} className={post.crumbs} />
-            <p className={post.meta}>
-              <span className="tag">{t.legal.antetitulo}</span>
-              <span>
-                {t.legal.actualizado} <time dateTime={doc.updated}>{formatDate(doc.updated, lang)}</time>
-              </span>
-            </p>
-            <h1 className={post.title}>{doc.title}</h1>
-          </div>
-        </header>
+        <ArticleHeader lang={lang} crumbs={crumbs} title={doc.title} meta={<>
+            <span className="tag">{t.legal.antetitulo}</span>
+            <span>
+              {t.legal.actualizado} <time dateTime={doc.updated}>{formatDate(doc.updated, lang)}</time>
+            </span>
+          </>} />
 
         <div className={post.narrow}>
           {doc.toc.length > 2 && (

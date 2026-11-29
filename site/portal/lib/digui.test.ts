@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { newChatSession, SESSION_SECONDS, signVisitor, validChatSession } from "./digui.ts";
+import { newChatSession, SESSION_SECONDS, validChatSession } from "./chat-session.ts";
+import { signVisitor } from "./digui.ts";
 
 test("la firma es la misma que verifica Digui (su assistant/test_sql.py)", () => {
   assert.equal(

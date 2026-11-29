@@ -2,7 +2,6 @@
 // serverActions.bodySizeLimit de next.config.ts, y ahí Next.js corta el pedido con un error ("Body exceeded … limit")
 // antes de llegar a la acción: la página se cae en vez de mostrar el mensaje.
 
-/** El lado más largo de la foto que se sube: alcanza para verla a pantalla completa y pesa unos cientos de KB. */
 const MAX_SIDE = 1600;
 
 /**

@@ -1,7 +1,8 @@
 import "server-only";
 import type { PoolClient } from "pg";
 import { clerkClient } from "@clerk/nextjs/server";
-import { portalUrl } from "@/lib/content";
+import { portalUrl } from "@/lib/site-address";
+import { GYM_TIME_ZONE } from "../../lib/gym-time.ts";
 import { db } from "./db";
 import type { Interval } from "./slots";
 
@@ -13,9 +14,8 @@ export const CALENDAR_SCOPES = [
   "https://www.googleapis.com/auth/calendar.freebusy",
 ];
 const API = "https://www.googleapis.com/calendar/v3";
-const TZ = "America/Argentina/Buenos_Aires";
 
-export type CalendarStatus = "connected" | "not-signed-in" | "no-permission";
+type CalendarStatus = "connected" | "not-signed-in" | "no-permission";
 
 async function token(connection: Pick<PoolClient, "query"> = db): Promise<{ status: CalendarStatus; token?: string }> {
   const { rows } = await connection.query<{ clerk_id: string | null }>("select clerk_id from users where email = $1", [CALENDAR_OWNER]);
@@ -38,25 +38,29 @@ export async function calendarStatus() {
 async function call(method: string, path: string, body?: unknown, connection: Pick<PoolClient, "query"> = db) {
   const t = await token(connection);
   if (!t.token) return null;
-  const res = await fetch(`${API}${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${t.token}`, "Content-Type": "application/json" },
-    body: body ? JSON.stringify(body) : undefined,
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    console.error(`Google Calendar ${method} ${path}: ${res.status} ${await res.text()}`);
+  try {
+    const res = await fetch(`${API}${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${t.token}`, "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      console.error(`Google Calendar ${method} ${path}: ${res.status} ${await res.text()}`);
+      return null;
+    }
+    return res.status === 204 ? {} : await res.json();
+  } catch (error) {
+    console.error(`Google Calendar ${method} ${path}`, error);
     return null;
   }
-  return res.status === 204 ? {} : res.json();
 }
 
-/** Lo ocupado en el calendario del Zar entre dos momentos. null: sin conexión (se ofrece todo el horario). */
 export async function busy(from: Date, to: Date, connection: Pick<PoolClient, "query"> = db): Promise<Interval[] | null> {
   const r = await call("POST", "/freeBusy", {
     timeMin: from.toISOString(),
     timeMax: to.toISOString(),
-    timeZone: TZ,
+    timeZone: GYM_TIME_ZONE,
     items: [{ id: "primary" }],
   }, connection);
   const list = r?.calendars?.primary?.busy as { start: string; end: string }[] | undefined;
@@ -88,13 +92,12 @@ type Event = { start: Date; end: Date; client: string; email: string | null; coa
 const eventBody = (e: Event) => ({
   summary: `Control · ${e.client}`,
   description: `Control de Mi progreso${e.coach ? ` (coach: ${e.coach})` : ""}. Turno desde ${portalUrl.replace("https://", "")}.`,
-  start: { dateTime: e.start.toISOString(), timeZone: TZ },
-  end: { dateTime: e.end.toISOString(), timeZone: TZ },
+  start: { dateTime: e.start.toISOString(), timeZone: GYM_TIME_ZONE },
+  end: { dateTime: e.end.toISOString(), timeZone: GYM_TIME_ZONE },
   // Como invitado: Google le manda el aviso al cliente (y los cambios y la cancelación)
   attendees: e.email ? [{ email: e.email }] : [],
 });
 
-/** Crea el evento y devuelve su id (null si no hay conexión o falló). */
 export async function createEvent(e: Event, connection: Pick<PoolClient, "query"> = db): Promise<string | null> {
   const r = await call("POST", "/calendars/primary/events?sendUpdates=all", eventBody(e), connection);
   return (r?.id as string | undefined) ?? null;
@@ -104,6 +107,6 @@ export async function moveEvent(id: string, e: Event, connection: Pick<PoolClien
   return Boolean(await call("PATCH", `/calendars/primary/events/${encodeURIComponent(id)}?sendUpdates=all`, eventBody(e), connection));
 }
 
-export async function deleteEvent(id: string) {
-  return Boolean(await call("DELETE", `/calendars/primary/events/${encodeURIComponent(id)}?sendUpdates=all`));
+export async function deleteEvent(id: string, connection: Pick<PoolClient, "query"> = db) {
+  return Boolean(await call("DELETE", `/calendars/primary/events/${encodeURIComponent(id)}?sendUpdates=all`, undefined, connection));
 }

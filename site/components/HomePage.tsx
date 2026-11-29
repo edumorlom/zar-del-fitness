@@ -13,12 +13,12 @@ import { Faq } from "./Faq";
 import { FinalCta } from "./FinalCta";
 import { JsonLd } from "./JsonLd";
 import { content, videos } from "@/lib/content";
-import { homePath, localeAlternates, otherLang, type Lang } from "@/lib/i18n";
+import { routes } from "@/lib/public-routes";
+import { otherLang, type Lang } from "@/lib/i18n";
 import { faqLd, pageMetadata, webPageLd } from "@/lib/seo";
 
-const alternates = localeAlternates("/");
+const alternates = routes.home;
 
-/** El título, la descripción y la URL del inicio en un idioma (app/(es)/page.tsx y app/(en)/en/page.tsx). */
 export function homeMetadata(lang: Lang) {
   const { t, pages } = content(lang);
   return pageMetadata({
@@ -32,7 +32,6 @@ export function homeMetadata(lang: Lang) {
   });
 }
 
-/** El inicio: el sitio es una sola página (más el blog y los podcasts). */
 export function HomePage({ lang }: { lang: Lang }) {
   const c = content(lang);
   const { t } = c;
@@ -51,11 +50,11 @@ export function HomePage({ lang }: { lang: Lang }) {
           faqLd(lang),
         ]}
       />
-      <PageShell lang={lang} alternate={homePath(otherLang(lang))}>
+      <PageShell lang={lang} alternate={alternates[otherLang(lang)]}>
         <Hero
           t={t.inicio}
           hashtag={c.hashtag}
-          cta={{ price: c.price("reto-online"), href: c.links.retoOnline }}
+          cta={c.onlineOffer}
           trailer={videos.trailer}
           featuredPress={c.featuredPress}
           chips={c.heroChips}

@@ -98,7 +98,6 @@
   margin-top: 36px;
 }
 
-/* Visual */
 .visual {
   position: relative;
   justify-self: end;
@@ -141,7 +140,6 @@
   pointer-events: none;
 }
 
-/* Brillo que cruza la foto cada tanto */
 .shine {
   position: absolute;
   inset: 0;
@@ -177,14 +175,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  animation: spin 18s linear infinite;
-}
-/* Copia del `spin` de app/globals.css: dentro de un .module.css, Next.js le cambia el nombre a la animación y la
-   global no se encuentra (el anillo no giraba). */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  animation: var(--motion-spin) 18s linear infinite;
 }
 .sealRing text {
   fill: var(--gold-light);
@@ -272,7 +263,6 @@
   line-height: 1.45;
 }
 
-/* Footer del hero */
 .foot {
   display: flex;
   align-items: center;
@@ -342,7 +332,7 @@
 }
 /* La línea dorada tiene además el brillo de .gold-text (app/globals.css): el `animation` de arriba lo pisaría. */
 .title :global(.ln) > :global(.gold-text) {
-  animation: heroLine 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards, heroShimmer 7s linear infinite;
+  animation: heroLine 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards, var(--motion-shimmer);
 }
 .title :global(.ln):nth-child(2) > span {
   animation-delay: 0.1s;
@@ -412,12 +402,6 @@
   from {
     opacity: 0;
     transform: translateY(30px);
-  }
-}
-/* El mismo que `shimmer` de app/globals.css: dentro de un .module.css, Next.js le cambia el nombre a las animaciones. */
-@keyframes heroShimmer {
-  to {
-    background-position: 220% center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

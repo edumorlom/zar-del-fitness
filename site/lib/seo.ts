@@ -1,13 +1,9 @@
-// SEO: la metadata de cada página y los datos estructurados (JSON-LD) que leen Google y los buscadores con IA.
-// Todo sale de lib/content.ts (y por lo tanto de db/): si cambia un precio o un horario, cambia acá también.
-// Cada página dice cuál es su versión en el otro idioma (hreflang), para que Google muestre la que corresponde.
-
 import type { Metadata } from "next";
-import { business, content, siteUrl, socials } from "./content";
+import { business, content, socials } from "./content";
 import { LANGS, locales, otherLang, type Lang } from "./i18n";
-
-/** "/podcasts/" → "https://zardelfitness.com.ar/podcasts/" */
-export const abs = (path: string) => new URL(path, siteUrl).href;
+import { gymOffset } from "./gym-time";
+import { siteCopy } from "./site-copy";
+import { abs } from "./site-address";
 
 const xHandle = socials.find((s) => s.icon === "x")?.href.split("/").pop();
 
@@ -17,14 +13,9 @@ const xHandle = socials.find((s) => s.icon === "x")?.href.split("/").pop();
  * "Invalid datetime value" y "missing a timezone" en Search Console.
  */
 export function dateTime(date: string) {
-  const { timeZone } = content("es").schedule;
-  const gmt = new Intl.DateTimeFormat("en", { timeZone, timeZoneName: "longOffset" })
-    .formatToParts(new Date(`${date}T12:00:00Z`))
-    .find((p) => p.type === "timeZoneName")!.value; // "GMT-03:00" ("GMT" si es UTC)
-  return `${date}T00:00:00${gmt.slice(3) || "+00:00"}`;
+  return `${date}T00:00:00${gymOffset(date)}`;
 }
 
-/** La URL de la página en cada idioma, si existe en los dos. */
 export type Alternates = Record<Lang, string>;
 
 /**
@@ -37,25 +28,20 @@ type PageMeta = {
   lang: Lang;
   title: string;
   description: string;
-  /** La URL de la página, p. ej. "/podcasts/". Es la canónica. */
   path: string;
-  /** La misma página en los dos idiomas (si no está traducida, no va). */
   alternates?: Alternates;
-  /** El título tal cual, sin " | Zar del Fitness" (para el inicio). */
   absoluteTitle?: boolean;
   /** Las búsquedas a las que apunta la página (<meta name="keywords">). Ni Google ni Bing lo usan para posicionar; Bing puede tomar una lista larga como spam. */
   keywords?: string[];
   article?: { publishedTime: string; authors: string[]; section?: string };
 };
 
-/** Título, descripción, URL canónica y cómo se ve al compartir. La imagen sale del opengraph-image.tsx de cada página. */
 export function pageMetadata({ lang, title, description, path, alternates, absoluteTitle, keywords, article }: PageMeta): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${business.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords,
-    // <meta name="author">: en las notas, el autor de la nota (el layout pone a Ronald en todas las páginas).
     ...(article && { authors: article.authors.map((name) => ({ name })) }),
     alternates: { canonical: path, ...(alternates && { languages: languages(alternates) }) },
     openGraph: {
@@ -73,23 +59,11 @@ export function pageMetadata({ lang, title, description, path, alternates, absol
   };
 }
 
-// ---------- JSON-LD ----------
-
 // Los mismos en los dos idiomas: son el mismo sitio, el mismo gimnasio y la misma persona.
 const ids = {
   website: abs("/#sitio"),
   business: abs("/#negocio"),
   ronald: abs("/#ronald"),
-};
-
-const DAYS: Record<string, string> = {
-  lunes: "Monday",
-  martes: "Tuesday",
-  miércoles: "Wednesday",
-  jueves: "Thursday",
-  viernes: "Friday",
-  sábado: "Saturday",
-  domingo: "Sunday",
 };
 
 // El texto en castellano y en inglés, de db/: ChatGPT y otros buscadores con IA buscan en inglés aunque les pregunten
@@ -99,7 +73,6 @@ const bilingual = (text: (lang: Lang) => string) => LANGS.map((l) => ({ "@value"
 const memberIn = (lang: Lang, id: string) => content(lang).team.find((m) => m.id === id)!;
 const ronaldIn = (lang: Lang) => memberIn(lang, "ronald");
 
-/** Las certificaciones de un entrenador (db/equipo.json, credenciales), con el nombre en los dos idiomas. */
 const credentials = (id: string) =>
   memberIn("es", id).credentials.map((c, i) => ({
     "@type": "EducationalOccupationalCredential",
@@ -108,7 +81,6 @@ const credentials = (id: string) =>
     ...(c.issuer && { recognizedBy: { "@type": "EducationalOrganization", name: c.issuer } }),
   }));
 
-/** El sitio, el gimnasio y Ronald: van en todas las páginas (el layout de cada idioma). */
 export function siteGraph(lang: Lang) {
   const { t, pages, programs, schedule, team, press } = content(lang);
   const ronald = ronaldIn(lang);
@@ -125,11 +97,10 @@ export function siteGraph(lang: Lang) {
       "@type": "ExerciseGym",
       "@id": ids.business,
       name: business.googleName,
-      alternateName: [business.name, business.gym, ...LANGS.map((l) => content(l).t.seo.otroNombre)],
-      description: bilingual((l) => content(l).t.seo.negocio),
-      slogan: bilingual((l) => content(l).t.lema),
-      // Las búsquedas a las que apunta (db/textos.json, seo.palabrasClave), en los dos idiomas.
-      keywords: LANGS.flatMap((l) => content(l).t.seo.palabrasClave).join(", "),
+      alternateName: [business.name, business.gym, ...LANGS.map((l) => siteCopy(l).seo.otroNombre)],
+      description: bilingual((l) => siteCopy(l).seo.negocio),
+      slogan: bilingual((l) => siteCopy(l).lema),
+      keywords: LANGS.flatMap((l) => siteCopy(l).seo.palabrasClave).join(", "),
       // Presencial en Buenos Aires; el Reto online, en cualquier país (no hay un lugar "todo el mundo" en schema.org).
       areaServed: [
         { "@type": "City", name: "Buenos Aires" },
@@ -152,7 +123,7 @@ export function siteGraph(lang: Lang) {
       hasMap: business.googleMaps,
       openingHoursSpecification: schedule.slots.map((s) => ({
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: schedule.dayNames.map((d) => DAYS[d]),
+        dayOfWeek: schedule.englishDays,
         opens: s.opens24,
         closes: s.closes24,
       })),
@@ -220,14 +191,12 @@ export function siteGraph(lang: Lang) {
   ];
 }
 
-/** La página en sí. CollectionPage para el blog y los podcasts. */
 export function webPageLd({ lang, path, name, description, type = "WebPage", about, keywords }: {
   lang: Lang;
   path: string;
   name: string;
   description: string;
   type?: "WebPage" | "CollectionPage";
-  /** De qué trata: el gimnasio (en el inicio). */
   about?: "business";
   keywords?: string[];
 }) {
@@ -244,7 +213,6 @@ export function webPageLd({ lang, path, name, description, type = "WebPage", abo
   };
 }
 
-/** Las migas de pan: Inicio › … › la página. */
 export function breadcrumbLd(lang: Lang, items: { name: string; path: string }[]) {
   const { t, pages } = content(lang);
   return {
@@ -267,7 +235,6 @@ export function faqLd(lang: Lang) {
   };
 }
 
-/** Una nota del blog. */
 export function articleLd(post: {
   lang: Lang;
   path: string;
@@ -301,7 +268,7 @@ export function articleLd(post: {
  * El video de la página de un episodio del podcast, para los resultados de video de Google. El idioma es el del
  * video (castellano), también en la página en inglés.
  */
-export function videoLd(episode: { path: string; title: string; description: string; image: string; date: string; seconds: number; videoId: string }) {
+export function videoLd(episode: { path: string; title: string; description: string; image: string; date: string; seconds: number; embedUrl: string }) {
   const m = Math.floor(episode.seconds / 60);
   return {
     "@type": "VideoObject",
@@ -311,7 +278,7 @@ export function videoLd(episode: { path: string; title: string; description: str
     thumbnailUrl: abs(episode.image),
     uploadDate: dateTime(episode.date),
     duration: `PT${Math.floor(m / 60) ? `${Math.floor(m / 60)}H` : ""}${m % 60}M${episode.seconds % 60}S`,
-    embedUrl: `https://www.youtube.com/embed/${episode.videoId}`,
+    embedUrl: episode.embedUrl,
     inLanguage: "es",
     publisher: { "@id": ids.business },
   };

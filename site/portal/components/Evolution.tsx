@@ -1,38 +1,26 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useChartWidth } from "~/lib/useChartWidth";
 import { niceTicks, spread } from "~/lib/chart";
 import { BODY_STATS, type BodyPoint, type BodyStatKey } from "~/lib/clients";
 import { longDate, num as numEs, shortDate } from "~/lib/format";
 import { pick, type Lang } from "@/lib/i18n";
 
-// Una medida por gráfico (BODY_STATS), cada una con su escala: kilos y porcentajes en un mismo eje aplastaban las líneas.
-
 const H = 260;
 const PAD = { top: 16, right: 16, bottom: 30, left: 44 };
 
-/** La evolución de una medida en el tiempo, con pestañas para elegir cuál. `you`: lo ve el propio cliente. */
 export function Evolution({ points, you, lang = "es" }: { points: BodyPoint[]; you: boolean; lang?: Lang }) {
   const tr = pick(lang);
   const num = (n: number, digits = 1) => numEs(n, digits, lang);
   const [metric, setMetric] = useState<BodyStatKey>("weight");
   const [active, setActive] = useState<number | null>(null);
-  const [width, setWidth] = useState(0);
-  const box = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const el = box.current!;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
-    ro.observe(el);
-    setWidth(el.clientWidth);
-    return () => ro.disconnect();
-  }, []);
+  const { width, box } = useChartWidth();
 
   const m = BODY_STATS.find((it) => it.key === metric)!;
   const values = points.map((p) => p[metric]);
   const ticks = niceTicks(Math.min(...values), Math.max(...values));
   const [lo, hi] = [ticks[0], ticks[ticks.length - 1]];
-  // Por fecha, no por orden: un control que tardó el doble se ve más lejos.
   const times = points.map((p) => Date.parse(p.date));
   const [t0, t1] = [times[0], times[times.length - 1]];
   const plotW = Math.max(0, width - PAD.left - PAD.right);
@@ -45,7 +33,6 @@ export function Evolution({ points, you, lang = "es" }: { points: BodyPoint[]; y
   const flat = Math.abs(change) < 0.05;
   const good = !flat && m.better !== 0 && Math.sign(change) === m.better;
 
-  // El punto más cercano al puntero, por x (el crosshair encuentra la fecha, no hace falta apuntarle a la línea).
   const nearest = (clientX: number) => {
     const left = box.current!.getBoundingClientRect().left;
     let best = 0;
@@ -127,7 +114,6 @@ export function Evolution({ points, you, lang = "es" }: { points: BodyPoint[]; y
                 {shortDate(points[i].date).slice(0, 5)}
               </text>
             ))}
-            {/* key: al cambiar de medida, la línea se vuelve a dibujar */}
             <g key={metric}>
               <path className="evo__area" d={area} fill="url(#evo-fill)" />
               <path className="evo__line" d={line} pathLength={1} />

@@ -1,3 +1,4 @@
+import { openAppointments } from "~/lib/appointment-data";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Hero, Results, type PayOffer } from "~/components/Progress";
@@ -8,12 +9,12 @@ import { homeOf } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
 import { requireConsent } from "~/lib/consent";
 import { DietCard } from "~/components/Diet";
-import { getCheckins, getClient, getDiet, getOpenAppointment, getProgressPhotos } from "~/lib/data";
+import { getCheckins, getClient, getDiet, getProgressPhotos } from "~/lib/data";
 import { todayISO } from "~/lib/format";
 import { getLang } from "~/lib/lang";
 import { mpConfigured } from "~/lib/mercadopago";
-import { canPayOnline, money, passStatus } from "~/lib/payments";
-import { mpInProcess, planPrice } from "~/lib/payments-data";
+import { canPayOnline, money, passStatus, planPrice } from "~/lib/payments";
+import { mpInProcess } from "~/lib/payments-data";
 import { pick } from "@/lib/i18n";
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Mi progreso", "My progress") });
@@ -22,17 +23,16 @@ export default async function MyProgressPage() {
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("user")) redirect(homeOf(viewer));
   await requireConsent(viewer);
-  const [client, checkins, appointment, photos, diet] = await Promise.all([
+  const [client, checkins, [appointment], photos, diet] = await Promise.all([
     getClient(viewer.id),
     getCheckins(viewer.id),
-    getOpenAppointment(viewer.id),
+    openAppointments(viewer.id),
     getProgressPhotos(viewer.id),
     getDiet(viewer.id),
   ]);
   if (!client) redirect("/portal/ingresar");
   const lang = await getLang();
   const tr = pick(lang);
-  // El botón de Mercado Pago, siempre que su plan se pague desde el portal. Con el pase al día, pagar es adelantar un mes.
   const price = planPrice(client.plan);
   const pay: PayOffer | null =
     price && mpConfigured() && canPayOnline(client)
@@ -42,7 +42,6 @@ export default async function MyProgressPage() {
           early: passStatus(client.pass_expires, todayISO()) === "al-dia",
         }
       : null;
-  // Resultados ocupa 01, o 01 y 02 si hay controles; el plan sólo existe con un control.
   const next = (checkins.length ? 3 : 2) + (diet ? 1 : 0);
   return (
     <Shell viewer={viewer}>

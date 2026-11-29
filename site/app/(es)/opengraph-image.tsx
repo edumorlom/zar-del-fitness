@@ -1,6 +1,6 @@
-import { homeImage, ogContentType, ogSize } from "@/lib/og";
+import { sectionImage, ogContentType, ogSize } from "@/lib/og";
 
-const image = homeImage("es");
+const image = sectionImage("es", "imagenInicio");
 
 export const dynamic = "force-static";
 export const alt = image.alt;

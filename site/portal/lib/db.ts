@@ -6,11 +6,13 @@ import pg, { type PoolClient } from "pg";
 pg.types.setTypeParser(1082, (v) => v);
 pg.types.setTypeParser(1700, parseFloat);
 
+// Los identificadores serial del portal ocupan un entero de Postgres de 32 bits.
+export const isRowId = (value: number) => Number.isInteger(value) && value > 0 && value <= 2_147_483_647;
+
 // Una sola conexión compartida, también con la recarga en caliente de `next dev`.
 const g = globalThis as unknown as { pool?: pg.Pool };
 export const db = (g.pool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 }));
 
-/** Una transacción: `fn` corre con una conexión propia y se confirma si termina; si tira, se deshace todo. */
 export async function tx<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {
   const c = await db.connect();
   try {

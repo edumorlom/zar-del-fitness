@@ -3,7 +3,7 @@ import { unsubscribe } from "~/consent-actions";
 import { Form } from "~/components/Form";
 import { LoginBackdrop } from "~/components/LoginBackdrop";
 import { SiteHeader } from "~/components/SiteHeader";
-import { verifyUnsubscribe } from "~/lib/consent";
+import { verifyUnsubscribe } from "~/lib/unsubscribe";
 import { getLang } from "~/lib/lang";
 import { pick } from "@/lib/i18n";
 

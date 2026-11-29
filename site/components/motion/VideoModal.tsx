@@ -19,10 +19,10 @@ export function VideoModal({ id, onClose, labels }: {
     const d = dialog.current!;
     if (!open) return;
     d.showModal();
-    scroll.lock();
+    const releaseScroll = scroll.lock();
     return () => {
       d.close();
-      scroll.unlock();
+      releaseScroll();
     };
   }, [open]);
 

@@ -1,6 +1,7 @@
-import { PodcastIndex, podcastsMetadata } from "@/components/PodcastIndex";
+import { collectionMetadata } from "@/components/CollectionPage";
+import { PodcastIndex } from "@/components/PodcastIndex";
 
-export const metadata = podcastsMetadata("es");
+export const metadata = collectionMetadata("es", "podcasts");
 
 export default function PodcastsPage() {
   return <PodcastIndex lang="es" />;

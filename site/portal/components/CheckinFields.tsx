@@ -5,10 +5,6 @@ import { DietFields } from "./Diet";
 
 const input = (v: number | null | undefined) => (v == null ? "" : String(v).replace(".", ","));
 
-/**
- * Los campos de una evaluación: vacíos para una nueva (con el plan vigente de entrada), o con lo que tiene para editarla.
- * A los hombres no se les piden busto, cintura ni cadera (measuresFor); lo que no está acá, la acción no lo toca.
- */
 export function CheckinFields({ checkin, diet, today, sex }: { checkin?: Checkin; diet: Diet | null; today: string; sex: "M" | "F" | null }) {
   const measures = measuresFor(sex);
   const measured = checkin && measures.some((m) => checkin[m.key] !== null);

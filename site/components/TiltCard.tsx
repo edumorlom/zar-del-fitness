@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP, finePointer, reducedMotion } from "@/lib/gsap";
 
-/** Tarjeta con inclinación 3D y brillo dorado que sigue al puntero (vars --mx / --my). */
 export function TiltCard({ className, children }: { className?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
 

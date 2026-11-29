@@ -1,26 +1,24 @@
-// Las imágenes para compartir (WhatsApp, Instagram, Facebook, X, Google Discover): una por página, generadas
-// en el build con las tipografías del sitio. Cada página tiene su opengraph-image.tsx que llama a ogImage().
-// Salen en JPEG porque WhatsApp no muestra la vista previa si la imagen pesa más de ~300 KB (en PNG, con la
-// foto, pesan casi 1 MB). Van sin extensión (…/opengraph-image): Next.js las sirve como JPEG.
-// Las notas del blog van sin la foto de Ronald; los episodios del podcast usan la miniatura de su video.
-
+// WhatsApp descarta vistas previas de más de unos 300 KB. Las fotos en PNG excedían ese límite.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { posts } from "./blog";
-import { content, siteUrl } from "./content";
+import { findPost, type PostParams } from "./blog";
+import { notFound } from "next/navigation";
+import { siteUrl } from "./site-address";
+import { siteCopy } from "./site-copy";
 import { formatDate, type Lang } from "./i18n";
 import { findEpisode } from "./podcasts";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/jpeg";
 
-// En el build, process.cwd() es site/.
-const file = (...parts: string[]) => readFile(path.join(process.cwd(), ...parts));
-
-const fonts = Promise.all([file("lib/og/Anton-Regular.ttf"), file("lib/og/InstrumentSerif-Italic.ttf")]);
-const photo = file("..", "db", "img", "ronald-hero.jpg").then((b) => `data:image/jpeg;base64,${b.toString("base64")}`);
+const fonts = Promise.all([
+  readFile(path.join(process.cwd(), "lib/og/Anton-Regular.ttf")),
+  readFile(path.join(process.cwd(), "lib/og/InstrumentSerif-Italic.ttf")),
+]);
+const photo = readFile(path.join(process.cwd(), "../db/img/ronald-hero.jpg"))
+  .then((buffer) => `data:image/jpeg;base64,${buffer.toString("base64")}`);
 
 const GOLD = "#E7C152";
 const GOLD_DEEP = "#988858";
@@ -29,12 +27,9 @@ const GOLD_DEEP = "#988858";
 const titleSize = (text: string) => (text.length <= 18 ? 120 : text.length <= 32 ? 96 : text.length <= 52 ? 76 : 62);
 
 type Card = {
-  /** Línea chica dorada arriba del título, p. ej. "Online · Argentina e internacional". */
   eyebrow: string;
   title: string;
-  /** Frase en cursiva debajo del título. */
   accent?: string;
-  /** La foto de Ronald a la derecha (no en las notas del blog). */
   withPhoto?: boolean;
 };
 
@@ -120,26 +115,18 @@ async function ogImage({ eyebrow, title, accent, withPhoto = true }: Card) {
   return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": ogContentType } });
 }
 
-// ---------- La imagen de cada página, en su idioma (las usan los opengraph-image.tsx de app/) ----------
-
-/** El inicio: "Reto de los 25 días" con la foto de Ronald. */
-export function homeImage(lang: Lang) {
-  const t = content(lang).t.seo.imagenInicio;
+export function sectionImage(lang: Lang, section: "imagenInicio" | "imagenBlog" | "imagenPodcasts") {
+  const t = siteCopy(lang).seo[section];
   return { alt: t.alt, render: () => ogImage({ eyebrow: t.antetitulo, title: t.titulo, accent: t.acento }) };
 }
 
-export function blogImage(lang: Lang) {
-  const t = content(lang).t.seo.imagenBlog;
-  return { alt: t.alt, render: () => ogImage({ eyebrow: t.antetitulo, title: t.titulo, accent: t.acento }) };
-}
-
-/** Una nota: su categoría, fecha, título y autor, sin la foto. */
 export function postImage(lang: Lang) {
-  const { t } = content(lang);
+  const t = siteCopy(lang);
   return {
     alt: t.seo.imagenNota,
-    render: (slug: string) => {
-      const post = posts[lang].find((p) => p.slug === slug)!;
+    render: (params: PostParams) => {
+      const post = findPost(lang, params);
+      if (!post) notFound();
       return ogImage({
         eyebrow: `${post.category} · ${formatDate(post.date, lang)}`,
         title: post.title,
@@ -150,17 +137,13 @@ export function postImage(lang: Lang) {
   };
 }
 
-export function podcastsImage(lang: Lang) {
-  const t = content(lang).t.seo.imagenPodcasts;
-  return { alt: t.alt, render: () => ogImage({ eyebrow: t.antetitulo, title: t.titulo, accent: t.acento }) };
-}
-
-/** Un episodio del podcast: la miniatura de su video (db/img/podcasts/), recortada a 1200×630. */
 export function episodeImage(lang: Lang) {
   return {
-    alt: content(lang).t.seo.imagenPodcasts.alt,
+    alt: siteCopy(lang).seo.imagenPodcasts.alt,
     render: async (id: string) => {
-      const thumbnail = await file("..", "db", findEpisode(lang, id)!.image);
+      const episode = findEpisode(lang, id);
+      if (!episode) notFound();
+      const thumbnail = await readFile(path.join(process.cwd(), "../db/img/podcasts", path.basename(episode.image)));
       const jpeg = await sharp(thumbnail).resize(ogSize.width, ogSize.height, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
       return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": ogContentType } });
     },

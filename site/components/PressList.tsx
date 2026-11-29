@@ -6,7 +6,6 @@ import { gsap, useGSAP, finePointer } from "@/lib/gsap";
 import type { Content } from "@/lib/content";
 import styles from "./Press.module.css";
 
-/** Lista de prensa: al pasar el mouse por una fila aparece su imagen siguiendo al cursor. */
 export function PressList({ items: press, alt }: { items: Content["press"]; alt: string }) {
   const root = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);

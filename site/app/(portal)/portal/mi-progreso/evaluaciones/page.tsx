@@ -13,7 +13,6 @@ import { pick } from "@/lib/i18n";
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Mis medidas", "My measurements") });
 
-/** Todas las medidas del cliente que entró (sólo las suyas: el id sale de la sesión, no de la dirección). */
 export default async function MyMeasuresPage() {
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("user")) redirect(homeOf(viewer));

@@ -9,11 +9,11 @@ import { Person } from "~/components/Person";
 import { recordPayment, voidPayment } from "~/payment-actions";
 import { canHandlePayments, homeOf, isTeam } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
-import { daysBetween } from "~/lib/clients";
+import { daysBetween } from "~/lib/calendar";
 import { dateOf, days, monthYear, shortDate, timeOf, todayISO } from "~/lib/format";
-import { lastMpError, mpStatus } from "~/lib/mercadopago";
-import { IN_PERSON, METHOD_LABEL, METHODS, money, MP_IN_PROCESS, PASS_DUE_DAYS, PASS_LABEL, passStatus, type PassStatus } from "~/lib/payments";
-import { listPayments, payablePasses, planPrice, totalsSince, type PaymentRow } from "~/lib/payments-data";
+import { mpStatus } from "~/lib/mercadopago";
+import { IN_PERSON, METHOD_LABEL, METHODS, money, PASS_PLAN, paymentState, planPrice, PASS_DUE_DAYS, PASS_LABEL, passStatus, type PassStatus } from "~/lib/payments";
+import { listPayments, payablePasses, totalsSince } from "~/lib/payments-data";
 
 export const metadata: Metadata = { title: "Pagos" };
 
@@ -29,14 +29,13 @@ function left(expires: string, today: string) {
   return n > 0 ? `En ${days(n)}` : n === 0 ? "Vence hoy" : `Hace ${days(-n)}`;
 }
 
-/** Un pago que no está aprobado: anulado, o de Mercado Pago en proceso o para revisar. */
-function pendingLabel(p: PaymentRow) {
-  if (p.status === "cancelled") return { text: "Anulado", chip: "chip chip--quiet" };
-  if (p.status === "pending") return MP_IN_PROCESS.includes(p.mp_status ?? "") ? { text: "En proceso", chip: "chip chip--due" } : { text: "Revisar en Mercado Pago", chip: "chip chip--warn" };
-  return null;
-}
+const paymentTags = {
+  approved: null,
+  cancelled: { text: "Anulado", chip: "chip chip--quiet" },
+  processing: { text: "En proceso", chip: "chip chip--due" },
+  review: { text: "Revisar en Mercado Pago", chip: "chip chip--warn" },
+};
 
-/** Los pagos del pase Premium: el admin y recepción los ven y cargan los del local; Mercado Pago lo paga el cliente. */
 export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ cliente?: string }> }) {
   const viewer = await requireViewer();
   if (!canHandlePayments(viewer)) redirect(homeOf(viewer));
@@ -46,15 +45,15 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const sp = await searchParams;
   const today = todayISO();
   const [passes, payments, totals] = await Promise.all([payablePasses(), listPayments(), totalsSince(`${today.slice(0, 7)}-01`)]);
-  const price = planPrice("Premium");
+  const price = planPrice(PASS_PLAN);
   const preselect = passes.some((p) => String(p.id) === sp.cliente) ? sp.cliente : "";
-  // Al admin, si Mercado Pago acepta el token (le pregunta de quién es la cuenta) y el último error, si hubo.
+
   const mp = admin ? await mpStatus() : null;
-  const lastError = mp?.state === "ok" ? lastMpError() : null;
+  const lastError = mp?.state === "ok" ? mp.lastError : null;
 
   const by: Record<PassStatus, number> = { "al-dia": 0, "por-vencer": 0, vencido: 0, "sin-fecha": 0 };
   for (const p of passes) by[passStatus(p.pass_expires, today)]++;
-  // Lo cobrado este mes, en pesos (el precio de Premium es en pesos), por medio de pago.
+
   const ars = totals.filter((t) => t.currency === "ARS");
   const total = ars.reduce((s, t) => s + t.total, 0);
   const perMethod = METHODS.map((m) => ({ m, total: ars.find((t) => t.method === m)?.total ?? 0 })).filter((x) => x.total);
@@ -100,7 +99,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           text={
             <>
               Token <span className="mono">{mp.hint}</span>.
-              {lastError && !lastError.what.includes("/users/me") && (
+              {lastError && (
                 <>
                   {" "}
                   Último error: {shortDate(dateOf(lastError.at))} {timeOf(lastError.at)} h, {lastError.what} →{" "}
@@ -195,7 +194,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                   return (
                     <tr key={p.id}>
                       <td data-label="Cliente">
-                        {/* Recepción no abre fichas: ve el nombre, nada más. */}
+
                         <Person name={p.name} photo={photos ? p.photo_url : null} sub={p.email ?? "sin correo"} href={admin ? `/portal/clientes/${p.id}` : undefined} />
                       </td>
                       <td data-label="Vence">
@@ -259,7 +258,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
               </thead>
               <tbody>
                 {payments.map((p) => {
-                  const tag = pendingLabel(p);
+                  const tag = paymentTags[paymentState(p)];
                   return (
                     <tr key={p.id} className={p.status === "cancelled" ? "is-off" : undefined}>
                       <td data-label="Fecha">

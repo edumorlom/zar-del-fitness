@@ -11,7 +11,6 @@ export const locales = {
 
 export const otherLang = (lang: Lang): Lang => (lang === "es" ? "en" : "es");
 
-/** La misma ruta en los dos idiomas: ("/blog/") → { es: "/blog/", en: "/en/blog/" } (los hreflang y el botón ES/EN). */
 export const localeAlternates = (path: string) => Object.fromEntries(LANGS.map((l) => [l, localePath(l, path)])) as Record<Lang, string>;
 
 /** Los días como los cuenta Date.getDay(): 0 es domingo. Así van en db/horarios.json. */
@@ -19,11 +18,7 @@ export const WEEKDAYS_ES = ["domingo", "lunes", "martes", "miércoles", "jueves"
 
 export const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-/** La URL de una página en un idioma: ("en", "/blog/") → "/en/blog/". */
 export const localePath = (lang: Lang, path: string) => locales[lang].prefix + path;
-
-/** El inicio de cada idioma: "/" o "/en/". */
-export const homePath = (lang: Lang) => localePath(lang, "/");
 
 /** "2026-10-03" → "3 de octubre de 2026" (en inglés, "October 3, 2026"). Las fechas del blog y de los podcasts. */
 export const formatDate = (date: string, lang: Lang) =>
@@ -33,7 +28,6 @@ export const formatDate = (date: string, lang: Lang) =>
 
 type Pair<T> = { es: T; en: T };
 
-/** Un texto de db/ ya en un idioma: los { "es", "en" } pasan a ser string (o string[]). */
 type Localized<T> = T extends Pair<infer U>
   ? U
   : T extends readonly (infer I)[]
@@ -87,7 +81,6 @@ export function checkTranslated(value: unknown, where: string, neutral: string[]
     for (const [k, v] of Object.entries(value)) checkTranslated(v, `${where}.${k}`, neutral, k);
 }
 
-/** "Hola {nombre}" + { nombre: "Ana" } → "Hola Ana". Los {marcadores} de los textos de db/textos.json. */
 export function fill(template: string, values: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => {
     if (!(key in values)) throw new Error(`"${template}": no existe el marcador {${key}}`);
@@ -95,8 +88,9 @@ export function fill(template: string, values: Record<string, string | number>) 
   });
 }
 
-/** El texto en el idioma: tr("Hola", "Hi"). Para el portal, que tiene sus textos en el código y no en db/. */
 export const pick =
   (lang: Lang) =>
   <T,>(es: T, en: T): T =>
     lang === "en" ? en : es;
+
+export const thousands = (n: number, lang: Lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "es" ? "." : ",");

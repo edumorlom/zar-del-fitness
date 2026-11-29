@@ -9,7 +9,7 @@ en `/portal/` (ver [Portal](#portal)): un solo servidor de Next.js en Railway si
 ```bash
 npm install
 npm run dev      # el sitio en http://localhost:3000 y el portal en http://localhost:3000/portal (con .env.local: ver Portal)
-npm run build    # el build de producción (servidor en .next/standalone/; las páginas del sitio, estáticas)
+npm run build    # el build de producción (servidor en .next/standalone/)
 npm start        # ese build, en http://localhost:3000
 npm run lint
 npm test         # pruebas del portal
@@ -27,8 +27,10 @@ todavía no soporta el 7.
 | --- | --- |
 | Precios, planes, horarios, contacto, redes, preguntas frecuentes, equipo | `../db/` |
 | Todos los textos del sitio, en castellano y en inglés: botones, menú, títulos, SEO | `../db/textos.json` (ver `../db/README.md`) |
-| Links, fotos, qué planes se muestran | `lib/content.ts` |
+| Links y datos de contacto | `lib/content.ts`, `lib/site-address.ts` |
+| Planes que se muestran y fotos de resultados | `lib/programs.ts`, `lib/gallery.ts` |
 | Colores, tipografía, botones | `app/globals.css` (tokens en `:root`) |
+| Estilos del portal | `portal/styles/`, en el orden de `app/(portal)/portal.css` |
 | Secciones | `components/*.tsx` + su `*.module.css` |
 | Imágenes | `../db/img/` (WebP). Se copian a `public/img/` antes de `dev` y `build`, con copias más chicas en WebP para cada ancho de pantalla (`scripts/copy-images.mjs`; `next/image` las elige con `lib/image-loader.ts`). |
 | Notas del blog | `../db/blog/`, y en inglés `../db/blog/en/` (ver `../db/README.md`) |
@@ -40,7 +42,7 @@ todavía no soporta el 7.
 | Aviso a Bing de las páginas que cambiaron, en cada despliegue (IndexNow) | `scripts/indexnow.mjs`; la clave es `public/<clave>.txt` |
 | Ícono del sitio (pestaña, Google) | `app/icon.svg`; `app/favicon.ico` y `app/icon1.png` salen de ahí con `node scripts/favicons.mjs` |
 | Imágenes para compartir (WhatsApp, redes) | `opengraph-image.tsx` de cada página, con el diseño de `lib/og.tsx` |
-| Redirecciones de las URLs del sitio anterior | `proxy.ts` |
+| Redirecciones de las URLs del sitio anterior | `lib/public-redirects.ts` |
 
 ## Idiomas
 
@@ -72,7 +74,7 @@ Google o un link compartido) se ve la página del episodio, con el video embebid
 
 Las páginas viejas cuyo contenido hoy es una sección del inicio redirigen ahí (301: por ejemplo
 `/entrenamiento-online/` → `/#programas`, `/sobre-ronald/` → `/#zar`); las que ya no existen (tienda, carrito,
-mi cuenta, guías, categorías, archivos por fecha) responden 410, para que Google las saque. Todo en `proxy.ts`.
+mi cuenta, guías, categorías, archivos por fecha) responden 410, para que Google las saque. Las reglas están en `lib/public-redirects.ts`.
 Un link con caracteres invisibles pegados (pasa al copiarlo o escribirlo en Instagram o WhatsApp) redirige a la misma
 URL sin ellos.
 
@@ -94,7 +96,7 @@ y bajan a la sección (ver `components/RootShell.tsx` y `components/motion/Motio
 
 El portal de los clientes y del equipo (progreso, evaluaciones, turnos, fichas), en `/portal/`. Es parte del mismo
 build que el sitio; lo que lo separa es la ruta: [zardelfitness.com.ar/portal](https://zardelfitness.com.ar/portal)
-(`portalUrl` en `lib/content.ts`). El DNS de `zardelfitness.com.ar` está en Cloudflare, con el proxy (nube naranja) y
+(`portalUrl` en `lib/site-address.ts`). El DNS de `zardelfitness.com.ar` está en Cloudflare, con el proxy (nube naranja) y
 SSL "Full", delante de Railway:
 
 - `proxy.ts`: `/portal/…` y `/archivos/…` (las fotos y certificados, así guardados en la base) van al portal, con
@@ -102,7 +104,7 @@ SSL "Full", delante de Railway:
   `www`).
 - Las páginas del portal están en `app/(portal)/portal/`, con su layout raíz en `app/(portal)/layout.tsx`. Adentro,
   los links y las redirecciones llevan `/portal` (`/portal/clientes`). Sus componentes, `lib/`, los
-  formularios (`actions.ts`, `agenda-actions.ts`) están en `portal/`, importados con `~/`.
+  formularios (`client-actions.ts`, `checkin-actions.ts`, `photo-actions.ts`, `agenda-actions.ts`) están en `portal/`, importados con `~/`.
   Usa los estilos, el menú, las animaciones y los datos del sitio (`@/`, `@db/`). Lo que se repite entre páginas está en
   un solo lugar: lo que leen y responden los formularios (`portal/lib/form.ts`), el dominio del pedido
   (`portal/lib/host.ts`), las transacciones (`tx` en `portal/lib/db.ts`), las filas de los correos
@@ -110,13 +112,13 @@ SSL "Full", delante de Railway:
   piezas de las páginas del equipo (`portal/components/Person.tsx`, `Cards.tsx`, `Title.tsx`, `FilterFields.tsx`; los
   íconos van en el sprite del sitio, `components/Icon.tsx`).
 - El sitio también sabe si hay sesión: el botón del menú dice "Mi Portal" o "Iniciar sesión" según Clerk, que se
-  pregunta en el navegador al terminar la página (`components/Session.tsx`; el sitio es estático), lo mismo que vería
+  pregunta en el navegador al terminar la página (`components/Session.tsx`), lo mismo que vería
   el portal. Mientras Clerk no responde (o si falla), vale lo que dice su cookie `__client_uat`.
 - Los clientes pueden pedir o mover un control a un horario libre de los viernes. Se ofrecen horarios mientras haya
   menos de 5 turnos pedidos o confirmados ese día. El coach usa esos mismos horarios para mover turnos de sus clientes.
   El admin puede mover un turno a cualquier día y minuto futuro que tenga 30 minutos libres en la agenda y el calendario.
   El portal y el servidor MCP comparten la disponibilidad y el bloqueo por fecha. El horario del gimnasio está en `db/horarios.json`.
-- **Pagos** (`/portal/pagos`; las reglas en `portal/lib/payments.ts`): por ahora, sólo del plan Premium (`PAYABLE_PLANS`), al
+- **Pagos** (`/portal/pagos`; las reglas en `portal/lib/payments.ts`): por ahora, sólo del plan Premium (`PASS_PLAN`), al
   precio de `db/planes.json`. Cada pago aprobado extiende el pase (`pass_expires`) un mes: desde el vencimiento si todavía
   no pasó, o desde hoy si ya venció. El cliente Premium activo ve siempre en Mi progreso (su perfil) el botón para
   pagar con Mercado Pago, aunque no tenga vencimiento cargado (arranca hoy); 7 días antes de vencer (`PASS_DUE_DAYS`)

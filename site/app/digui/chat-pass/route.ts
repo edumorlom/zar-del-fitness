@@ -1,6 +1,7 @@
+import { CHAT_SESSION, validChatSession } from "~/lib/chat-session";
 import { type NextRequest } from "next/server";
-import { CHAT_HOST, CHAT_ORIGIN, CHAT_SESSION, DIGUI_RECEPTIONIST, validChatSession } from "~/lib/digui";
-import { requestHost } from "~/lib/host";
+import { CHAT_HOST, CHAT_ORIGIN, DIGUI_RECEPTIONIST } from "~/lib/digui-config";
+import { requestHost } from "@/lib/request-host";
 
 const headers = { "Cache-Control": "no-store" };
 const unavailable = (status: number) => new Response(null, { status, headers });

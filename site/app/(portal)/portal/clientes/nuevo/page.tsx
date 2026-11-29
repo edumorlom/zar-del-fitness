@@ -23,7 +23,6 @@ export default async function NewClientPage({ searchParams }: { searchParams: Pr
       )}
       <PageHead title="Nuevo" accent="cliente" sub="Con el correo que cargues entra al portal: con Google o con un código que le llega ahí." />
       {creado && <Notice title="Cliente creado. Ya podés cargar otro." role="status" reveal={false} />}
-      {/* La key vacía el formulario y lo vuelve al primer paso después de cada alta. */}
       <ClientForm key={creado} viewer={viewer} coaches={await getCoaches()} />
     </AdminShell>
   );

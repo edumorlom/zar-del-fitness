@@ -1,27 +1,13 @@
-// Las páginas legales: los términos y condiciones y la política de privacidad. Un archivo Markdown por página en
-// db/legal/, y su traducción al inglés con el mismo nombre en db/legal/en/ (ver db/README.md). Se leen durante el build.
-// Las URLs están acá (legalPaths): cada una tiene su page.tsx en app/(es)/ y app/(en)/en/.
-
-import path from "node:path";
+import { gymAddress } from "./site-address";
 import { Marked, type Tokens } from "marked";
 import gimnasio from "@db/gimnasio.json";
-import { formatDate, LANGS, type Lang } from "./i18n";
-import { readFrontmatter } from "./markdown";
+import { LANGS, type Lang } from "./i18n";
+import { LEGAL_IDS, legalPaths, type LegalId } from "./public-routes";
+import { markdownPath, readFrontmatter } from "./markdown";
 
-// En el build, process.cwd() es site/.
-const DIR = path.join(process.cwd(), "..", "db", "legal");
 const KEYS = ["titulo", "descripcion", "actualizado"] as const;
 
-export const LEGAL_IDS = ["terminos", "privacidad"] as const;
-export type LegalId = (typeof LEGAL_IDS)[number];
-
-/** La URL de cada página legal en cada idioma. */
-export const legalPaths: Record<LegalId, Record<Lang, string>> = {
-  terminos: { es: "/terminos/", en: "/en/terms/" },
-  privacidad: { es: "/privacidad/", en: "/en/privacy/" },
-};
-
-export type LegalDoc = {
+type LegalDoc = {
   id: LegalId;
   lang: Lang;
   title: string;
@@ -30,12 +16,10 @@ export type LegalDoc = {
   updated: string;
   path: string;
   html: string;
-  /** Los subtítulos (##), para el índice: su ancla y su texto. */
   toc: { id: string; text: string }[];
 };
 
-/** "4. Datos de salud" → "4-datos-de-salud": el ancla de un subtítulo. */
-export const slugify = (s: string) =>
+const slugify = (s: string) =>
   s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -43,7 +27,7 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const { calle, barrio, ciudad, codigoPostal } = gimnasio.direccion;
+
 const legal = gimnasio.legal;
 
 /**
@@ -56,7 +40,7 @@ const values: Record<string, string> = {
   titular: legal.titular,
   cuit: legal.cuit,
   correo: legal.correo,
-  domicilio: `${calle}, ${barrio}, ${ciudad} (${codigoPostal})`,
+  domicilio: `${gymAddress} (${gimnasio.direccion.codigoPostal})`,
   whatsapp: gimnasio.whatsapp,
   sitio: gimnasio.sitioWeb,
 };
@@ -75,8 +59,8 @@ function fillValues(text: string, where: string) {
 }
 
 function read(id: LegalId, lang: Lang): LegalDoc {
-  const where = `db/legal/${lang === "en" ? "en/" : ""}${id}.md`;
-  const { meta, body: raw } = readFrontmatter(path.join(DIR, lang === "en" ? "en" : "", `${id}.md`), where, KEYS, "actualizado");
+  const where = markdownPath("legal", lang, `${id}.md`);
+  const { meta, body: raw } = readFrontmatter(where, KEYS, "actualizado");
 
   // Los subtítulos (##) con su ancla, para el índice y para poder enlazar una sección (/privacidad/#5-tus-derechos).
   const toc: LegalDoc["toc"] = [];
@@ -107,7 +91,6 @@ function read(id: LegalId, lang: Lang): LegalDoc {
   };
 }
 
-/** Las páginas legales, ya leídas, en cada idioma. */
 export const legalDocs = Object.fromEntries(
   LEGAL_IDS.map((id) => [id, Object.fromEntries(LANGS.map((lang) => [lang, read(id, lang)]))])
 ) as Record<LegalId, Record<Lang, LegalDoc>>;
@@ -118,6 +101,3 @@ for (const id of LEGAL_IDS)
 
 /** La versión vigente de los términos y de la privacidad: la fecha más nueva de las dos. Es la que acepta cada cliente. */
 export const legalVersion = LEGAL_IDS.map((id) => legalDocs[id].es.updated).sort().at(-1)!;
-
-/** "Última actualización: 17 de noviembre de 2026". */
-export const updatedLabel = (doc: LegalDoc, label: string) => `${label} ${formatDate(doc.updated, doc.lang)}`;

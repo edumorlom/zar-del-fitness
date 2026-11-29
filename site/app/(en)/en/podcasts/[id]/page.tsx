@@ -1,7 +1,6 @@
 import { episodeMetadata, PodcastEpisode } from "@/components/PodcastEpisode";
 import { episodeParams } from "@/lib/podcasts";
 
-// Un episodio del podcast en inglés: /en/podcasts/suplementos-ciencia-o-estafa/ (el "id" de db/podcasts.json).
 export const dynamicParams = false;
 
 export const generateStaticParams = episodeParams;

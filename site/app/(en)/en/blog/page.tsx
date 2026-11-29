@@ -1,6 +1,7 @@
-import { BlogIndex, blogMetadata } from "@/components/BlogIndex";
+import { collectionMetadata } from "@/components/CollectionPage";
+import { BlogIndex } from "@/components/BlogIndex";
 
-export const metadata = blogMetadata("en");
+export const metadata = collectionMetadata("en", "blog");
 
 export default function BlogPage() {
   return <BlogIndex lang="en" />;

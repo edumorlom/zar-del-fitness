@@ -1,18 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import posthog from "posthog-js";
+import { portalAnalytics } from "~/lib/analytics";
 import { startTransition, useActionState, useEffect, useId, useRef, useState, useTransition } from "react";
 import type { FormState } from "~/lib/form";
-import { shrinkPhotos } from "~/lib/shrink-photo";
 
-/** Lo que dice un cartel: el título (con la segunda parte en cursiva dorada), el texto y los dos botones. */
-export type Question = { title: string; accent: string; text: string; yes: string; no?: string };
+type Question = { title: string; accent: string; text: string; yes: string; no?: string };
 
-/**
- * Un cartel con el diseño del sitio, en el centro sobre fondo oscuro: se abre con `dialog.current.showModal()`. Los dos
- * botones lo cierran y llaman a `onAnswer`; Esc o tocar afuera lo cierran sin llamar a nada.
- */
 export function Ask({
   dialog,
   q,
@@ -48,14 +42,7 @@ export function Ask({
   );
 }
 
-/**
- * Un formulario que manda a una Server Action y muestra su error o su "ok". Los campos quedan como estaban si hay un
- * error (el <form action> de React los vaciaría); con `reset`, se vacían cuando sale bien. Las fotos van achicadas
- * (shrinkPhotos): la de un celular, entera, puede pasar el límite de Next.js y tirar la página.
- *
- * Si la acción le manda un correo al cliente (`mailTo`), un cartel lo sigue desde que se aprieta el botón: "Enviando…",
- * y después si salió, si no salió o si no hizo falta mandarlo (lo que dice la acción en `mail`).
- */
+// React vacía los campos con <form action> incluso ante un error. El envío manual permite corregirlos.
 export function Form({
   action,
   submit,
@@ -72,16 +59,9 @@ export function Form({
   action: (state: FormState, form: FormData) => Promise<FormState>;
   submit: React.ReactNode;
   button?: string;
-  /** Un cartel antes de mandar: sólo se manda con `yes`; `no` (por defecto, "Cancelar") no manda nada. */
   confirm?: Question;
-  /**
-   * Una pregunta que no frena el envío, en un cartel con el diseño del sitio: con `yes` el formulario lleva notify=1,
-   * con `no` se manda igual sin eso. Esc o tocar afuera no mandan nada.
-   */
-  ask?: Question & { no: string };
-  /** A quién le manda un correo la acción cuando sale bien (con `ask`, sólo si se contesta que sí). */
+  ask?: Question & { no: string; field: string };
   mailTo?: string | null;
-  /** Para un botón que es sólo un ícono: lo que dice el lector de pantalla. */
   label?: string;
   reset?: boolean;
   event?: string;
@@ -101,12 +81,17 @@ export function Form({
   const [to, setTo] = useState<string | null>(null); // a quién se le está mandando, desde que se aprieta el botón
 
   const send = (data: FormData, mailing: boolean) => {
-    if (event && posthog.__loaded) posthog.capture(event);
+    if (event) portalAnalytics()?.capture(event);
     if (mailing && mailTo) {
       setTo(mailTo);
       mailBox.current?.showModal();
     }
+    if (![...data.values()].some((value) => value instanceof File && value.size)) {
+      startTransition(() => formAction(data));
+      return;
+    }
     startShrinking(async () => {
+      const { shrinkPhotos } = await import("~/lib/shrink-photo");
       await shrinkPhotos(data);
       startTransition(() => formAction(data));
     });
@@ -114,11 +99,9 @@ export function Form({
 
   useEffect(() => {
     if (reset && state?.ok) ref.current?.reset();
-    // Con un error no se guardó ni se mandó nada: el cartel se va y el error queda abajo del botón.
     if (state?.error) mailBox.current?.close();
     else if (state?.mail && !mailBox.current?.open) mailBox.current?.showModal();
   }, [reset, state]);
-  // Cuando termina, el foco va a "Listo": Enter o Esp cierran el cartel.
   useEffect(() => {
     if (!pending && mailBox.current?.open) mailDone.current?.focus();
   }, [pending, state]);
@@ -152,12 +135,11 @@ export function Form({
           onAnswer={(yes) => {
             const data = asked.current;
             if (!data || (confirm && !yes)) return;
-            if (ask && yes) data.set("notify", "1");
+            if (ask && yes) data.set(ask.field, "1");
             send(data, !ask || yes);
           }}
         />
       )}
-      {/* Mientras se manda, no se cierra (ni con Esc ni tocando afuera). Al cerrarlo, la página va a `next`, si hay. */}
       <dialog
         ref={mailBox}
         className="ask card"

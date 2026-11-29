@@ -1,11 +1,18 @@
+import { parseDay } from "./calendar.ts";
+import { mcpGuide } from "./mcp-tools.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { apiBase, customerId, dietReply, keyOk, parseDay, parseStart, phoneTail } from "./digui-api.ts";
+import { customerId, dietReply, keyOk, phoneTail } from "./digui-api.ts";
 
-test("la base de la API: el dominio en que se pidieron las instrucciones", () => {
-  assert.equal(apiBase("zardelfitness.com.ar"), "https://zardelfitness.com.ar/portal/api/digui");
-  assert.equal(apiBase("ZARdelfitness.com.ar, proxy.internal"), "https://zardelfitness.com.ar/portal/api/digui");
-  assert.equal(apiBase("localhost:3000"), "http://localhost:3000/portal/api/digui");
+test("las instrucciones anuncian la URL pública del servidor MCP", () => {
+  for (const [headers, base] of [
+    [{ host: "localhost:3000" }, "http://localhost:3000"],
+    [{ host: "internal", "x-forwarded-host": "ZARdelfitness.com.ar, proxy.internal" }, "https://zardelfitness.com.ar"],
+    [{}, "https://zardelfitness.com.ar"],
+  ] as const) {
+    const request = new Request("http://internal", { headers: new Headers(Object.entries(headers)) });
+    assert.ok(mcpGuide(request).includes(`MCP: ${base}/portal/api/digui/mcp`));
+  }
 });
 
 test("la clave: solo Bearer con la clave exacta, y nunca sin clave configurada", () => {
@@ -23,11 +30,9 @@ test("customer_id: entero positivo, como número o texto", () => {
   assert.equal(customerId(12), 12); assert.equal(customerId("12"), 12);
   for (const v of ["12abc", "", " 12", 0, -3, 1.5, null, undefined, "0"]) assert.equal(customerId(v), null, String(v));
 });
-test("el día y el inicio", () => {
+test("el día debe existir en el calendario", () => {
   assert.equal(parseDay("2026-11-06"), "2026-11-06");
   for (const d of [null, "", "2026-13-01", "2026-02-30", "06/11/2026", "2026-11-6"]) assert.equal(parseDay(d), null, String(d));
-  assert.equal(parseStart("2026-11-06T16:30")?.toISOString(), "2026-11-06T19:30:00.000Z");
-  for (const s of [null, 5, "", "2026-11-06", "2026-11-06 16:30", "2026-11-06T25:00", "x"]) assert.equal(parseStart(s), null, String(s));
 });
 
 test("ver_dieta: el plan vigente, sólo las comidas cargadas y en el orden del portal", () => {

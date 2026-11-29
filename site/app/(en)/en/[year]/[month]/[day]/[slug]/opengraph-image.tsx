@@ -11,5 +11,5 @@ export const contentType = ogContentType;
 export const generateStaticParams = () => postParams("en");
 
 export default async function Image({ params }: { params: Promise<PostParams> }) {
-  return image.render((await params).slug);
+  return image.render(await params);
 }

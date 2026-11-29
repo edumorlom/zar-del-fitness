@@ -10,7 +10,6 @@ import type { Lang } from "@/lib/i18n";
 import { scroll } from "@/lib/scroll";
 import styles from "./Header.module.css";
 
-/** Los textos y links del menú, ya en el idioma de la página (los arma components/PageShell.tsx). */
 export type PortalMenu = { items: { href: string; label: string }[]; name: string; role: string };
 
 type HeaderProps = {
@@ -18,17 +17,14 @@ type HeaderProps = {
   nav: { href: string; label: string }[];
   announce: { text: string; price: string; cta: string; href: string };
   waInfo: string;
-  /** El acceso al portal (/portal/). `signedInLabel`: el texto si el navegador ya tiene la sesión iniciada. */
   login: { label: string; signedInLabel?: string; href: string };
   labels: { logo: string; nav: string; navMobile: string; open: string; close: string; write: string };
-  /** La misma página en el otro idioma. */
   language: { href: string; lang: Lang; label: string };
   /** En el panel del equipo, el único menú móvil reúne el portal y el sitio. */
   portal?: PortalMenu;
 };
 
 export function Header({ home, nav, announce, waInfo, login, labels, language, portal }: HeaderProps) {
-  // Lo que dice Clerk (components/Session.tsx), también en el sitio.
   const signedIn = useSignedIn();
   const loginLabel = (signedIn && login.signedInLabel) || login.label;
   const [scrolled, setScrolled] = useState(false);
@@ -53,12 +49,11 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const released = useRef(false);
+  const releaseScroll = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
     if (!open) return;
-    scroll.lock();
-    released.current = false;
+    releaseScroll.current = scroll.lock();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -80,15 +75,14 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      if (!released.current) scroll.unlock();
+      releaseScroll.current?.();
     };
   }, [open]);
 
   // Libera el scroll en el mismo click, antes de que el handler global de anclas haga scroll.
   const closeMenu = () => {
     if (!open) return;
-    released.current = true;
-    scroll.unlock();
+    releaseScroll.current?.();
     setOpen(false);
   };
 

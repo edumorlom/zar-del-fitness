@@ -6,27 +6,23 @@ import { Form } from "~/components/Form";
 import { Shell } from "~/components/Shell";
 import { homeOf } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
-import { CONSENT_KINDS, CONSENT_TEXT, getConsents, needsConsent, REQUIRED_CONSENTS } from "~/lib/consent";
+import { getConsents } from "~/lib/consent";
+import { consentField, CONSENT_KINDS, CONSENT_TEXT, needsConsent, requiredConsent } from "~/lib/consent-policy";
 import { getClient } from "~/lib/data";
 import { getLang } from "~/lib/lang";
-import { whatsapp } from "@/lib/content";
+import { whatsapp } from "@/lib/site-address";
 import { formatDate, pick } from "@/lib/i18n";
 import { legalDocs, legalVersion } from "@/lib/legal";
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Mis datos", "My data") });
 
-/**
- * Los permisos del cliente (portal/lib/consent.ts): la primera vez que entra, y cada vez que cambian los términos o la
- * privacidad, tiene que pasar por acá antes de ver su progreso. Después puede volver a cambiar los opcionales y ver cómo
- * pedir sus datos o que los borren (Ley 25.326, arts. 14 a 16).
- */
 export default async function MyDataPage() {
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("user")) redirect(homeOf(viewer));
   const lang = await getLang();
   const tr = pick(lang);
   const [state, client] = await Promise.all([getConsents(viewer.id), getClient(viewer.id)]);
-  const first = needsConsent(state);
+  const first = needsConsent(state, legalVersion);
   const changed = first && state.terminos?.granted && state.terminos.version !== legalVersion;
   const terms = legalDocs.terminos[lang];
   const privacy = legalDocs.privacidad[lang];
@@ -70,23 +66,18 @@ export default async function MyDataPage() {
             <div className="consent__list">
               {CONSENT_KINDS.map((k) => {
                 const now = state[k];
-                const required = REQUIRED_CONSENTS.includes(k);
-                // Los términos vigentes ya aceptados no se pueden "desaceptar": la casilla queda tildada y no se manda.
-                const locked = k === "terminos" && !first;
                 const t = CONSENT_TEXT[k][lang];
                 return (
                   <label key={k} className="check consent__item">
                     <input
                       type="checkbox"
                       name={k}
-                      defaultChecked={locked || (k === "terminos" ? false : (now?.granted ?? false))}
-                      disabled={locked}
-                      required={first && required && !(k === "salud" && now)}
+                      {...consentField(k, state, first)}
                     />
                     <span>
                       <span className="strong">
                         {t.title}
-                        {required && <span className="gold-text"> *</span>}
+                        {requiredConsent(k) && <span className="gold-text"> *</span>}
                       </span>
                       <span className="field__hint">{t.text}</span>
                       {now && (

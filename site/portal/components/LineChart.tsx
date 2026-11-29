@@ -1,27 +1,15 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useChartWidth } from "~/lib/useChartWidth";
 import { niceTicks, spread } from "~/lib/chart";
 
 const H = 220;
 const PAD = { top: 14, right: 12, bottom: 28, left: 36 };
 
-/**
- * Una serie en el tiempo, con puntos a la par (semanas). Al pasar el mouse (o con las flechas), la línea vertical marca
- * el punto más cercano y el cuadro dice su valor. El eje arranca en 0: son cantidades.
- */
 export function LineChart({ points, label }: { points: { label: string; tip: string; value: number }[]; label: string }) {
   const [active, setActive] = useState<number | null>(null);
-  const [width, setWidth] = useState(0);
-  const box = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const el = box.current!;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
-    ro.observe(el);
-    setWidth(el.clientWidth);
-    return () => ro.disconnect();
-  }, []);
+  const { width, box } = useChartWidth();
 
   const values = points.map((p) => p.value);
   const ticks = niceTicks(0, Math.max(4, ...values));

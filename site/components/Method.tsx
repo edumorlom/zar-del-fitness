@@ -7,7 +7,6 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import type { Content } from "@/lib/content";
 import styles from "./Method.module.css";
 
-/** `t`: los textos de la sección, de db/textos.json (metodo), ya en el idioma de la página. */
 export function Method({ t }: { t: Content["t"]["metodo"] }) {
   const steps = t.pasos;
   const root = useRef<HTMLElement>(null);
@@ -17,7 +16,6 @@ export function Method({ t }: { t: Content["t"]["metodo"] }) {
       const mm = gsap.matchMedia();
       const day = root.current!.querySelector<HTMLElement>("[data-day]")!;
 
-      // Desktop: la sección se fija y los pasos avanzan en horizontal; el contador va del día 1 al 25.
       mm.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
         const track = root.current!.querySelector<HTMLElement>(`.${styles.track}`)!;
         const distance = () => track.scrollWidth - window.innerWidth;
@@ -38,7 +36,6 @@ export function Method({ t }: { t: Content["t"]["metodo"] }) {
         });
         tl.to(track, { x: () => -distance() }, 0).fromTo(`.${styles.bar}`, { scaleX: 0 }, { scaleX: 1 }, 0);
 
-        // Cada tarjeta se "enciende" al pasar por el centro
         gsap.utils.toArray<HTMLElement>(`.${styles.step}`).forEach((step) => {
           gsap.from(step.querySelector(`.${styles.num}`), {
             yPercent: 60,
@@ -55,7 +52,6 @@ export function Method({ t }: { t: Content["t"]["metodo"] }) {
         });
       });
 
-      // Mobile: lista vertical que entra escalonada
       mm.add("(max-width: 959px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray<HTMLElement>(`.${styles.step}`).forEach((step) => {
           gsap.from(step, {

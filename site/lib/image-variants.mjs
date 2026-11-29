@@ -1,7 +1,3 @@
-// Los anchos de las copias más chicas de cada foto, y dónde quedan. Lo usan next.config.ts, el script que las hace
-// (scripts/copy-images.mjs) y el loader de next/image (lib/image-loader.ts). En JavaScript y no en TypeScript para
-// que el script lo pueda importar con Node.
-
 /** Para las fotos que ocupan buena parte de la pantalla (sizes en vw). Hasta 1920: ninguna foto es más ancha. */
 export const deviceSizes = [640, 750, 828, 1080, 1200, 1920];
 /** Para las chicas (logos, la portada de la revista). */

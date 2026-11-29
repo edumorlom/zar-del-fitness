@@ -26,8 +26,6 @@ type Reveal = {
   sel: string;
   /** Entra cuando su borde de arriba pasa este % de la altura de la pantalla ("top 88%" en ScrollTrigger). */
   start: number;
-  /** Lo que dura la animación más larga, en segundos (al terminar se saca data-anim). */
-  duration: number;
   /** Los hijos que entran escalonados, y cada cuánto. */
   children?: string;
   stagger?: number;
@@ -36,10 +34,10 @@ type Reveal = {
 };
 
 const REVEALS: Reveal[] = [
-  { sel: "[data-lines]", start: 88, duration: 1.15, children: ".ln > span", stagger: 0.09 },
-  { sel: "[data-reveal]", start: 90, duration: 1.1, batch: true },
-  { sel: "[data-reveal-stagger]", start: 88, duration: 0.9, children: ":scope > *", stagger: 0.08 },
-  { sel: "[data-reveal-img]", start: 85, duration: 1.9 },
+  { sel: "[data-lines]", start: 88, children: ".ln > span", stagger: 0.09 },
+  { sel: "[data-reveal]", start: 90, batch: true },
+  { sel: "[data-reveal-stagger]", start: 88, children: ":scope > *", stagger: 0.08 },
+  { sel: "[data-reveal-img]", start: 85 },
 ];
 
 // Margen de arriba de los observers: lo que un salto de scroll dejó arriba también cuenta como "entró".
@@ -51,32 +49,35 @@ const ABOVE = 100000;
  * (data-anim="wait") hasta que entra (data-anim="in"). Devuelve la limpieza.
  */
 function cssReveals() {
-  const timers: number[] = [];
+  let active = true;
   const reveals = new Map<HTMLElement, Reveal>();
   for (const r of REVEALS) document.querySelectorAll<HTMLElement>(r.sel).forEach((el) => reveals.set(el, r));
 
   const play = (el: HTMLElement, r: Reveal, delay: number) => {
+    if (!active) return;
     const kids = r.children ? Array.from(el.querySelectorAll<HTMLElement>(r.children)) : [];
     kids.forEach((kid, i) => (kid.style.animationDelay = `${i * r.stagger!}s`));
     if (delay) el.style.animationDelay = `${delay}s`;
     el.dataset.anim = "in";
-    const total = r.duration + delay + Math.max(0, kids.length - 1) * (r.stagger ?? 0);
-    timers.push(
-      window.setTimeout(() => {
+    requestAnimationFrame(() => {
+      if (!active) return;
+      // El brillo dorado se repite siempre. Sólo esperamos las animaciones de entrada.
+      const entrances = el.getAnimations({ subtree: true }).filter((animation) =>
+        animation instanceof CSSAnimation && animation.animationName.startsWith("reveal")
+      );
+      Promise.allSettled(entrances.map((animation) => animation.finished)).then(() => {
+        if (!active) return;
         delete el.dataset.anim;
         el.style.animationDelay = "";
         kids.forEach((kid) => (kid.style.animationDelay = ""));
-      }, total * 1000 + 100)
-    );
+      });
+    });
   };
 
-  // Un observer por línea de entrada (el margen de abajo: "12%", o en px cerca del final de la página).
   const watchers = new Map<string, IntersectionObserver>();
   const onEnter = (entries: IntersectionObserverEntry[], io: IntersectionObserver) => {
     const entered = entries.filter((e) => e.isIntersecting);
     entered.forEach((e) => io.unobserve(e.target));
-    // Lo que quedó arriba aparece directo; el resto entra. Los data-reveal que entran juntos se escalonan, con un
-    // total acotado si son varios.
     entered.filter((e) => e.boundingClientRect.bottom < 0).forEach((e) => delete (e.target as HTMLElement).dataset.anim);
     const visible = entered.filter((e) => e.boundingClientRect.bottom >= 0).map((e) => e.target as HTMLElement);
     const batch = visible.filter((el) => reveals.get(el)!.batch);
@@ -86,7 +87,7 @@ function cssReveals() {
       const go = () => play(el, r, batch.includes(el) ? batch.indexOf(el) * step : 0);
       // La foto que todavía no bajó se descubre cuando llega: si no, la cortina abre sobre el fondo negro.
       const img = r.sel === "[data-reveal-img]" ? el.querySelector("img") : null;
-      if (img && !img.complete) img.decode().catch(() => {}).then(go);
+      if (img && !img.complete) img.decode().then(go, go);
       else go();
     });
   };
@@ -119,7 +120,7 @@ function cssReveals() {
   return () => {
     first.disconnect();
     watchers.forEach((io) => io.disconnect());
-    timers.forEach(clearTimeout);
+    active = false;
     reveals.forEach((_, el) => delete el.dataset.anim);
   };
 }
@@ -133,7 +134,6 @@ export function Reveals() {
     if (!reducedMotion()) cleanups.push(cssReveals());
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Parallax
       q("[data-speed]").forEach((el) => {
         const speed = parseFloat(el.dataset.speed || "0");
         gsap.fromTo(

@@ -16,9 +16,6 @@ export const text = (form: FormData, key: string) => String(form.get(key) ?? "")
 /** Un número escrito con coma o con punto ("80,9" → 80.9); NaN si no es un número. */
 export const decimal = (form: FormData, key: string) => Number(text(form, key).replace(",", "."));
 
-/** Una fecha "AAAA-MM-DD" (sólo la forma: el 30 de febrero pasa). */
-export const DATE = /^\d{4}-\d{2}-\d{2}$/;
-
 /** Un correo con la forma de un correo: alcanza para saber si se le puede escribir. */
-export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const isEmail = (v: string | null | undefined): v is string => EMAIL.test(v ?? "");

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addMonths, canPayOnline, extendPass, isPayable, money, mpMatches, notifiedPaymentId, passStatus } from "./payments.ts";
+import { addMonths } from "./calendar.ts";
+import { canPayOnline, extendPass, isPayable, money, mpMatches, notifiedPaymentId, passStatus } from "./payments.ts";
 
 test("un mes más, con el último día del mes si ese día no existe", () => {
   assert.equal(addMonths("2026-11-12", 1), "2026-12-12");

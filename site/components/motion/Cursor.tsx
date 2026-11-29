@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap, useGSAP, finePointer, reducedMotion } from "@/lib/gsap";
 import styles from "./Cursor.module.css";
 
-/** Anillo dorado que sigue al puntero; se agranda sobre links y muestra data-cursor="Texto". */
 export function Cursor() {
   const root = useRef<HTMLDivElement>(null);
 

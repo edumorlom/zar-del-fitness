@@ -8,9 +8,7 @@ type Options = {
   direction?: 1 | -1;
   /** % del track por segundo (el contenido va duplicado, así que 50% = un ciclo) */
   speed?: number;
-  /** inclina el track según la velocidad del scroll */
   skew?: boolean;
-  /** pausa al pasar el mouse */
   pauseOnHover?: boolean;
 };
 

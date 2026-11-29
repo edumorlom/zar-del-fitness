@@ -1,23 +1,22 @@
-// La página de un episodio usa el encabezado y las columnas de las notas del blog (BlogPost.module.css); lo suyo es el
-// video y el resumen (PodcastEpisode.module.css).
+import { CardGrid } from "./MediaCard";
 import { notFound } from "next/navigation";
-import { EpisodeCard, EpisodeGrid } from "./EpisodeCard";
+import { EpisodeCard } from "./EpisodeCard";
 import { FinalCta } from "./FinalCta";
 import { JsonLd } from "./JsonLd";
-import { Crumbs } from "./PageHero";
+import { ArticleHeader } from "./ArticleHeader";
 import { PageShell } from "./PageShell";
 import { Rich } from "./Rich";
 import { content } from "@/lib/content";
 import { fill, formatDate, otherLang, type Lang } from "@/lib/i18n";
-import { episodeAlternates, episodes, findEpisode } from "@/lib/podcasts";
+import { episodePaths, episodes, findEpisode } from "@/lib/podcasts";
 import { breadcrumbLd, pageMetadata, videoLd, webPageLd } from "@/lib/seo";
-import post from "./BlogPost.module.css";
+import post from "./Article.module.css";
 import styles from "./PodcastEpisode.module.css";
 
 export function episodeMetadata(lang: Lang, id: string) {
   const episode = findEpisode(lang, id);
   if (!episode) return {};
-  return pageMetadata({ lang, title: episode.pageTitle, description: episode.description, path: episode.path, alternates: episodeAlternates(episode) });
+  return pageMetadata({ lang, title: episode.pageTitle, description: episode.description, path: episode.path, alternates: episodePaths(episode.id) });
 }
 
 /**
@@ -30,48 +29,36 @@ export function PodcastEpisode({ lang, id }: { lang: Lang; id: string }) {
   const { t, pages } = content(lang);
   const more = episodes[lang].filter((e) => e !== episode);
 
+  const video = videoLd(episode);
+  const crumbs = [
+    { name: t.menu.podcasts, path: pages.podcasts },
+    { name: episode.title, path: episode.path },
+  ];
   return (
-    <PageShell lang={lang} alternate={episodeAlternates(episode)[otherLang(lang)]}>
+    <PageShell lang={lang} alternate={episodePaths(episode.id)[otherLang(lang)]}>
       <JsonLd
         data={[
           // La página trata del video: Google y los buscadores con IA lo toman como lo principal.
-          { ...webPageLd({ lang, path: episode.path, name: episode.pageTitle, description: episode.description }), mainEntity: { "@id": videoLd(episode)["@id"] } },
-          breadcrumbLd(lang, [
-            { name: t.menu.podcasts, path: pages.podcasts },
-            { name: episode.title, path: episode.path },
-          ]),
-          videoLd(episode),
+          { ...webPageLd({ lang, path: episode.path, name: episode.pageTitle, description: episode.description }), mainEntity: { "@id": video["@id"] } },
+          breadcrumbLd(lang, crumbs),
+          video,
         ]}
       />
 
       <article>
-        <header className={post.head} id="top">
-          <div className={post.glow} aria-hidden="true" />
-          <div className={post.narrow}>
-            <Crumbs
-              home={{ name: t.general.inicio, path: pages.home }}
-              crumbs={[
-                { name: t.menu.podcasts, path: pages.podcasts },
-                { name: episode.title, path: episode.path },
-              ]}
-              label={t.general.migasDePan}
-              className={post.crumbs}
-            />
-            <p className={post.meta}>
-              <span className="tag">{t.podcasts.antetitulo}</span>
-              <time dateTime={episode.date}>{formatDate(episode.date, lang)}</time>
-              <span>{fill(t.podcasts.duracion, { minutos: Math.round(episode.seconds / 60) })}</span>
-              <span>{t.podcasts.idioma}</span>
-            </p>
-            <h1 className={post.title}>{episode.title}</h1>
-            <p className={styles.guest}>{fill(t.podcasts.con, { invitado: episode.guest })}</p>
-          </div>
-        </header>
+        <ArticleHeader lang={lang} crumbs={crumbs} title={episode.title} meta={<>
+            <span className="tag">{t.podcasts.antetitulo}</span>
+            <time dateTime={episode.date}>{formatDate(episode.date, lang)}</time>
+            <span>{fill(t.podcasts.duracion, { minutos: Math.round(episode.seconds / 60) })}</span>
+            <span>{t.podcasts.idioma}</span>
+          </>}>
+          <p className={styles.guest}>{fill(t.podcasts.con, { invitado: episode.guest })}</p>
+        </ArticleHeader>
 
         <div className={post.wide}>
           <div className={styles.video}>
             <iframe
-              src={`https://www.youtube.com/embed/${episode.videoId}?rel=0`}
+              src={`${episode.embedUrl}?rel=0`}
               title={episode.title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
@@ -92,11 +79,11 @@ export function PodcastEpisode({ lang, id }: { lang: Lang; id: string }) {
             <h2 className={`h2 h2--sm ${post.moreTitle}`}>
               <Rich text={t.podcasts.masEpisodios} emClass="serif gold-text" />
             </h2>
-            <EpisodeGrid>
+            <CardGrid>
               {more.map((e) => (
                 <EpisodeCard key={e.id} episode={e} cursor={t.general.cursorVideo} heading="h3" />
               ))}
-            </EpisodeGrid>
+            </CardGrid>
           </div>
         </section>
       )}

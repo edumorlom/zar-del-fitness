@@ -7,9 +7,10 @@ import { ui } from "@clerk/ui";
 import type { Metadata, Viewport } from "next";
 import { IconSprite } from "@/components/Icon";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { fonts } from "@/components/RootShell";
+import { fonts } from "@/lib/fonts";
 import { Sparkles } from "@/components/Sparkles";
-import { content, portalUrl, siteUrl } from "@/lib/content";
+import { siteCopy } from "@/lib/site-copy";
+import { portalUrl, siteUrl } from "@/lib/site-address";
 import { locales, pick } from "@/lib/i18n";
 import { DiguiChat } from "~/components/DiguiChat";
 import { getLang } from "~/lib/lang";
@@ -99,7 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Sparkles />
           </div>
           {/* Lo mismo que el sitio: el scroll suave, el cursor dorado y la barra de progreso arriba */}
-          <MotionProvider labels={{ video: content(lang).t.video }}>{children}</MotionProvider>
+          <MotionProvider labels={siteCopy(lang).video}>{children}</MotionProvider>
         </ClerkProvider>
         <DiguiChat />
       </body>

@@ -1,7 +1,6 @@
 import { BlogPost, postMetadata } from "@/components/BlogPost";
 import { postParams, type PostParams } from "@/lib/blog";
 
-// Una nota del blog en inglés: /en/2026/10/03/peptides-weight-loss…/ (ver lib/blog.ts).
 export const dynamicParams = false;
 
 export const generateStaticParams = () => postParams("en");

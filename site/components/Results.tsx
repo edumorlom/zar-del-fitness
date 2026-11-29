@@ -5,10 +5,10 @@ import Image from "next/image";
 import { Icon } from "./Icon";
 import { Lines } from "./Lines";
 import { useMarquee } from "@/lib/useMarquee";
-import type { Content, Shot } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import styles from "./Results.module.css";
 
-function Row({ shots, direction, label }: { shots: Shot[]; direction: 1 | -1; label: string }) {
+function Row({ shots, direction, label }: { shots: Content["transformations"][number]; direction: 1 | -1; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useMarquee(ref, `.${styles.track}`, { direction, speed: 1.4, pauseOnHover: true });
 
@@ -37,7 +37,6 @@ function Row({ shots, direction, label }: { shots: Shot[]; direction: 1 | -1; la
   );
 }
 
-/** Los textos de db/textos.json (resultados) y las fotos, ya en el idioma de la página. */
 /**
  * Baja y decodifica todas las fotos de la galería cuando la sección está a una pantalla de distancia. Con lazy, cada
  * foto se bajaba al entrar en la cinta, ya en movimiento, y en el iPhone cada decodificación era un tirón (uno cada

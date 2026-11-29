@@ -1,28 +1,20 @@
 "use client";
 
 import { Component, createContext, lazy, Suspense, useContext, useEffect, useState, useSyncExternalStore } from "react";
-import { signedIn } from "~/lib/digui-cookie";
+import { signedIn } from "~/lib/clerk-cookies";
 
-// La sesión del portal (Clerk) en el sitio, que es estático: su servidor no la lee, la pregunta el navegador.
-//
-// Clerk se carga al terminar la página (como el chat y Analytics) y dice si hay sesión, lo mismo que vería el portal:
-// si venció, el menú vuelve a "Iniciar sesión"; si sigue, "Mi Portal". Mientras tanto (o si Clerk no responde), vale lo
-// que dice __client_uat, la cookie que Clerk deja en el dominio ("0" o nada = sin sesión). Se le pregunta aunque no
-// esté: puede faltar con la sesión iniciada (y entonces el botón decía "Iniciar sesión" y el portal te dejaba entrar).
-
+// Clerk se carga después de la página. Mientras responde o si falla, el menú usa __client_uat.
+// Se consulta incluso sin esa cookie porque puede faltar con una sesión iniciada.
 const KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
-/** Lo que respondió Clerk: null mientras no respondió, o si no hizo falta preguntarle. */
 const ClerkSays = createContext<boolean | null>(null);
 
 const noop = () => () => {};
 const cookieSays = () => signedIn(document.cookie);
 
-// Clerk, en un archivo aparte: se baja después de la página, sin demorarla.
 const SessionClerk = lazy(() => import("./SessionClerk"));
 
-/** Si Clerk falla (no se baja, no carga bien, cambia algo suyo), no se cae la página: queda lo que dice la cookie. */
-class Quiet extends Component<{ children: React.ReactNode }, { failed: boolean }> {
+class ClerkFallback extends Component<{ children: React.ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -32,7 +24,6 @@ class Quiet extends Component<{ children: React.ReactNode }, { failed: boolean }
   }
 }
 
-/** En el layout del sitio (components/RootShell.tsx), alrededor de todo. */
 export function SiteSession({ children }: { children: React.ReactNode }) {
   const [said, setSaid] = useState<boolean | null>(null);
   const [load, setLoad] = useState(false);
@@ -53,22 +44,18 @@ export function SiteSession({ children }: { children: React.ReactNode }) {
     <ClerkSays.Provider value={said}>
       {children}
       {load && (
-        <Quiet>
+        <ClerkFallback>
           <Suspense fallback={null}>
             <SessionClerk onChange={setSaid} />
           </Suspense>
-        </Quiet>
+        </ClerkFallback>
       )}
     </ClerkSays.Provider>
   );
 }
 
-/** Lo que respondió Clerk de la sesión, o null si todavía no (o fuera del sitio). */
-export const useClerkSignedIn = () => useContext(ClerkSays);
-
-/** ¿Hay sesión iniciada? Lo que respondió Clerk; mientras tanto (y en el portal), lo que dice su cookie. */
 export function useSignedIn() {
-  const said = useClerkSignedIn();
+  const said = useContext(ClerkSays);
   const cookie = useSyncExternalStore(noop, cookieSays, () => false);
   return said ?? cookie;
 }

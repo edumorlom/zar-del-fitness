@@ -2,11 +2,6 @@
 
 import { useState } from "react";
 
-/**
- * Un formulario largo en pasos (Personales, Programa, …). Todos los pasos están en el mismo <form>: se guarda todo junto
- * desde cualquiera, y los que no se ven igual se mandan. Sin `required` adentro: un campo obligatorio en un paso oculto
- * frenaría el envío sin avisar (el servidor valida).
- */
 export function Steps({ steps }: { steps: { id: string; label: string; content: React.ReactNode }[] }) {
   const [i, setI] = useState(0);
   const n = steps.length;

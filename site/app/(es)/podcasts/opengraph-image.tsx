@@ -1,6 +1,6 @@
-import { podcastsImage, ogContentType, ogSize } from "@/lib/og";
+import { sectionImage, ogContentType, ogSize } from "@/lib/og";
 
-const image = podcastsImage("es");
+const image = sectionImage("es", "imagenPodcasts");
 
 export const dynamic = "force-static";
 export const alt = image.alt;

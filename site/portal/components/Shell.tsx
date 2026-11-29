@@ -5,13 +5,9 @@ import type { Viewer } from "~/lib/auth";
 import { getLang } from "~/lib/lang";
 import { content } from "@/lib/content";
 import { pick } from "@/lib/i18n";
-import { PostHogIdentify, PostHogSignOut } from "./DiguiIdentify";
+import { PostHogIdentify } from "./PostHogIdentify";
+import { SIGN_OUT } from "@/lib/portal-path";
 import { SiteHeader } from "./SiteHeader";
-
-export const SignOut = PostHogSignOut;
-
-/** El botón dorado del menú del sitio, con la sesión iniciada (app/(portal)/portal/salir). */
-export const SIGN_OUT = { label: "Cerrar sesión", href: "/portal/salir" };
 
 /** Arriba, el menú del sitio (con "Cerrar sesión"); abajo, qué parte del portal es. Y las animaciones data-* del sitio. */
 export async function Shell({ viewer, children }: { viewer: Viewer; children: React.ReactNode }) {

@@ -7,7 +7,6 @@ import { ScrollTable } from "./ScrollTable";
 
 type Param = { label: string; en: string; unit: string; group: string; of: (c: Checkin) => number | null; digits: number };
 
-// La composición corporal (BODY_STATS) y después lo opcional: perímetros y balanza.
 const PARAMS: Param[] = [
   ...BODY_STATS.map((s) => ({ label: s.label, en: s.en, unit: s.unit, group: "Composición", of: s.of, digits: 1 })),
   ...MEASURES.map((m) => ({ label: m.label, en: m.en, unit: m.unit, group: m.group, of: (c: Checkin) => c[m.key], digits: m.int ? 0 : 1 })),
@@ -19,12 +18,10 @@ const UNIT_EN: Record<string, string> = { años: "years" };
 const value = (v: number | null, p: Param, lang: Lang) =>
   v === null ? null : `${num(v, p.digits, lang)}${p.unit ? ` ${pick(lang)(p.unit, UNIT_EN[p.unit] ?? p.unit)}` : ""}`;
 
-/** Todos los parámetros de todas las evaluaciones (la última primero), con la variación contra la anterior. */
 export function EvaluationsTable({ checkins, lang = "es" }: { checkins: Checkin[]; lang?: Lang }) {
   const tr = pick(lang);
   if (checkins.length === 0) return <Empty title={tr("Todavía no hay evaluaciones", "No evaluations yet")} />;
 
-  // Los parámetros que nunca se midieron no aparecen
   const shown = PARAMS.filter((p) => checkins.some((c) => p.of(c) !== null));
   const groups = [...new Set(shown.map((p) => p.group))];
   return (

@@ -1,0 +1,181 @@
+.table-wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.table th {
+  border-top: 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.th-sort {
+  color: inherit;
+  text-decoration: none;
+}
+.th-sort:hover,
+th[aria-sort] .th-sort {
+  color: var(--white);
+}
+.table tbody tr {
+  transition: background-color 0.3s;
+}
+.table tbody tr:hover {
+  background: rgba(152, 136, 88, 0.06);
+}
+.table .is-latest td:first-child,
+.table .is-latest td:nth-child(3) {
+  color: var(--gold-light);
+}
+.table .right {
+  text-align: right;
+}
+.table .form-foot {
+  justify-content: flex-end;
+}
+.table .form-msg:empty {
+  display: none;
+}
+
+.search input,
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink-2);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.search input {
+  width: min(100%, 300px);
+  border-radius: 999px;
+}
+.search input::placeholder,
+.field input::placeholder {
+  color: var(--muted-2);
+}
+.search input:focus,
+.field input:focus,
+.field select:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(152, 136, 88, 0.18);
+}
+/* Safari en el iPhone dibuja las fechas a su manera: más bajas que los otros campos, centradas y con un ancho propio que
+   las saca de la tarjeta. Sin ese estilo toman el de los demás campos. */
+.field input[type="date"],
+.field input[type="datetime-local"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  color-scheme: dark;
+}
+.field input::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
+}
+
+.field input[type="file"] {
+  padding: 7px 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.field input[type="file"]::file-selector-button {
+  height: 32px;
+  margin-right: 12px;
+  padding: 0 16px;
+  border: 1px solid var(--line-gold);
+  border-radius: 999px;
+  background: rgba(152, 136, 88, 0.12);
+  color: var(--gold-light);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.field input[type="file"]:hover::file-selector-button {
+  border-color: var(--gold);
+}
+.form {
+  padding: clamp(22px, 4vw, 36px);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px 24px;
+}
+.fields--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  /* Que un campo con ancho propio (la fecha en el iPhone) no ensanche la columna */
+  min-width: 0;
+}
+.field--wide {
+  grid-column: 1 / -1;
+}
+.field__label {
+  color: var(--silver);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.field__hint {
+  margin-top: 14px;
+  color: var(--muted-2);
+  font-size: 0.8rem;
+}
+.field .field__hint {
+  margin-top: 0;
+}
+
+.field__hint:has(+ .fields) {
+  margin: 0 0 20px;
+}
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+.table .form-foot {
+  margin: 0;
+}
+.form-msg {
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.form-msg--error {
+  color: #ff8a7a;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

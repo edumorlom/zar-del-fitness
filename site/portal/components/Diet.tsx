@@ -3,7 +3,6 @@ import type { Diet } from "~/lib/data";
 import { longDate } from "~/lib/format";
 import { pick, type Lang } from "@/lib/i18n";
 
-/** Los campos del plan (diet_goal, diet_breakfast, …), con el plan vigente de entrada. */
 export function DietFields({ diet }: { diet: Diet | null }) {
   return (
     <div className="fields">
@@ -21,7 +20,6 @@ export function DietFields({ diet }: { diet: Diet | null }) {
   );
 }
 
-/** El plan de alimentación vigente, comida por comida. Lo que no se cargó no aparece. */
 export function DietCard({ diet, lang = "es" }: { diet: Diet; lang?: Lang }) {
   const tr = pick(lang);
   return (

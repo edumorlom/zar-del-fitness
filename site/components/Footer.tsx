@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Icon } from "./Icon";
+import { gymYear } from "@/lib/gym-time";
 import { Year } from "./Year";
 import { content, legalHolder, socials } from "@/lib/content";
 import { fill, type Lang } from "@/lib/i18n";
@@ -55,14 +56,14 @@ export function Footer({ lang }: { lang: Lang }) {
         {links.dataFiscal && (
           <a href={links.dataFiscal} target="_F960AFIPInfo" rel="noopener" className={styles.dataFiscal}>
             {/* El formulario 960/D de ARCA: el QR que lleva a los datos fiscales del titular. */}
-            <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal" width={60} height={82} loading="lazy" />
+            <Image unoptimized src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal" width={60} height={82} loading="lazy" />
           </a>
         )}
       </div>
 
       <div className={`container ${styles.bottom}`}>
         <span>
-          © <Year /> {t.pie.derechos}
+          © <Year fallback={gymYear()} /> {t.pie.derechos}
         </span>
         <a href="#top" className="link-sm">
           {t.pie.arriba}

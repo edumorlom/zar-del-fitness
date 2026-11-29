@@ -1,19 +1,19 @@
-// Una nota del blog, en la misma URL que tenía en el sitio anterior: /2026/10/03/peptidos-y-perdida-de-peso…/
-// La versión en inglés va en /en/2026/10/03/peptides-weight-loss…/ (ver lib/blog.ts).
+import { CardGrid } from "./MediaCard";
 
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
-import { Crumbs } from "./PageHero";
+import { ArticleHeader } from "./ArticleHeader";
 import { PageShell } from "./PageShell";
-import { PostCard, PostGrid } from "./PostCard";
+import { PostCard } from "./PostCard";
 import { Rich } from "./Rich";
-import { findPost, postAlternates, posts, translationOf, type PostParams } from "@/lib/blog";
+import { findPost, postAlternates, posts, type PostParams } from "@/lib/blog";
 import { content } from "@/lib/content";
+import { routes } from "@/lib/public-routes";
 import { fill, formatDate, otherLang, type Lang } from "@/lib/i18n";
 import { articleLd, breadcrumbLd, pageMetadata, webPageLd } from "@/lib/seo";
-import styles from "./BlogPost.module.css";
+import styles from "./Article.module.css";
 
 export function postMetadata(lang: Lang, params: PostParams) {
   const post = findPost(lang, params);
@@ -31,57 +31,44 @@ export function postMetadata(lang: Lang, params: PostParams) {
 export function BlogPost({ lang, params }: { lang: Lang; params: PostParams }) {
   const post = findPost(lang, params);
   if (!post) notFound();
-  const { t, pages, team, links, price } = content(lang);
+  const { t, pages, team, onlineOffer } = content(lang);
   const ronald = team.find((m) => m.id === "ronald")!;
   const more = posts[lang].filter((p) => p !== post).slice(0, 3);
   const byRonald = post.author === ronald.name;
-  // El botón de idioma lleva a la nota traducida, o al blog del otro idioma si no lo está.
-  const alternate = translationOf(post)?.path ?? content(otherLang(lang)).pages.blog;
+  const other = otherLang(lang);
+  const alternate = postAlternates(post)?.[other] ?? routes.blog[other];
 
+  const crumbs = [
+    { name: t.menu.blog, path: pages.blog },
+    { name: post.title, path: post.path },
+  ];
   return (
     <PageShell lang={lang} alternate={alternate}>
       <JsonLd
         data={[
           webPageLd({ lang, path: post.path, name: post.title, description: post.description }),
-          breadcrumbLd(lang, [
-            { name: t.menu.blog, path: pages.blog },
-            { name: post.title, path: post.path },
-          ]),
+          breadcrumbLd(lang, crumbs),
           articleLd(post),
         ]}
       />
 
       <article>
-        <header className={styles.head} id="top">
-          <div className={styles.glow} aria-hidden="true" />
-          <div className={styles.narrow}>
-            <Crumbs
-              home={{ name: t.general.inicio, path: pages.home }}
-              crumbs={[
-                { name: t.menu.blog, path: pages.blog },
-                { name: post.title, path: post.path },
-              ]}
-              label={t.general.migasDePan}
-              className={styles.crumbs}
-            />
-            <p className={styles.meta}>
-              <span className="tag">{post.category}</span>
-              <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
-              <span>{fill(t.blog.lectura, { minutos: post.minutes })}</span>
-            </p>
-            <h1 className={styles.title}>{post.title}</h1>
-            <p className={styles.byline}>
-              {t.blog.por}{" "}
-              {byRonald ? (
-                <a href={`${pages.home}#zar`} rel="author">
-                  {post.author}
-                </a>
-              ) : (
-                post.author
-              )}
-            </p>
-          </div>
-        </header>
+        <ArticleHeader lang={lang} crumbs={crumbs} title={post.title} meta={<>
+            <span className="tag">{post.category}</span>
+            <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+            <span>{fill(t.blog.lectura, { minutos: post.minutes })}</span>
+          </>}>
+          <p className={styles.byline}>
+            {t.blog.por}{" "}
+            {byRonald ? (
+              <a href={`${pages.home}#zar`} rel="author">
+                {post.author}
+              </a>
+            ) : (
+              post.author
+            )}
+          </p>
+        </ArticleHeader>
 
         <div className={styles.wide}>
           <figure className={styles.cover}>
@@ -113,9 +100,9 @@ export function BlogPost({ lang, params }: { lang: Lang; params: PostParams }) {
             </p>
             <p>{t.blog.planTexto}</p>
             <div className={styles.ctaLinks}>
-              <a className="btn btn--gold" href={links.retoOnline}>
+              <a className="btn btn--gold" href={onlineOffer.href}>
                 <span>{t.blog.planBoton}</span>
-                <span className="btn__price">{price("reto-online")}</span>
+                <span className="btn__price">{onlineOffer.price}</span>
               </a>
               <a className="link-arrow" href={`${pages.home}#programas`}>
                 {t.blog.verProgramas} <Icon name="arrow" />
@@ -131,11 +118,11 @@ export function BlogPost({ lang, params }: { lang: Lang; params: PostParams }) {
             <h2 className={`h2 h2--sm ${styles.moreTitle}`}>
               <Rich text={t.blog.masNotas} emClass="serif gold-text" />
             </h2>
-            <PostGrid>
+            <CardGrid>
               {more.map((p) => (
                 <PostCard key={p.slug} post={p} heading="h3" />
               ))}
-            </PostGrid>
+            </CardGrid>
           </div>
         </section>
       )}

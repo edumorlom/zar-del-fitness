@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FILE_KEY, imageType, signedUrl } from "./storage.ts";
+import { signedUrl } from "./storage.ts";
+import { FILE_KEY, imageType } from "./photo-file.ts";
 
 test("el enlace firmado da la firma del ejemplo de AWS (GET test.txt, 24 h)", () => {
   const url = signedUrl(
@@ -29,6 +30,7 @@ test("la foto subida es JPG o PNG por su contenido, no por el nombre", () => {
 test("sólo se piden fotos, certificados y fotos de progreso de un cliente", () => {
   assert.match("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/certificado.png", FILE_KEY);
   assert.match("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/foto.jpg", FILE_KEY);
+  assert.match("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/perfil/0b6f4c1e-2d3a-4f5b-9c8d-7e6f5a4b3c2d.jpg", FILE_KEY);
   assert.match("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/progreso/0b6f4c1e-2d3a-4f5b-9c8d-7e6f5a4b3c2d.jpg", FILE_KEY);
   assert.doesNotMatch("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/progreso/../foto.jpg", FILE_KEY);
   assert.doesNotMatch("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/progreso/otra/foto.jpg", FILE_KEY);

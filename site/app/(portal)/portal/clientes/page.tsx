@@ -1,8 +1,9 @@
+import { daysBetween } from "~/lib/calendar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { deleteClient } from "~/actions";
+import { deleteClient } from "~/client-actions";
 import { AdminShell, PageHead } from "~/components/AdminShell";
 import { Empty } from "~/components/Cards";
 import { CoachSelect, PlanSelect, STATUSES, StatusSelect } from "~/components/FilterFields";
@@ -11,14 +12,13 @@ import { Form } from "~/components/Form";
 import { Person } from "~/components/Person";
 import { canCreate, homeOf, isTeam } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
-import { age, bmi, controlStatus, daysBetween, STATUS_LABEL, type ControlStatus } from "~/lib/clients";
+import { age, bmi, controlStatus, STATUS_LABEL, type ControlStatus } from "~/lib/clients";
 import { getCoaches, listClients } from "~/lib/data";
 import { days, num, shortDate, todayISO } from "~/lib/format";
 
 export const metadata: Metadata = { title: "Clientes" };
 
 type Row = Awaited<ReturnType<typeof listClients>>[number];
-// Columnas que se pueden ordenar (?orden=columna, o ?orden=-columna para invertir)
 const SORTS: Record<string, (r: Row) => string | number | null> = {
   cliente: (r) => r.name,
   coach: (r) => r.coach_name,
@@ -27,7 +27,6 @@ const SORTS: Record<string, (r: Row) => string | number | null> = {
   perfil: (r) => [r.sex, r.body_type].filter(Boolean).join(" ") || null,
 };
 
-/** Ordena por una columna; los vacíos siempre van al final. */
 function sortRows(rows: Row[], orden?: string) {
   const desc = orden?.startsWith("-") ?? false;
   const by = SORTS[orden?.replace(/^-/, "") ?? ""];
@@ -43,7 +42,6 @@ function sortRows(rows: Row[], orden?: string) {
   });
 }
 
-/** Un encabezado que ordena la tabla: el primer clic ordena ascendente, el segundo lo invierte. */
 function SortTh({ col, label, sp, className }: { col: string; label: string; sp: Record<string, string | undefined>; className?: string }) {
   const current = sp.orden === col ? "ascending" : sp.orden === `-${col}` ? "descending" : undefined;
   const params = new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => Boolean(e[1])));

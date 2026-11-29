@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { updateCheckin } from "~/actions";
+import { updateCheckin } from "~/checkin-actions";
 import { AdminShell, PageHead } from "~/components/AdminShell";
 import { CheckinFields } from "~/components/CheckinFields";
 import { Form } from "~/components/Form";
@@ -12,7 +12,6 @@ import { shortDate, todayISO } from "~/lib/format";
 
 export const metadata: Metadata = { title: "Editar evaluación" };
 
-/** Corregir una evaluación ya cargada: medidas y el plan de alimentación que se le dio. */
 export default async function EditCheckinPage({ params }: { params: Promise<{ id: string; evaluacion: string }> }) {
   const viewer = await requireViewer();
   const { id: rawId, evaluacion } = await params;
@@ -37,6 +36,7 @@ export default async function EditCheckinPage({ params }: { params: Promise<{ id
         ask={
           client.active && client.email
             ? {
+                field: "notify",
                 title: "¿Volver a enviar",
                 accent: "la evaluación?",
                 text: `A ${client.name} le llega de nuevo el correo con el resumen y el plan. Si no, se guardan los cambios sin mandarlo.`,

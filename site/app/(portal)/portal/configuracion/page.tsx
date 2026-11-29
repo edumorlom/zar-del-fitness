@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { portalUrl } from "@/lib/content";
+import { portalUrl } from "@/lib/site-address";
 import { AdminShell, PageHead } from "~/components/AdminShell";
 import { Notice } from "~/components/Cards";
 import { Filters } from "~/components/Filters";

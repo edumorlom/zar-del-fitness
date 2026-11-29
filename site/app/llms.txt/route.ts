@@ -1,24 +1,22 @@
 import { posts } from "@/lib/blog";
 import { content, socials } from "@/lib/content";
 import { fill, type Lang } from "@/lib/i18n";
-import { LEGAL_IDS, legalDocs } from "@/lib/legal";
+import { LEGAL_IDS } from "@/lib/public-routes";
+import { legalDocs } from "@/lib/legal";
 import { episodes } from "@/lib/podcasts";
-import { abs } from "@/lib/seo";
+import { abs } from "@/lib/site-address";
 
 export const dynamic = "force-static";
 
-// Los planes, en un idioma: "- [Reto de los 25 días](…/#programas): $100.000 ARS por mes. Entrená en casa… Incluye: …".
 function programLines(lang: Lang, withTag = false) {
   const { programs, pages, t } = content(lang);
   return programs.map((p) => {
-    const price = `${p.currency === "$" ? "$" : `${p.currency} `}${p.price}${p.suffix ? ` ${p.suffix}` : ""}`;
     const monthly = p.monthly ? ` ${t.seo.llms.porMes}` : "";
     const includes = p.features.length ? ` ${t.seo.llms.incluye}: ${p.features.join("; ")}.` : "";
-    return `- [${p.title}](${abs(`${pages.home}#programas`)})${withTag ? ` (${p.tag})` : ""}: ${price}${monthly}. ${p.desc}${includes}`;
+    return `- [${p.title}](${abs(`${pages.home}#programas`)})${withTag ? ` (${p.tag})` : ""}: ${p.displayPrice}${monthly}. ${p.desc}${includes}`;
   });
 }
 
-// The VIP: la dirección y el horario, en un idioma.
 function gymLines(lang: Lang) {
   const { t, contact, pages, schedule } = content(lang);
   return [
@@ -61,7 +59,6 @@ function ronaldLines(lang: Lang, h: string) {
   ];
 }
 
-/** Los términos y la privacidad (db/legal/). */
 function legalLines(lang: Lang) {
   return LEGAL_IDS.map((id) => `- [${legalDocs[id][lang].title}](${abs(legalDocs[id][lang].path)}): ${legalDocs[id][lang].description}`);
 }

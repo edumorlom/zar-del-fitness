@@ -8,26 +8,24 @@ import { Shell } from "~/components/Shell";
 import { homeOf, isTeam } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
 import { requireConsent } from "~/lib/consent";
-import { getOpenAppointment } from "~/lib/data";
-import { dateOf, longDate, timeOf, todayISO } from "~/lib/format";
-import { bookableDays, MAX_DAILY_APPOINTMENTS } from "~/lib/slots";
-import { availableSlots, HOURS } from "~/lib/turnos";
+import { openAppointments } from "~/lib/appointment-data";
+import { dateOf, longDate, timeOf } from "~/lib/format";
+import { MAX_DAILY_APPOINTMENTS } from "~/lib/slots";
+import { availableSlots, bookableDaysFrom } from "~/lib/turnos";
 import { getLang } from "~/lib/lang";
 import { locales, pick } from "@/lib/i18n";
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Pedir turno", "Book a check-in") });
 
-/** El cliente pide su control: elige un día y un horario libre. Lo confirma el Zar o su coach. */
 export default async function BookingPage({ searchParams }: { searchParams: Promise<{ dia?: string }> }) {
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("user")) redirect(isTeam(viewer) ? "/portal/agenda" : homeOf(viewer));
   await requireConsent(viewer);
   const sp = await searchParams;
-  const open = await getOpenAppointment(viewer.id);
+  const [open] = await openAppointments(viewer.id);
   const lang = await getLang();
   const tr = pick(lang);
   const DAY = new Intl.DateTimeFormat(locales[lang].intl, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-  // En castellano, la fecha dentro de una frase va en minúscula ("el lunes 9"); en inglés, igual que sola.
   const inline = (d: string) => (lang === "en" ? longDate(d, lang) : longDate(d).toLowerCase());
 
   if (open)
@@ -92,10 +90,9 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
       </Shell>
     );
 
-  const today = todayISO();
-  const days = bookableDays(today, HOURS);
+  const days = bookableDaysFrom();
   const day = days.includes(sp.dia ?? "") ? sp.dia! : days[0];
-  const slots = await availableSlots(day);
+  const slots = day ? await availableSlots(day) : [];
   const groups = [
     { label: tr("Mañana", "Morning"), list: slots.filter((s) => Number(timeOf(s.start).slice(0, 2)) < 13) },
     { label: tr("Tarde", "Afternoon"), list: slots.filter((s) => Number(timeOf(s.start).slice(0, 2)) >= 13) },
@@ -128,7 +125,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
         </nav>
 
         <div className="card form" data-reveal>
-          <h2 className="card-title">{longDate(day, lang)}</h2>
+          <h2 className="card-title">{day ? longDate(day, lang) : tr("Sin días disponibles", "No available days")}</h2>
           {groups.length === 0 ? (
             <p className="muted">{tr("No quedan horarios libres este día: probá con otro.", "No free times left on this day: try another one.")}</p>
           ) : (

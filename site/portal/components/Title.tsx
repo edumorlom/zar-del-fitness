@@ -1,8 +1,3 @@
-/**
- * Un título en dos líneas, la segunda en cursiva dorada (como Lines del sitio). Entra animado al hacer scroll
- * (data-lines, components/motion/Reveals.tsx) o, con `intro`, al cargar la página (intro-lines, portal.css): lo de
- * arriba no espera al scroll.
- */
 export function Title({
   plain,
   accent,

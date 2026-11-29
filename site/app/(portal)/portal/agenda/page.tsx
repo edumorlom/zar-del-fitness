@@ -9,18 +9,17 @@ import { ConnectCalendar } from "~/components/ConnectCalendar";
 import { Form } from "~/components/Form";
 import { homeOf, isTeam } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
-import { listAppointments, pendingRequests, type Appointment } from "~/lib/data";
-import { DATE } from "~/lib/form";
+import { listAppointments, pendingRequests, type Appointment } from "~/lib/appointment-data";
+import { addDays, gymTime, parseDay } from "~/lib/calendar";
 import { dateOf, longDate, monthYear, shortDate, timeOf, todayISO, toLocalInput } from "~/lib/format";
 import { CALENDAR_OWNER, CALENDAR_SCOPES, calendarStatus } from "~/lib/google";
-import { MAX_DAILY_APPOINTMENTS, monthGrid, shiftMonth } from "~/lib/slots";
+import { MAX_DAILY_APPOINTMENTS, monthGrid, shiftMonth, SLOT_MINUTES } from "~/lib/slots";
 
 export const metadata: Metadata = { title: "Agenda" };
 
 const WEEK = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const first = (name: string) => name.split(/\s+/)[0];
 
-/** Mover un turno: a otro horario libre, y queda confirmado. */
 function Move({ a, isAdmin }: { a: Appointment; isAdmin: boolean }) {
   return (
     <details className="move">
@@ -29,7 +28,7 @@ function Move({ a, isAdmin }: { a: Appointment; isAdmin: boolean }) {
         <input type="hidden" name="id" value={a.id} />
         <label className="field">
           <span className="field__label">Nuevo horario</span>
-          <input name="start" type="datetime-local" required min={`${todayISO()}T00:00`} step={isAdmin ? 60 : 1800} defaultValue={toLocalInput(a.starts_at)} />
+          <input name="start" type="datetime-local" required min={`${todayISO()}T00:00`} step={isAdmin ? 60 : SLOT_MINUTES * 60} defaultValue={toLocalInput(a.starts_at)} />
           <span className="field__hint">{isAdmin
             ? "Elegí cualquier día y horario libre, en hora de Buenos Aires."
             : `Sólo los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día, en el horario del gimnasio, a las y media o en punto.`}</span>
@@ -84,10 +83,10 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const today = todayISO();
   const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(sp.mes ?? "") ? sp.mes! : today.slice(0, 7);
-  const day = DATE.test(sp.dia ?? "") ? sp.dia! : month === today.slice(0, 7) ? today : `${month}-01`;
+  const day = parseDay(sp.dia) ?? (month === today.slice(0, 7) ? today : `${month}-01`);
   const grid = monthGrid(month);
-  const from = new Date(`${grid[0]}T00:00:00-03:00`);
-  const to = new Date(new Date(`${grid[41]}T00:00:00-03:00`).getTime() + 86_400_000);
+  const from = gymTime(grid[0], "00:00");
+  const to = gymTime(addDays(grid[grid.length - 1], 1), "00:00");
   const [appts, pending, status] = await Promise.all([listAppointments(viewer, from, to), pendingRequests(viewer), calendarStatus()]);
   const byDay = new Map<string, Appointment[]>();
   for (const a of appts) byDay.set(dateOf(a.starts_at), [...(byDay.get(dateOf(a.starts_at)) ?? []), a]);

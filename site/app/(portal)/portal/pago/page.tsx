@@ -11,7 +11,7 @@ import { getClient } from "~/lib/data";
 import { longDate } from "~/lib/format";
 import { getLang } from "~/lib/lang";
 import { mpConfigured } from "~/lib/mercadopago";
-import { canPayOnline } from "~/lib/payments";
+import { canPayOnline, mpPaymentId } from "~/lib/payments";
 import { settleMercadoPago } from "~/lib/payments-data";
 import { pick } from "@/lib/i18n";
 
@@ -26,7 +26,7 @@ export default async function PaymentReturnPage({ searchParams }: { searchParams
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("user")) redirect(homeOf(viewer));
   const sp = await searchParams;
-  const id = [sp.payment_id, sp.collection_id].find((v) => v && /^\d{1,20}$/.test(v));
+  const id = mpPaymentId(sp.payment_id) ?? mpPaymentId(sp.collection_id);
   const settled = id ? await settleMercadoPago(id) : null;
   // Sólo se muestra un pago propio: con el id de otro, como si no hubiera pago.
   const r = settled && "clientId" in settled && settled.clientId !== viewer.id ? null : settled;

@@ -1,10 +1,10 @@
 "use client";
 
 import { unstable_rethrow } from "next/navigation";
-import posthog from "posthog-js";
+import { portalAnalytics } from "~/lib/analytics";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/Icon";
-import { addProgressPhoto, deleteProgressPhoto } from "~/actions";
+import { addProgressPhoto, deleteProgressPhoto } from "~/photo-actions";
 import { Empty } from "./Cards";
 import type { FormState } from "~/lib/form";
 import { Ask } from "./Form";
@@ -15,10 +15,6 @@ import { pick, type Lang } from "@/lib/i18n";
 
 type Shown = ProgressPhoto & { label: string };
 
-/**
- * Las fotos de progreso de un cliente: la subida, la primera y la última lado a lado (el antes y el ahora) y el visor.
- * Se guardan todas; se muestran sólo esas dos. `photos` viene con la más nueva primero.
- */
 export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientId: number; photos: ProgressPhoto[]; you: boolean; lang?: Lang }) {
   const tr = pick(lang);
   const [first, latest] = [tr("Primera", "First"), tr("Última", "Latest")];
@@ -38,7 +34,7 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
   const input = useRef<HTMLInputElement>(null);
 
   function upload(files: File[]) {
-    if (posthog.__loaded) posthog.capture("progress_photo_upload_started", { photo_count: files.length });
+    portalAnalytics()?.capture("progress_photo_upload_started", { photo_count: files.length });
     startUpload(async () => {
       let done = 0;
       const failed: string[] = [];
@@ -55,8 +51,6 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
         form.set("client_id", String(clientId));
         form.set("taken_on", date);
         form.set("photo", blob, "foto.jpg");
-        // Si se corta la conexión o falla el servidor, se avisa y se sigue con las otras: sin el catch, el error de una
-        // tiraría la página entera.
         let res: FormState;
         try {
           res = await addProgressPhoto(null, form);
@@ -76,7 +70,6 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
 
   return (
     <div className="photos">
-      {/* Las fotos las sube el coach o el admin; el cliente sólo las ve. */}
       {!you && (
         <div className="card photos__upload">
           <label className="field">
@@ -143,7 +136,6 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
   );
 }
 
-/** Una foto a pantalla completa, con flechas (o el teclado) para pasar de la primera a la última. */
 function Viewer({
   photos,
   index,
