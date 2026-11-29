@@ -1,104 +1,14 @@
-.results {
-  background: radial-gradient(80% 60% at 50% 100%, rgba(152, 136, 88, 0.12), transparent 70%), var(--black);
-  overflow: hidden;
-}
-
-.gallery {
-  display: grid;
-  gap: 16px;
-}
-
-.row {
-  overflow: hidden;
-}
-
-.track {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  padding-right: 16px;
-  will-change: transform;
-}
-
-.shot {
-  position: relative;
-  flex: none;
-  height: clamp(220px, 30vw, 400px);
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--ink);
-  border: 1px solid var(--line);
-}
-.shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1s var(--ease-out), filter 0.6s;
-}
-/* Sólo con mouse: en el celular, :hover queda pegado en la foto que se tocó al deslizar. */
-@media (hover: hover) {
-  /* El filtro, sólo con mouse (se saca al pasarlo): en el iPhone, 56 fotos con filtro en la cinta en movimiento
-     hacían que Safari las volviera a dibujar a los tirones. */
-  .shot img {
-    filter: grayscale(0.35) brightness(0.85);
-  }
-  .shot:hover img {
-    transform: scale(1.06);
-    filter: none;
-  }
-  .shot:hover::after {
-    opacity: 1;
-  }
-  .shot:hover .label {
-    transform: none;
-    opacity: 1;
-  }
-}
-.shot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--gold-light);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.label {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(6px);
-  color: var(--gold-light);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transform: translateY(10px);
-  opacity: 0;
-  transition: all 0.4s var(--ease-out);
-}
-.label::before {
-  content: attr(data-label);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .row {
-    overflow-x: auto;
-  }
-}
-
-.note {
-  margin-top: 20px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
+.results { background: var(--black); }
+.controls, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.controls button { display: grid; place-items: center; width: var(--control-h); height: var(--control-h); border: 1px solid var(--control-edge); border-radius: var(--control-radius); }
+.controls button:first-child svg { transform: rotate(180deg); }
+.controls button:disabled { opacity: 0.38; cursor: default; }
+.controls button:enabled:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.gallery { position: relative; display: flex; gap: 16px; padding-bottom: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.gallery li { flex: none; height: clamp(192px, 24vw, 320px); max-width: 88%; scroll-snap-align: start; background: var(--ink); }
+.gallery img { width: 100%; height: 100%; object-fit: contain; }
+.note { margin-block: 12px; max-width: 72ch; color: var(--muted); font-size: 0.875rem; }
+.links { gap: 4px 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery { scroll-behavior: smooth; }
 }

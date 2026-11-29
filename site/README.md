@@ -1,7 +1,7 @@
 # Zar del Fitness — sitio y portal
 
 Rediseño de [zardelfitness.com.ar](https://zardelfitness.com.ar/) con Next.js 16 (App Router), GSAP + ScrollTrigger y Lenis.
-Mantiene la paleta original: negro `#000 / #131313 / #1B1B1B`, dorado `#988858 / #A7892F / #D6A61D`, plata `#DCDCDC`.
+El sitio y el portal comparten la base oscura, la plata y el dorado de la marca. La guía de uso está en [DESIGN.md](../DESIGN.md) y en el [manual en PDF](../docs/design/Zar-del-Fitness-Design-Language.pdf).
 
 En el mismo proyecto y el mismo build está el portal de los clientes,
 en `/portal/` (ver [Portal](#portal)): un solo servidor de Next.js en Railway sirve los dos.
@@ -78,19 +78,12 @@ mi cuenta, guías, categorías, archivos por fecha) responden 410, para que Goog
 Un link con caracteres invisibles pegados (pasa al copiarlo o escribirlo en Instagram o WhatsApp) redirige a la misma
 URL sin ellos.
 
-Entre páginas se navega con `<a>` común y no con `<Link>`: cada página carga completa, así Lenis, GSAP y las
-secciones fijadas arrancan de cero. Los links del menú son `/#seccion` (`/en/#seccion`): desde otra página abren el inicio
+Entre páginas se navega con `<a>` común y no con `<Link>`: cada página carga completa, así el desplazamiento y los reproductores arrancan de cero. Los links del menú son `/#seccion` (`/en/#seccion`): desde otra página abren el inicio
 y bajan a la sección (ver `components/RootShell.tsx` y `components/motion/MotionProvider.tsx`).
 
-## Animaciones
+## Interacción
 
-- `components/motion/Reveals.tsx`: controlador global. Las secciones son Server Components y declaran su
-  animación con atributos: `data-lines`, `data-reveal` (`="left"`, `="scale"`), `data-reveal-stagger`,
-  `data-reveal-img`, `data-speed`, `data-words`, `data-count`, `data-magnetic`.
-- Intro del hero, cursor dorado, scroll suave (Lenis), cintas infinitas que
-  reaccionan a la velocidad del scroll, sección "Cómo funciona" fijada con scroll horizontal y contador de días,
-  galería de transformaciones con lightbox, lista de prensa con preview que sigue al cursor.
-- Respeta `prefers-reduced-motion`: sin scroll suave, contenido visible de inmediato.
+El sitio permite recorrer el método con el scroll de la página y las fotos de resultados con el teclado, los botones o un deslizamiento. Los videos se abren en un diálogo. El portal usa el desplazamiento nativo y comparte la tipografía, el foco y los controles con el sitio. Los tres archivos de fuentes están en `lib/fonts/`, con sus licencias.
 
 ## Portal
 

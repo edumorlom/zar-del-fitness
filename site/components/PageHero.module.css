@@ -7,43 +7,11 @@
   border-bottom: 1px solid var(--line);
 }
 
-.glow {
-  position: absolute;
-  z-index: -1;
-  right: -15%;
-  top: -10%;
-  width: 70vw;
-  height: 70vw;
-  max-width: 900px;
-  max-height: 900px;
-  background: radial-gradient(circle, rgba(152, 136, 88, 0.26) 0%, rgba(167, 137, 47, 0.07) 35%, transparent 65%);
-  filter: blur(20px);
-  pointer-events: none;
-}
 
 .grid {
   display: grid;
   gap: clamp(40px, 6vw, 80px);
   align-items: center;
-}
-
-.copy > * {
-  animation: rise 1s var(--ease-out) both;
-}
-.copy > :nth-child(2) {
-  animation-delay: 0.06s;
-}
-.copy > :nth-child(3) {
-  animation-delay: 0.12s;
-}
-.copy > :nth-child(4) {
-  animation-delay: 0.2s;
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
 }
 
 .crumbs ol {
@@ -73,7 +41,7 @@
 .title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.9rem, 7.4vw, 7.2rem);
+  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
   line-height: 0.92;
   text-transform: uppercase;
   letter-spacing: 0.005em;

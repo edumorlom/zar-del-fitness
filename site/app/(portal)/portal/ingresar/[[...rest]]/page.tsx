@@ -1,7 +1,7 @@
 import { SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { LoginBackdrop } from "~/components/LoginBackdrop";
+import Image from "next/image";
 import { SiteHeader } from "~/components/SiteHeader";
 import { Title } from "~/components/Title";
 import { getViewer } from "~/lib/auth";
@@ -31,18 +31,12 @@ export default async function LoginPage() {
   const { t, pages } = content(lang);
   return (
     <>
-    <SiteHeader login={{ label: tr("Iniciar sesión", "Sign in"), href: "/portal/ingresar" }} lang={lang} />
-    <main id="main" className="login">
-      <LoginBackdrop />
+    <SiteHeader lang={lang} />
+    <main id="main" tabIndex={-1} className="login login--signin">
 
-      {/* El panel no se anima: el formulario de Clerk llega después (lo baja de Clerk) y moverlo o achicarlo mientras
-          tanto se veía a los saltos. Entran el título y el texto; el formulario, en su lugar ya reservado (.signin). */}
       <div className="panel">
-        <p className="eyebrow intro">
-          <span className="dot" /> {tr("Mi progreso", "My progress")}
-        </p>
-        <Title as="h1" className="h2" intro plain={tr("Bienvenido", "Welcome")} accent={tr("de vuelta", "back")} />
-        <p className="panel__lead intro">{tr("Entrá con Google o con tu correo.", "Sign in with Google or your email.")}</p>
+        <Title as="h1" className="h2" plain={tr("Bienvenido", "Welcome")} accent={tr("de vuelta", "back")} />
+        <p className="panel__lead">{tr("Entrá con Google o con tu correo.", "Sign in with Google or your email.")}</p>
         <div className="signin">
           <SignIn routing="path" path="/portal/ingresar" withSignUp fallbackRedirectUrl="/portal" signUpFallbackRedirectUrl="/portal" />
         </div>
@@ -55,7 +49,9 @@ export default async function LoginPage() {
         </p>
       </div>
 
-      <p className="motto intro-lines">
+      <figure className="login-portrait">
+        <Image src="/img/ronald-seated.webp" width={841} height={1024} alt="" sizes="(max-width: 760px) 1px, 440px" />
+        <figcaption className="motto">
         <span className="ln">
           <span>{tr("Nada se promete acá.", "Nothing is promised here.")}</span>
         </span>{" "}
@@ -64,8 +60,8 @@ export default async function LoginPage() {
             <em className="serif gold-text">{tr("Todo se entrena.", "Everything is earned.")}</em>
           </span>
         </span>
-      </p>
-
+        </figcaption>
+      </figure>
     </main>
     </>
   );

@@ -1,4 +1,3 @@
-import { Reveals } from "@/components/motion/Reveals";
 import { canHandlePayments, isTeam, SCOPE_LABEL } from "~/lib/access";
 import type { Viewer } from "~/lib/auth";
 import { PostHogIdentify } from "./PostHogIdentify";
@@ -46,11 +45,9 @@ export function AdminShell({ viewer, children }: { viewer: Viewer; children: Rea
             </>
           }
         />
-        <main id="main" className="admin__main">
+        <main id="main" tabIndex={-1} className="admin__main">
           {children}
         </main>
-        {/* Último: conecta las animaciones data-* una vez montado todo el contenido */}
-        <Reveals />
       </div>
     </>
   );
@@ -61,10 +58,10 @@ export function PageHead({ title, accent, sub, children }: { title: string; acce
   return (
     <header className="page-head">
       <div>
-        <Title as="h1" plain={title} accent={accent} className="page-head__title" intro />
-        {sub && <p className="page-head__sub intro">{sub}</p>}
+        <Title as="h1" plain={title} accent={accent} className="page-head__title" />
+        {sub && <p className="page-head__sub">{sub}</p>}
       </div>
-      {children && <div className="page-head__actions intro">{children}</div>}
+      {children && <div className="page-head__actions">{children}</div>}
     </header>
   );
 }

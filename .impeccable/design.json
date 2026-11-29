@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T13:41:22Z",
+  "title": "Zar del Fitness",
+  "extensions": {
+    "colorMeta": {
+      "black": {
+        "role": "neutral",
+        "displayName": "Warm black",
+        "tonalRamp": [
+          "oklch(15.00% 0.0018 106.61)",
+          "oklch(26.43% 0.0018 106.61)",
+          "oklch(37.86% 0.0015 106.61)",
+          "oklch(49.29% 0.0012 106.61)",
+          "oklch(60.71% 0.0010 106.61)",
+          "oklch(72.14% 0.0007 106.61)",
+          "oklch(83.57% 0.0004 106.61)",
+          "oklch(95.00% 0.0001 106.61)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink panel",
+        "tonalRamp": [
+          "oklch(15.00% 0.0027 106.72)",
+          "oklch(26.43% 0.0036 106.72)",
+          "oklch(37.86% 0.0030 106.72)",
+          "oklch(49.29% 0.0025 106.72)",
+          "oklch(60.71% 0.0019 106.72)",
+          "oklch(72.14% 0.0014 106.72)",
+          "oklch(83.57% 0.0008 106.72)",
+          "oklch(95.00% 0.0002 106.72)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Field surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0032 106.78)",
+          "oklch(26.43% 0.0054 106.78)",
+          "oklch(37.86% 0.0046 106.78)",
+          "oklch(49.29% 0.0038 106.78)",
+          "oklch(60.71% 0.0029 106.78)",
+          "oklch(72.14% 0.0021 106.78)",
+          "oklch(83.57% 0.0012 106.78)",
+          "oklch(95.00% 0.0004 106.78)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Raised surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0042 106.90)",
+          "oklch(26.43% 0.0074 106.90)",
+          "oklch(37.86% 0.0079 106.90)",
+          "oklch(49.29% 0.0064 106.90)",
+          "oklch(60.71% 0.0050 106.90)",
+          "oklch(72.14% 0.0035 106.90)",
+          "oklch(83.57% 0.0021 106.90)",
+          "oklch(95.00% 0.0006 106.90)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "tonalRamp": [
+          "oklch(15.00% 0.0015 87.47)",
+          "oklch(26.43% 0.0027 87.47)",
+          "oklch(37.86% 0.0039 87.47)",
+          "oklch(49.29% 0.0050 87.47)",
+          "oklch(60.71% 0.0062 87.47)",
+          "oklch(72.14% 0.0074 87.47)",
+          "oklch(83.57% 0.0085 87.47)",
+          "oklch(95.00% 0.0097 87.47)"
+        ]
+      },
+      "silver": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00)",
+          "oklch(26.43% 0.0000 0.00)",
+          "oklch(37.86% 0.0000 0.00)",
+          "oklch(49.29% 0.0000 0.00)",
+          "oklch(60.71% 0.0000 0.00)",
+          "oklch(72.14% 0.0000 0.00)",
+          "oklch(83.57% 0.0000 0.00)",
+          "oklch(95.00% 0.0000 0.00)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0026 91.55)",
+          "oklch(26.43% 0.0045 91.55)",
+          "oklch(37.86% 0.0064 91.55)",
+          "oklch(49.29% 0.0084 91.55)",
+          "oklch(60.71% 0.0103 91.55)",
+          "oklch(72.14% 0.0123 91.55)",
+          "oklch(83.57% 0.0092 91.55)",
+          "oklch(95.00% 0.0028 91.55)"
+        ]
+      },
+      "muted-2": {
+        "role": "neutral",
+        "displayName": "Secondary text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0035 90.28)",
+          "oklch(26.43% 0.0062 90.28)",
+          "oklch(37.86% 0.0088 90.28)",
+          "oklch(49.29% 0.0115 90.28)",
+          "oklch(60.71% 0.0141 90.28)",
+          "oklch(72.14% 0.0153 90.28)",
+          "oklch(83.57% 0.0090 90.28)",
+          "oklch(95.00% 0.0028 90.28)"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Antique brass",
+        "tonalRamp": [
+          "oklch(15.00% 0.0142 86.14)",
+          "oklch(26.43% 0.0250 86.14)",
+          "oklch(37.86% 0.0359 86.14)",
+          "oklch(49.29% 0.0467 86.14)",
+          "oklch(60.71% 0.0575 86.14)",
+          "oklch(72.14% 0.0635 86.14)",
+          "oklch(83.57% 0.0375 86.14)",
+          "oklch(95.00% 0.0114 86.14)"
+        ]
+      },
+      "gold-bright": {
+        "role": "primary",
+        "displayName": "Chart gold",
+        "tonalRamp": [
+          "oklch(15.00% 0.0294 86.64)",
+          "oklch(26.43% 0.0519 86.64)",
+          "oklch(37.86% 0.0743 86.64)",
+          "oklch(49.29% 0.0967 86.64)",
+          "oklch(60.71% 0.1191 86.64)",
+          "oklch(72.14% 0.1416 86.64)",
+          "oklch(83.57% 0.0963 86.64)",
+          "oklch(95.00% 0.0293 86.64)"
+        ]
+      },
+      "gold-light": {
+        "role": "primary",
+        "displayName": "Brass",
+        "tonalRamp": [
+          "oklch(15.00% 0.0156 85.19)",
+          "oklch(26.43% 0.0274 85.19)",
+          "oklch(37.86% 0.0393 85.19)",
+          "oklch(49.29% 0.0511 85.19)",
+          "oklch(60.71% 0.0630 85.19)",
+          "oklch(72.14% 0.0748 85.19)",
+          "oklch(83.57% 0.0786 85.19)",
+          "oklch(95.00% 0.0239 85.19)"
+        ]
+      },
+      "gold-pale": {
+        "role": "primary",
+        "displayName": "Light brass",
+        "tonalRamp": [
+          "oklch(15.00% 0.0109 87.66)",
+          "oklch(26.43% 0.0192 87.66)",
+          "oklch(37.86% 0.0275 87.66)",
+          "oklch(49.29% 0.0358 87.66)",
+          "oklch(60.71% 0.0440 87.66)",
+          "oklch(72.14% 0.0523 87.66)",
+          "oklch(83.57% 0.0606 87.66)",
+          "oklch(95.00% 0.0313 87.66)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.0038 106.85)",
+          "oklch(26.43% 0.0067 106.85)",
+          "oklch(37.86% 0.0080 106.85)",
+          "oklch(49.29% 0.0066 106.85)",
+          "oklch(60.71% 0.0051 106.85)",
+          "oklch(72.14% 0.0036 106.85)",
+          "oklch(83.57% 0.0021 106.85)",
+          "oklch(95.00% 0.0006 106.85)"
+        ]
+      },
+      "line-gold": {
+        "role": "primary",
+        "displayName": "Brass divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.0153 83.47)",
+          "oklch(26.43% 0.0270 83.47)",
+          "oklch(37.86% 0.0387 83.47)",
+          "oklch(49.29% 0.0504 83.47)",
+          "oklch(60.71% 0.0426 83.47)",
+          "oklch(72.14% 0.0302 83.47)",
+          "oklch(83.57% 0.0178 83.47)",
+          "oklch(95.00% 0.0054 83.47)"
+        ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control edge",
+        "tonalRamp": [
+          "oklch(15.00% 0.0053 99.83)",
+          "oklch(26.43% 0.0093 99.83)",
+          "oklch(37.86% 0.0133 99.83)",
+          "oklch(49.29% 0.0173 99.83)",
+          "oklch(60.71% 0.0176 99.83)",
+          "oklch(72.14% 0.0125 99.83)",
+          "oklch(83.57% 0.0073 99.83)",
+          "oklch(95.00% 0.0022 99.83)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0093 88.81)",
+          "oklch(26.43% 0.0164 88.81)",
+          "oklch(37.86% 0.0161 88.81)",
+          "oklch(49.29% 0.0131 88.81)",
+          "oklch(60.71% 0.0102 88.81)",
+          "oklch(72.14% 0.0072 88.81)",
+          "oklch(83.57% 0.0043 88.81)",
+          "oklch(95.00% 0.0013 88.81)"
+        ]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "tonalRamp": [
+          "oklch(15.00% 0.0136 154.74)",
+          "oklch(26.43% 0.0240 154.74)",
+          "oklch(37.86% 0.0344 154.74)",
+          "oklch(49.29% 0.0447 154.74)",
+          "oklch(60.71% 0.0551 154.74)",
+          "oklch(72.14% 0.0655 154.74)",
+          "oklch(83.57% 0.0545 154.74)",
+          "oklch(95.00% 0.0166 154.74)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Amber",
+        "tonalRamp": [
+          "oklch(15.00% 0.0202 78.83)",
+          "oklch(26.43% 0.0355 78.83)",
+          "oklch(37.86% 0.0509 78.83)",
+          "oklch(49.29% 0.0663 78.83)",
+          "oklch(60.71% 0.0817 78.83)",
+          "oklch(72.14% 0.0970 78.83)",
+          "oklch(83.57% 0.0911 78.83)",
+          "oklch(95.00% 0.0277 78.83)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0192 30.11)",
+          "oklch(26.43% 0.0338 30.11)",
+          "oklch(37.86% 0.0484 30.11)",
+          "oklch(49.29% 0.0630 30.11)",
+          "oklch(60.71% 0.0776 30.11)",
+          "oklch(72.14% 0.0922 30.11)",
+          "oklch(83.57% 0.0774 30.11)",
+          "oklch(95.00% 0.0235 30.11)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Campaign title",
+        "purpose": "The condensed title of the 25-day challenge."
+      },
+      "headline": {
+        "displayName": "Section heading",
+        "purpose": "Large public section titles."
+      },
+      "accent": {
+        "displayName": "Serif accent",
+        "purpose": "A short phrase in Instrument Serif italic or the member’s name."
+      },
+      "staff-title": {
+        "displayName": "Staff page title",
+        "purpose": "The current staff task, close to its actions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Instructions, details and form content."
+      },
+      "article": {
+        "displayName": "Long reading",
+        "purpose": "Blog, podcast and legal prose."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "A persistent name above an input."
+      },
+      "button": {
+        "displayName": "Action label",
+        "purpose": "A short explicit action in Manrope bold."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chart-tooltip",
+        "value": "0 20px 40px -20px #000",
+        "purpose": "Lifts the active measurement label above the chart."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interaction-feedback",
+        "value": "160ms",
+        "purpose": "A change in fill, text or border on a shared button."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Shorten the perceived stop of an interactive transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "home-stack",
+        "value": "700px"
+      },
+      {
+        "name": "plan-and-sign-in-stack",
+        "value": "760px"
+      },
+      {
+        "name": "staff-mobile-menu",
+        "value": "900px"
+      },
+      {
+        "name": "member-stack",
+        "value": "920px"
+      },
+      {
+        "name": "public-mobile-menu",
+        "value": "1260px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The action that completes the current task.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">Guardar cambios</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 44px);padding:10px 18px;border:1px solid transparent;border-radius:var(--control-radius, 6px);font:700 .9375rem/1.3 var(--font-sans, Manrope, system-ui, sans-serif);cursor:pointer;transition:color var(--feedback, 160ms),background-color var(--feedback, 160ms),border-color var(--feedback, 160ms);background:var(--gold-light, #dec184);color:var(--black, #10100f);}.ds-button-primary:hover{background:var(--gold-pale, #efdbac);}.ds-button-primary:focus-visible{outline:2px solid var(--gold-light, #dec184);outline-offset:3px;}.ds-button-primary:disabled{opacity:.6;cursor:progress;}.ds-button-primary:active{background:var(--gold, #b39e70);}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A secondary route or alternative action.",
+      "html": "<button type=\"button\" class=\"ds-button-outline\">Volver al panel</button>",
+      "css": ".ds-button-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 44px);padding:10px 18px;border:1px solid transparent;border-radius:var(--control-radius, 6px);font:700 .9375rem/1.3 var(--font-sans, Manrope, system-ui, sans-serif);cursor:pointer;transition:color var(--feedback, 160ms),background-color var(--feedback, 160ms),border-color var(--feedback, 160ms);background:transparent;border-color:var(--control-edge, #777568);color:var(--white, #f5f2eb);}.ds-button-outline:hover{background:var(--ink, #191917);border-color:var(--gold-light, #dec184);color:var(--gold-light, #dec184);}.ds-button-outline:focus-visible{outline:2px solid var(--gold-light, #dec184);outline-offset:3px;}.ds-button-outline:disabled{opacity:.6;cursor:progress;}"
+    },
+    {
+      "name": "Destructive action",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "The named action that changes or removes a record.",
+      "html": "<button type=\"button\" class=\"ds-button-danger\">Anular</button>",
+      "css": ".ds-button-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 44px);padding:10px 18px;border:1px solid transparent;border-radius:var(--control-radius, 6px);font:700 .9375rem/1.3 var(--font-sans, Manrope, system-ui, sans-serif);cursor:pointer;transition:color var(--feedback, 160ms),background-color var(--feedback, 160ms),border-color var(--feedback, 160ms);background:transparent;border-color:var(--danger, #f3a193);color:var(--danger, #f3a193);}.ds-button-danger:hover{background:var(--danger, #f3a193);color:var(--black, #10100f);}.ds-button-danger:focus-visible{outline:2px solid var(--gold-light, #dec184);outline-offset:3px;}.ds-button-danger:disabled{opacity:.6;cursor:progress;}"
+    },
+    {
+      "name": "Labeled field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A visible label and a field with a distinct keyboard focus.",
+      "html": "<label class=\"ds-field\"><span>Próximo control</span><input type=\"datetime-local\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;color:var(--silver, #dcdcdc);font:700 .875rem/1.6 var(--font-sans, Manrope, system-ui, sans-serif);letter-spacing:.01em;}.ds-field input{min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--control-edge, #777568);border-radius:var(--control-radius, 6px);background:var(--ink-2, #232320);color:var(--white, #f5f2eb);font:400 1rem/1.6 var(--font-sans, Manrope, system-ui, sans-serif);color-scheme:dark;}.ds-field input:focus{border-color:var(--gold, #b39e70);outline:2px solid var(--gold-light, #dec184);outline-offset:2px;}"
+    },
+    {
+      "name": "Active staff destination",
+      "kind": "nav",
+      "refersTo": "nav-current",
+      "description": "The current destination in the desktop staff navigation.",
+      "html": "<nav aria-label=\"Panel\"><a class=\"ds-nav-current\" aria-current=\"page\" href=\"#agenda\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M8 3v4M16 3v4\"></path></svg>Agenda</a></nav>",
+      "css": ".ds-nav-current{position:relative;display:flex;align-items:center;gap:12px;min-height:var(--control-h, 44px);padding:11px 14px;border-radius:var(--control-radius, 6px);background:var(--selected, #302c22);color:var(--gold-light, #dec184);font:600 .9375rem/1.6 var(--font-sans, Manrope, system-ui, sans-serif);text-decoration:none;}.ds-nav-current:focus-visible{outline:2px solid var(--gold-light, #dec184);outline-offset:3px;}"
+    },
+    {
+      "name": "Member plan label",
+      "kind": "chip",
+      "refersTo": "plan-label",
+      "description": "The member’s plan name in the introductory facts.",
+      "html": "<span class=\"ds-plan-label\">Premium</span>",
+      "css": ".ds-plan-label{display:inline-flex;align-items:center;gap:8px;padding:.5em 1em;border:1px solid var(--line-gold, #766544);border-radius:999px;background:var(--selected, #302c22);color:var(--gold-light, #dec184);font:800 .8125rem/1.6 var(--font-sans, Manrope, system-ui, sans-serif);letter-spacing:.035em;}"
+    },
+    {
+      "name": "Portal panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A group of related details, separated by one fine border.",
+      "html": "<section class=\"ds-panel\"><h2>Próximo control</h2><p>A coordinar</p></section>",
+      "css": ".ds-panel{padding:22px 24px;border:1px solid var(--line, #383833);border-radius:var(--radius, 12px);background:var(--ink, #191917);color:var(--white, #f5f2eb);}.ds-panel h2{margin:0;font:400 1.5rem/1.05 var(--font-display, Anton, Impact, sans-serif);text-transform:uppercase;}.ds-panel p{margin:8px 0 0;color:var(--muted, #b6b3aa);font:400 1rem/1.6 var(--font-sans, Manrope, system-ui, sans-serif);}"
+    },
+    {
+      "name": "Plan comparison row",
+      "kind": "custom",
+      "refersTo": "plan-row",
+      "description": "A named offer with price, billing interval and enrollment. The site reads the current amount from its plan data.",
+      "html": "<article class=\"ds-plan-row\"><div><h3>Sistema Premium</h3><p>Presencial · The VIP</p></div><div class=\"ds-offer\"><b>$ 450.000 <small>ARS por mes</small></b><button type=\"button\">Inscribirme</button></div></article>",
+      "css": ".ds-plan-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 32px;padding:24px 0;border-block:1px solid var(--line, #383833);color:var(--white, #f5f2eb);}.ds-plan-row h3{margin:0;font:400 1.7rem/1.12 var(--font-display, Anton, Impact, sans-serif);text-transform:uppercase;}.ds-plan-row p{margin:8px 0 0;color:var(--muted, #b6b3aa);font:400 .875rem/1.6 var(--font-sans, Manrope, system-ui, sans-serif);}.ds-offer{display:grid;justify-items:start;gap:12px;}.ds-offer b{font:400 1.6rem/1.25 var(--font-display, Anton, Impact, sans-serif);font-variant-numeric:tabular-nums;}.ds-offer small{color:var(--muted, #b6b3aa);font:600 .875rem/1.4 var(--font-sans, Manrope, system-ui, sans-serif);}.ds-offer button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 44px);padding:10px 18px;border:1px solid transparent;border-radius:var(--control-radius, 6px);font:700 .9375rem/1.3 var(--font-sans, Manrope, system-ui, sans-serif);cursor:pointer;transition:color var(--feedback, 160ms),background-color var(--feedback, 160ms),border-color var(--feedback, 160ms);background:var(--gold-light, #dec184);color:var(--black, #10100f);}.ds-offer button:hover{background:var(--gold-pale, #efdbac);}.ds-offer button:active{background:var(--gold, #b39e70);}.ds-offer button:focus-visible{outline:2px solid var(--gold-light, #dec184);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The 25-day challenge",
+    "overview": "Ronald Medina’s portrait sits beside the invitation to train. His name and role appear beneath the photograph. The condensed heading gives the challenge its scale, and the brass italic gives “25 días” its own voice.\n\nMembers bring a different question to the same brand. When is my next control? A date, a short status and the action sit together. Staff need to compare records quickly, so rows, column labels and aligned figures carry more of the page. The shared palette, typefaces and controls connect all three settings.",
+    "keyCharacteristics": [
+      "Warm black grounds the page. Chalk carries headings and brass picks out a phrase, an action or a selection.",
+      "Real photographs identify the coach and show training results. Captions stay beside the image they describe.",
+      "Fine rules separate things people compare. Enclosed panels group things people do together."
+    ],
+    "rules": [
+      {
+        "name": "The keyboard focus rule",
+        "section": "colors",
+        "body": "The visible keyboard outline is 2px brass. Buttons use a 3px offset. Standard form fields use 2px. The stronger field edge has 3.40:1 contrast against the field surface, and dark text on a brass action has 10.94:1 contrast."
+      }
+    ],
+    "dos": [
+      "Do pair each plan price with its currency and billing period where the plan supplies them.",
+      "Do preserve the coach’s name, role and portrait caption in both languages.",
+      "Do use the same action verb and control shape when a task moves from desktop to mobile."
+    ],
+    "donts": [
+      "Don't crop a result image in a way that removes either half of the comparison.",
+      "Don't assign a status through color alone. Name the state in the row or legend.",
+      "Don't add a promotional strip to an appointment form or a staff workspace."
+    ]
+  }
+}

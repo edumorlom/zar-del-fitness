@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { whatsapp } from "@/lib/site-address";
 import { pick } from "@/lib/i18n";
-import { LoginBackdrop } from "~/components/LoginBackdrop";
 import { SIGN_OUT } from "@/lib/portal-path";
 import { SignOut } from "~/components/SignOut";
 import { SiteHeader } from "~/components/SiteHeader";
@@ -25,13 +24,9 @@ export default async function NoAccessPage() {
   return (
     <>
     <SiteHeader login={{ ...SIGN_OUT, label: tr(SIGN_OUT.label, "Sign out") }} lang={lang} />
-    <main id="main" className="login">
-      <LoginBackdrop />
-      <div className="panel intro">
-        <p className="eyebrow">
-          <span className="dot" /> {tr("Mi progreso", "My progress")}
-        </p>
-        <Title as="h1" className="h2" intro plain={tr("Todavía", "You're not")} accent={tr("no estás", "in yet")} />
+    <main id="main" tabIndex={-1} className="login">
+      <div className="panel">
+        <Title as="h1" className="h2" plain={tr("Todavía", "You're not")} accent={tr("no estás", "in yet")} />
         <p className="panel__lead">
           {tr(
             <>

@@ -1,6 +1,6 @@
 .admin-header {
   position: relative;
-  height: calc(var(--header-h) + 36px);
+  height: var(--header-h);
 }
 .admin-header > header {
   position: absolute;
@@ -17,7 +17,7 @@
   flex-direction: column;
   height: 100svh;
   border-right: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--ink), #0b0b0b);
+  background: var(--ink);
 }
 .side__body {
   display: flex;
@@ -36,9 +36,10 @@
   align-items: center;
   gap: 12px;
   padding: 11px 14px;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   color: var(--silver);
-  font-size: 0.92rem;
+  min-height: var(--control-h);
+  font-size: 0.9375rem;
   font-weight: 600;
   transition: background-color 0.25s, color 0.25s;
 }
@@ -47,7 +48,7 @@
   color: var(--white);
 }
 .side__link[aria-current="page"] {
-  background: rgba(152, 136, 88, 0.14);
+  background: var(--selected);
   color: var(--gold-light);
 }
 .side__link[aria-current="page"]::before {
@@ -55,10 +56,10 @@
   position: absolute;
   top: 10px;
   bottom: 10px;
-  left: -12px;
+  left: 0;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background: var(--grad-gold-flat);
+  background: var(--gold-light);
 }
 .side__account {
   display: flex;
@@ -82,9 +83,9 @@
 }
 .side__role {
   color: var(--gold);
-  font-size: 0.64rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 .admin__main {
@@ -124,6 +125,8 @@
 }
 
 .page-head {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -211,8 +214,8 @@
 .filters__search {
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--control-radius);
   background-color: var(--ink-2);
   color: var(--white);
   font: inherit;
@@ -235,7 +238,8 @@
 .filters select:focus,
 .filters__search:focus {
   border-color: var(--gold);
-  outline: none;
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
 }
 .filters__search {
   flex: 1 1 260px;
@@ -269,7 +273,7 @@
 }
 .kpi--wide {
   grid-row: span 2;
-  background: radial-gradient(70% 80% at 100% 0%, rgba(152, 136, 88, 0.14), transparent 60%), var(--ink);
+  background: var(--ink);
 }
 .kpi__sub {
   color: var(--muted-2);
@@ -383,19 +387,19 @@
 }
 
 .st--al-dia {
-  background: #0ca30c;
+  background: var(--positive);
 }
 .st--por-vencer {
-  background: #fab219;
+  background: var(--warning);
 }
 .st--atrasado {
-  background: #ec835a;
+  background: var(--danger);
 }
 .st--sin-control {
-  background: #5a5a56;
+  background: var(--muted-2);
 }
 .plan--0 {
-  background: var(--grad-gold-flat);
+  background: var(--gold-light);
 }
 .plan--1 {
   background: #3987e5;
@@ -404,7 +408,7 @@
   background: #d55181;
 }
 .plan--3 {
-  background: #5a5a56;
+  background: var(--muted-2);
 }
 .dash-row {
   display: grid;
@@ -443,7 +447,7 @@
 .meter span {
   display: block;
   height: 100%;
-  background: var(--grad-gold-flat);
+  background: var(--gold-light);
 }
 
 .person {
@@ -473,7 +477,7 @@ a.person:hover .strong {
   flex: none;
   width: 36px;
   height: 36px;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
 }
 .avatar--quiet {
   border-color: var(--line);
@@ -483,7 +487,7 @@ a.person:hover .strong {
   color: var(--gold-bright);
 }
 .tag-alert {
-  color: #ec835a;
+  color: var(--danger);
 }
 .pill__x {
   margin-left: 2px;
@@ -516,17 +520,17 @@ a.person:hover .strong {
 .chip--gold,
 .chip--type {
   border-color: var(--line-gold);
-  background: rgba(152, 136, 88, 0.12);
+  background: var(--selected);
   color: var(--gold-light);
 }
 .chip--warn {
   border-color: rgba(236, 131, 90, 0.35);
   background: rgba(236, 131, 90, 0.08);
-  color: #ec835a;
+  color: var(--danger);
 }
 .chip--due {
   border-color: rgba(250, 178, 25, 0.35);
-  color: #fab219;
+  color: var(--warning);
 }
 .chip--quiet {
   color: var(--muted);
@@ -536,8 +540,8 @@ a.person:hover .strong {
   height: 36px;
 }
 .icon-btn--danger:hover {
-  border-color: #ff8a7a;
-  color: #ff8a7a;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 .actions {
   white-space: nowrap;
@@ -603,9 +607,9 @@ a.person:hover .strong {
     display: block;
     margin-top: 6px;
     color: var(--muted-2);
-    font-size: 0.62rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.045em;
     text-transform: uppercase;
   }
   .table--cards td:first-child::before {
@@ -638,14 +642,14 @@ a.person:hover .strong {
   flex: none;
   width: 88px;
   height: 88px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   object-fit: cover;
 }
 .profile__mono {
   display: grid;
   place-items: center;
   border: 1px solid var(--line-gold);
-  background: rgba(152, 136, 88, 0.12);
+  background: var(--selected);
   color: var(--gold-light);
   font-family: var(--font-display);
   font-size: 2rem;
@@ -691,9 +695,9 @@ a.person:hover .strong {
 .matrix__group th {
   padding-top: 22px;
   color: var(--gold);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 .matrix .is-latest {
@@ -704,7 +708,7 @@ a.person:hover .strong {
   margin-top: 20px;
   padding: 4px 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 .more summary {
   padding: 12px 0;
@@ -758,13 +762,13 @@ a.person:hover .strong {
   transition: background 0.4s;
 }
 .steps__track span[data-done="true"] {
-  background: var(--grad-gold-flat);
+  background: var(--gold-light);
 }
 .steps__count {
   color: var(--muted);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -785,7 +789,7 @@ a.person:hover .strong {
   gap: 10px;
   min-height: 44px;
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--silver);
   font-weight: 600;
   text-align: left;
@@ -794,7 +798,7 @@ a.person:hover .strong {
   color: var(--white);
 }
 .steps__nav button[aria-selected="true"] {
-  background: rgba(152, 136, 88, 0.14);
+  background: var(--selected);
   color: var(--gold-light);
 }
 .steps__num {
@@ -864,8 +868,8 @@ a.person:hover .strong {
   align-content: start;
   gap: 4px;
   padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--control-radius);
   background: var(--ink-2);
   cursor: pointer;
   transition: border-color 0.25s, background-color 0.25s;
@@ -880,7 +884,7 @@ a.person:hover .strong {
 }
 .choice__card:has(input:checked) {
   border-color: var(--gold);
-  background: rgba(152, 136, 88, 0.12);
+  background: var(--selected);
 }
 .choice__card:has(input:focus-visible),
 .check:has(input:focus-visible) {
@@ -898,8 +902,8 @@ a.person:hover .strong {
   gap: 10px;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--control-radius);
   background: var(--ink-2);
   font-size: 0.88rem;
   cursor: pointer;
@@ -912,7 +916,7 @@ a.person:hover .strong {
 }
 .check:has(input:checked) {
   border-color: var(--line-gold);
-  background: rgba(152, 136, 88, 0.1);
+  background: var(--selected);
 }
 .check--field {
   align-self: end;
@@ -923,8 +927,8 @@ a.person:hover .strong {
 .field textarea {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--control-radius);
   background: var(--ink-2);
   color: var(--white);
   font: inherit;
@@ -933,8 +937,9 @@ a.person:hover .strong {
 }
 .field textarea:focus {
   border-color: var(--gold);
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(152, 136, 88, 0.18);
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+
 }
 
 .tiles {
@@ -958,7 +963,7 @@ a.person:hover .strong {
 }
 .tile[aria-current="page"] {
   border-color: var(--gold);
-  background: rgba(152, 136, 88, 0.1);
+  background: var(--selected);
 }
 .notice {
   display: grid;

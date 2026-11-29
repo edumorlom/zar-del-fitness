@@ -24,18 +24,22 @@ function win(checkins: Checkin[], lang: Lang) {
   const fatDrop = first.body_fat_pct - last.body_fat_pct;
   const leanGain = leanMass(last) - leanMass(first);
   const tr = pick(lang);
+  const roundedDrop = Math.round(fatDrop * 10) / 10;
+  const fatPoints = roundedDrop === 1
+    ? tr("1 punto porcentual", "1 percentage point")
+    : tr(`${n(roundedDrop)} puntos porcentuales`, `${n(roundedDrop)} percentage points`);
   const lostFat = fatDrop >= 0.5;
   const gainedLean = leanGain >= 0.5;
   if (lostFat && gainedLean) return {
     title: tr("¡Recomposición corporal!", "Body recomposition!"),
     text: tr(
-      <>Desde que empezaste bajaste <b>{n(fatDrop)} puntos</b> de grasa y sumaste <b>{n(leanGain)} kg</b> de masa magra. Así se hace.</>,
-      <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat and gained <b>{n(leanGain)} kg</b> of lean mass. That&apos;s how it&apos;s done.</>
+      <>Desde que empezaste bajaste <b>{fatPoints}</b> de grasa y sumaste <b>{n(leanGain)} kg</b> de masa magra. Así se hace.</>,
+      <>Since you started, you&apos;ve lost <b>{fatPoints}</b> of body fat and gained <b>{n(leanGain)} kg</b> of lean mass. That&apos;s how it&apos;s done.</>
     ),
   };
   if (lostFat) return {
     title: tr("¡Bajando grasa!", "Losing fat!"),
-    text: tr(<>Desde que empezaste bajaste <b>{n(fatDrop)} puntos</b> de grasa.</>, <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat.</>),
+    text: tr(<>Desde que empezaste bajaste <b>{fatPoints}</b> de grasa.</>, <>Since you started, you&apos;ve lost <b>{fatPoints}</b> of body fat.</>),
   };
   if (gainedLean) return {
     title: tr("¡Sumando músculo!", "Building muscle!"),
@@ -78,19 +82,19 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
   return (
     <div className="hero-grid">
       <div className="card hello">
-        <p className="eyebrow intro">
-          <span className="dot" /> {longDate(todayISO(), lang)}
+        <p className="eyebrow">
+          {longDate(todayISO(), lang)}
         </p>
-        <Title as="h1" className="h2" intro plain={tr("Hola,", "Hi,")} accent={firstName} />
-        <div className="meta intro">
-          {client.plan && <span className="pill">★ {client.plan}</span>}
+        <Title as="h1" className="h2" plain={tr("Hola,", "Hi,")} accent={firstName} />
+        <div className="meta">
+          {client.plan && <span className="pill">{client.plan}</span>}
           <span>
             {tr("Entrenando con nosotros desde", "Training with us since")} {monthYear(client.client_since, lang)}
           </span>
         </div>
 
         {w && (
-          <div className="win intro">
+          <div className="win">
             <span className="win__icon" aria-hidden="true">
               <Icon name="trophy" />
             </span>
@@ -101,7 +105,7 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
           </div>
         )}
 
-        <dl className="facts intro">
+        <dl className="facts">
           <div>
             <dt className="label">{tr("Tu objetivo", "Your goal")}</dt>
             <dd className="fact">{client.goal ?? tr("Lo definís con tu coach", "You'll set it with your coach")}</dd>
@@ -149,7 +153,7 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
         </dl>
       </div>
 
-      <aside className="card coach intro">
+      <aside className="card coach">
         {client.coach_name ? (
           <>
             <div className="coach__img">
@@ -213,14 +217,10 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
       <section>
         <div className="block__head">
           <div>
-            <p className="eyebrow">
-              <span className="num">01</span> {tr("Resultados", "Results")}
-            </p>
             <Title plain={tr("Tus", "Your")} accent={tr("controles", "check-ins")} />
           </div>
         </div>
         <Empty
-          reveal
           title={tr("Todavía no hay controles", "No check-ins yet")}
           text={tr("Tu coach los carga después de cada medición: acá vas a ver cómo cambia tu cuerpo.", "Your coach adds them after each measurement: this is where you'll see how your body changes.")}
         />
@@ -233,9 +233,6 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
       <section>
         <div className="block__head">
           <div>
-            <p className="eyebrow">
-              <span className="num">01</span> {tr("Resultados", "Results")}
-            </p>
             <Title plain={tr("Tu último", "Your latest")} accent={tr("control", "check-in")} />
             <p className="sub">
               {longDate(last.date, lang)} {prev ? tr("· comparado con el anterior", "· compared with the previous one") : tr("· el primero", "· your first")}
@@ -247,7 +244,7 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
           </a>
         </div>
 
-        <div className="stats" data-reveal-stagger>
+        <div className="stats">
           {BODY_STATS.map((s) => {
             const value = s.of(last);
             const d = prev ? value - s.of(prev) : null;
@@ -257,7 +254,7 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
               <div className="card stat" key={s.key}>
                 <p className="label">{tr(s.label, s.en)}</p>
                 <p className="stat__val">
-                  <span data-count={value.toFixed(1)} data-format="decimal">
+                  <span>
                     {n(value)}
                   </span>
                   <small>{s.unit}</small>
@@ -275,7 +272,7 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
           })}
         </div>
 
-        <div className="card comp" data-reveal>
+        <div className="card comp">
           <div className="comp__head">
             <p className="label">{tr("Composición corporal", "Body composition")}</p>
             <span className="muted">{n(last.weight_kg)} {tr("kg en total", "kg total")}</span>
@@ -306,9 +303,6 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
       <section id="controles">
         <div className="block__head">
           <div>
-            <p className="eyebrow">
-              <span className="num">02</span> {tr("Historial", "History")}
-            </p>
             <Title plain={tr("Todos tus", "All your")} accent={tr("controles", "check-ins")} />
           </div>
           <a className="btn btn--outline btn--sm" href="/portal/mi-progreso/evaluaciones">

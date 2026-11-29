@@ -40,7 +40,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         {[null, ...SCOPES].map((r) => (
           <Link key={r ?? "all"} className="card tile" href={tab(r)} aria-current={role === r ? "page" : undefined}>
             <span className="label">{r ? SCOPE_PLURAL[r] : "Todos"}</span>
-            <span className="tile__n" data-count={r ? counts[r] : all.length}>
+            <span className="tile__n">
               {r ? counts[r] : all.length}
             </span>
           </Link>
@@ -70,7 +70,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         </Link>
       </div>
 
-      <div className="card table-wrap" data-reveal>
+      <div className="card table-wrap">
         <table className="table table--cards">
           <thead>
             <tr>

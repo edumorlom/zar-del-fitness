@@ -9,7 +9,7 @@
 .title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 9vw, 8rem);
+  font-size: clamp(3rem, 7vw, 6rem);
   line-height: 0.92;
   text-transform: uppercase;
 }

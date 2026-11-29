@@ -100,12 +100,11 @@ export default async function ClientsPage({
 
       {rows.length === 0 ? (
         <Empty
-          reveal
           title={filtered ? "No hay nadie con esos filtros" : inactive ? "No hay clientes dados de baja" : "Todavía no hay clientes"}
           text={filtered ? "Probá con otros." : admin ? "Creá el primero con “Nuevo cliente”." : "El admin te los asigna desde su cuenta."}
         />
       ) : (
-        <div className="card table-wrap" data-reveal>
+        <div className="card table-wrap">
           <table className="table table--cards">
             <thead>
               <tr>

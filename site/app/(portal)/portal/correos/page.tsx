@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { unsubscribe } from "~/consent-actions";
 import { Form } from "~/components/Form";
-import { LoginBackdrop } from "~/components/LoginBackdrop";
 import { SiteHeader } from "~/components/SiteHeader";
 import { verifyUnsubscribe } from "~/lib/unsubscribe";
 import { getLang } from "~/lib/lang";
@@ -28,12 +27,8 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
   return (
     <>
       <SiteHeader login={{ label: tr("Iniciar sesión", "Sign in"), href: "/portal/ingresar" }} lang={lang} />
-      <main id="main" className="login">
-        <LoginBackdrop />
-        <div className="panel intro">
-          <p className="eyebrow">
-            <span className="dot" /> {tr("Correos", "Emails")}
-          </p>
+      <main id="main" tabIndex={-1} className="login">
+        <div className="panel">
           <h1 className="h2">
             {tr("Dejar de recibir", "Stop receiving")} <em className="serif gold-text">{tr("promociones", "offers")}</em>
           </h1>

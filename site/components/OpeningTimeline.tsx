@@ -67,13 +67,13 @@ export function OpeningTimeline(props: StatusProps) {
 
   return (
     <>
-      <div data-reveal>
+      <div>
         <p className={styles.status} data-open={info?.open ?? false} aria-live="polite">
           <span className={styles.statusDot} />
           {info?.text ?? text.schedule}
         </p>
       </div>
-      <div className={styles.timeline} data-reveal>
+      <div className={styles.timeline}>
         <div className={styles.bar} role="img" aria-label={text.timeline}
           style={{ backgroundSize: `${100 / (to - from)}% 100%` }}>
           {slots.map((slot, i) => (

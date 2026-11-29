@@ -66,7 +66,7 @@ function legalLines(lang: Lang) {
 // /llms.txt (llmstxt.org): el sitio resumido en Markdown para ChatGPT, Claude y otros asistentes.
 // Sale de db/, como el resto del sitio (los textos en inglés también): no hay que editarlo a mano.
 export function GET() {
-  const { t, contact, faqs, pages } = content("es");
+  const { t, contact, faqs, links, pages } = content("es");
   const en = content("en");
   const resumen = (lang: Lang) =>
     fill(content(lang).t.seo.llms.resumen, { direccion: contact.address, telefono: contact.phone, link: contact.phoneHref });
@@ -86,6 +86,7 @@ export function GET() {
     `- ${t.seo.llms.supervision}`,
     `- ${t.seo.llms.visitas}`,
     `- ${t.seo.llms.turnos}`,
+    `- [${t.encabezado.miPortal}](${links.portal}): ${t.seo.llms.portal}`,
     "",
     ...programLines("es"),
     "",
@@ -129,6 +130,7 @@ export function GET() {
     `- ${en.t.seo.llms.supervision}`,
     `- ${en.t.seo.llms.visitas}`,
     `- ${en.t.seo.llms.turnos}`,
+    `- [${en.t.encabezado.miPortal}](${en.links.portal}): ${en.t.seo.llms.portal}`,
     "",
     ...programLines("en", true),
     "",

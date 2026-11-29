@@ -24,8 +24,8 @@ export function ScrollTable({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="card table-scroll" data-reveal data-more-left={edges.left || undefined} data-more-right={edges.right || undefined}>
-      <div className="table-wrap" ref={ref}>
+    <div className="card table-scroll" data-more-left={edges.left || undefined} data-more-right={edges.right || undefined}>
+      <div className="table-wrap" ref={ref} tabIndex={edges.left || edges.right ? 0 : undefined}>
         {children}
       </div>
     </div>

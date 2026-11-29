@@ -14,7 +14,7 @@
 }
 
 .coach {
-  border-radius: 26px;
+  border-radius: var(--radius);
   background: var(--ink);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -37,8 +37,8 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 15%;
-  filter: grayscale(1) contrast(1.05);
-  transform: scale(1.04);
+
+
   transition: filter 0.8s var(--ease-out), transform 1.2s var(--ease-out);
 }
 .coach:hover .img img {

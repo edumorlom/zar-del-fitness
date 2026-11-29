@@ -68,9 +68,7 @@
   padding: clamp(24px, 4vw, 36px);
   border-radius: var(--radius);
   border: 1px solid var(--line-gold);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(214, 166, 29, 0.12), transparent 60%),
-    var(--ink);
+  background: var(--ink);
   color: var(--muted);
 }
 .contactTitle {

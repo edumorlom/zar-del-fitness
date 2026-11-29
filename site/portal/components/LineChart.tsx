@@ -54,8 +54,8 @@ export function LineChart({ points, label }: { points: { label: string; tip: str
         <svg width={width} height={H} aria-hidden="true">
           <defs>
             <linearGradient id="line-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#d6a61d" stopOpacity="0.2" />
-              <stop offset="1" stopColor="#d6a61d" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--gold-bright)" stopOpacity="0.2" />
+              <stop offset="1" stopColor="var(--gold-bright)" stopOpacity="0" />
             </linearGradient>
           </defs>
           {ticks.map((t) => (

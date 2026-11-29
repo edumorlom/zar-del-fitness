@@ -110,7 +110,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
       )}
 
       {pending.length > 0 && (
-        <section className="card panel-card" data-reveal>
+        <section className="card panel-card">
           <h2 className="card-title">
             Pedidos por responder <span className="pill">{pending.length}</span>
           </h2>
@@ -123,7 +123,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
       )}
 
       <div className="dash-row">
-        <section className="card cal" data-reveal>
+        <section className="card cal">
           <div className="cal__head">
             <h2 className="card-title">{capitalize(title)}</h2>
             <div className="cal__nav">
@@ -155,11 +155,11 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
                   data-out={d.slice(0, 7) !== month}
                   data-today={d === today}
                   aria-current={d === day ? "date" : undefined}
-                  aria-label={`${longDate(d)}: ${list.length ? `${list.length} turnos` : "sin turnos"}`}
+                  aria-label={`${longDate(d)}: ${list.length ? `${list.length} ${list.length === 1 ? "turno" : "turnos"}` : "sin turnos"}`}
                 >
                   <span className="cal__n">{Number(d.slice(8))}</span>
                   {list.slice(0, 2).map((a) => (
-                    <span key={a.id} className={`cal__item cal__item--${a.status}`}>
+                    <span key={a.id} className={`cal__item cal__item--${a.status}`} title={a.status === "requested" ? "Pedido, sin confirmar" : "Confirmado"}>
                       <span className="mono">{timeOf(a.starts_at)}</span> {first(a.client_name)}
                     </span>
                   ))}
@@ -171,7 +171,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
           </div>
         </section>
 
-        <section className="card panel-card" data-reveal>
+        <section className="card panel-card">
           <h2 className="card-title">{longDate(day)}</h2>
           {(byDay.get(day) ?? []).length === 0 ? (
             <p className="muted">Sin turnos este día.</p>

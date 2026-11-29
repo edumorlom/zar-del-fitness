@@ -14,16 +14,13 @@ export function Faq({ t, faqs, askHref }: { t: Content["t"]["preguntas"]; faqs: 
     <section className={`section ${styles.faq}`} id="faq">
       <div className={`container ${styles.grid}`}>
         <header className={styles.head}>
-          <p className="eyebrow" data-reveal>
-            <span className="num">07</span> {t.antetitulo}
-          </p>
-          <h2 className="h2" data-lines>
+          <h2 className="h2">
             <Lines lines={t.titulo} />
           </h2>
-          <p className="section-head__lead" data-reveal>
+          <p className="section-head__lead">
             {t.introduccion}
           </p>
-          <div data-reveal style={{ marginTop: 28 }}>
+          <div style={{ marginTop: 28 }}>
             <a className="btn btn--outline" href={askHref}>
               <Icon name="wa" />
               <span>{t.boton}</span>
@@ -35,7 +32,7 @@ export function Faq({ t, faqs, askHref }: { t: Content["t"]["preguntas"]; faqs: 
           {faqs.map(({ q, a }, i) => {
             const isOpen = open === i;
             return (
-              <div key={q} className={styles.item} data-open={isOpen} data-reveal>
+              <div key={q} className={styles.item} data-open={isOpen}>
                 <button
                   type="button"
                   className={styles.q}
@@ -48,7 +45,7 @@ export function Faq({ t, faqs, askHref }: { t: Content["t"]["preguntas"]; faqs: 
                     <Icon name="plus" className="" />
                   </span>
                 </button>
-                <div className={styles.a} id={`${id}-${i}`} role="region">
+                <div className={styles.a} id={`${id}-${i}`} aria-hidden={!isOpen}>
                   <div>
                     <p>{a}</p>
                   </div>

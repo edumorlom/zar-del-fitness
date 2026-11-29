@@ -94,6 +94,9 @@ function build(lang: Lang) {
   // portal de socios (portal/components/SiteHeader.tsx).
   const nav = [
     { href: `${home}#top`, label: t.menu.principal },
+    { href: `${home}#programas`, label: t.menu.programas },
+    { href: `${home}#metodo`, label: t.menu.metodo },
+    { href: `${home}#gym`, label: t.menu.gym },
     { href: `${home}#faq`, label: t.menu.faq },
     { href: pages.blog, label: t.menu.blog },
     { href: pages.podcasts, label: t.menu.podcasts },

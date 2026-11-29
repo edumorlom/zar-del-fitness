@@ -133,8 +133,8 @@
     },
     "historia": { "es": "Conocé su historia", "en": "Watch Ronald's story" },
     "foto": {
-      "es": "Ronald Medina sentado, con ropa negra de Zar del Fitness",
-      "en": "Ronald Medina seated, wearing black Zar del Fitness clothes"
+      "es": "Ronald Medina con los brazos cruzados, con la remera blanca del equipo",
+      "en": "Ronald Medina standing with folded arms in a white team shirt"
     },
     "portada": { "es": "Ronald Medina en la portada de Funcional Magazine", "en": "Ronald Medina on the cover of Funcional Magazine" },
     "portadaPie": { "es": "Portada · Funcional Magazine", "en": "Cover · Funcional Magazine" },
@@ -249,6 +249,8 @@
       "es": "Fotos reales de alumnos del Zar. Cada cuerpo responde distinto: el resultado depende de tu punto de partida y de tu constancia.",
       "en": "Real photos of the Zar's clients. Every body responds differently: your result depends on your starting point and your consistency."
     },
+    "anterior": { "es": "Foto anterior", "en": "Previous photo" },
+    "siguiente": { "es": "Foto siguiente", "en": "Next photo" },
     "antesDespues": { "es": "Antes / Después", "en": "Before / After" },
     "fotoAlumno": { "es": "Transformación de un alumno: antes y después", "en": "A client's transformation: before and after" },
     "fotoAlumna": { "es": "Transformación de una alumna: antes y después", "en": "A client's transformation: before and after" },
@@ -530,6 +532,7 @@
         "es": "No se puede conocer el local ni las instalaciones sin ser miembro.",
         "en": "You can't visit the gym or its facilities unless you are a member."
       },
+      "portal": { "es": "El portal reúne tus controles, fotos de progreso y turnos.", "en": "The member portal brings together your check-ins, progress photos and appointments." },
       "turnos": {
         "es": "Los clientes pueden pedir turnos de control para los viernes. El administrador puede reprogramar un turno para cualquier día y horario libre.",
         "en": "Clients can book check-ins for Fridays. An administrator can reschedule an appointment for any available day and time."

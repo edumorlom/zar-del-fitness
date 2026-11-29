@@ -1,13 +1,12 @@
-import { Anton, Instrument_Serif, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
-// Sólo la cursiva: la serif siempre va en cursiva (.serif y las demás), y cada estilo es un archivo más que se
-// precarga en el <head>.
-const instrument = Instrument_Serif({
+const anton = localFont({ src: "./fonts/anton.woff2", weight: "400", variable: "--font-anton" });
+const instrument = localFont({
+  src: "./fonts/instrument-serif-italic.woff2",
   weight: "400",
   style: "italic",
-  subsets: ["latin"],
   variable: "--font-instrument",
 });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+const manrope = localFont({ src: "./fonts/manrope-variable.woff2", weight: "200 800", variable: "--font-manrope" });
+
 export const fonts = `${anton.variable} ${instrument.variable} ${manrope.variable}`;

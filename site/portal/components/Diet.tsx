@@ -23,7 +23,7 @@ export function DietFields({ diet }: { diet: Diet | null }) {
 export function DietCard({ diet, lang = "es" }: { diet: Diet; lang?: Lang }) {
   const tr = pick(lang);
   return (
-    <div className="card" data-reveal>
+    <div className="card">
       <p className="kpi__sub">
         {tr("Desde la evaluación del", "Since the evaluation on")} {longDate(diet.date, lang)}
         {diet.goal && ` · ${tr("objetivo", "goal")}: ${diet.goal}`}

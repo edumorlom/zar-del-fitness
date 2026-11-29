@@ -22,7 +22,7 @@ export function SmoothScroll() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
-      if (!a) return;
+      if (!a || a.classList.contains("skip-link")) return;
       const url = new URL(a.href);
       if (url.origin !== location.origin || url.pathname !== location.pathname) return;
       const hash = url.hash || "#";

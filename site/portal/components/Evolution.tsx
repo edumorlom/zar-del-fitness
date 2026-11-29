@@ -52,7 +52,7 @@ export function Evolution({ points, you, lang = "es" }: { points: BodyPoint[]; y
   const tipLeft = active === null ? 0 : Math.min(Math.max(x(active), 110), Math.max(110, width - 110));
 
   return (
-    <div className="card evo" data-reveal>
+    <div className="card evo">
       <div className="evo__head">
         <div>
           <p className="label">{you ? tr("Tu evolución", "Your progress") : "Evolución"}</p>
@@ -97,8 +97,8 @@ export function Evolution({ points, you, lang = "es" }: { points: BodyPoint[]; y
           <svg width={width} height={H} aria-hidden="true">
             <defs>
               <linearGradient id="evo-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#d6a61d" stopOpacity="0.22" />
-                <stop offset="1" stopColor="#d6a61d" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--gold-bright)" stopOpacity="0.22" />
+                <stop offset="1" stopColor="var(--gold-bright)" stopOpacity="0" />
               </linearGradient>
             </defs>
             {ticks.map((t) => (

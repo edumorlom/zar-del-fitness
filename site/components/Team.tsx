@@ -11,19 +11,16 @@ export function Team({ lang }: { lang: Lang }) {
     <section className={`section ${styles.team}`}>
       <div className={`container ${styles.grid}`}>
         <header className={styles.head}>
-          <p className="eyebrow" data-reveal>
-            {t.equipo.antetitulo}
-          </p>
-          <h2 className="h2 h2--sm" data-lines>
+          <h2 className="h2 h2--sm">
             <Lines lines={t.equipo.titulo} />
           </h2>
-          <p className="section-head__lead" data-reveal>
+          <p className="section-head__lead">
             {t.equipo.introduccion}
           </p>
         </header>
 
         {team.map((c) => (
-          <article key={c.name} className={styles.coach} data-reveal>
+          <article key={c.name} className={styles.coach}>
             <div className={styles.img}>
               <Image src={c.img.src} alt={c.name} width={c.img.w} height={c.img.h} sizes="(max-width: 900px) 90vw, 30vw" />
             </div>

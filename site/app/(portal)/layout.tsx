@@ -6,10 +6,7 @@ import { esUY } from "@clerk/localizations";
 import { ui } from "@clerk/ui";
 import type { Metadata, Viewport } from "next";
 import { IconSprite } from "@/components/Icon";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import { fonts } from "@/lib/fonts";
-import { Sparkles } from "@/components/Sparkles";
-import { siteCopy } from "@/lib/site-copy";
 import { portalUrl, siteUrl } from "@/lib/site-address";
 import { locales, pick } from "@/lib/i18n";
 import { DiguiChat } from "~/components/DiguiChat";
@@ -31,55 +28,38 @@ export const generateMetadata = async (): Promise<Metadata> => ({
   },
 });
 
-export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#10100f", colorScheme: "dark" };
 
 // El ingreso de Clerk con los colores y los botones del sitio (app/globals.css), dentro del panel de /ingresar.
-const gold = "linear-gradient(120deg, #a7892f, #e7c152 55%, #988858)";
 const appearance = {
-  // Las animaciones propias de Clerk se sumaban a las del panel: una sola entrada, la de .signin en portal.css
   layout: { animations: false },
+  variables: {
+    colorPrimary: "var(--gold-light)",
+    colorPrimaryForeground: "var(--black)",
+    colorBackground: "var(--ink)",
+    colorForeground: "var(--white)",
+    colorMutedForeground: "var(--muted)",
+    colorNeutral: "var(--silver)",
+    colorInput: "var(--ink-2)",
+    colorInputForeground: "var(--white)",
+    colorBorder: "var(--control-edge)",
+    colorRing: "var(--gold-light)",
+    colorDanger: "var(--danger)",
+    fontFamily: "var(--font-sans)",
+    borderRadius: "var(--control-radius)",
+  },
   elements: {
     rootBox: { width: "100%" },
-    // Al ancho del panel: Clerk trae 25rem fijos, más que un celular
     cardBox: { width: "100%", maxWidth: "100%", boxShadow: "none", border: "none", background: "transparent" },
-    card: { width: "100%", maxWidth: "100%", background: "transparent", boxShadow: "none", border: "none", padding: 0 },
-    // El título y el logo ya están en el panel
+    card: { width: "100%", maxWidth: "100%", boxShadow: "none", border: "none", background: "transparent", padding: 0 },
     header: { display: "none" },
     footer: { background: "transparent" },
     formButtonPrimary: {
-      minHeight: "46px",
-      border: "none",
-      borderRadius: "999px",
-      background: gold,
-      color: "#000",
-      fontWeight: 800,
-      letterSpacing: "0.1em",
-      textTransform: "uppercase",
-      boxShadow: "0 10px 40px -12px rgba(214, 166, 29, 0.55)",
+      minHeight: "var(--control-h)", background: "var(--gold-light)", color: "var(--black)",
+      borderRadius: "var(--control-radius)", fontWeight: 700, boxShadow: "none",
     },
-    socialButtonsBlockButton: {
-      minHeight: "44px",
-      borderRadius: "999px",
-      border: "1px solid rgba(220, 220, 220, 0.12)",
-      background: "rgba(255, 255, 255, 0.03)",
-    },
-    // 16px: con menos, iOS agranda la página al tocar el campo
-    formFieldInput: { minHeight: "44px", fontSize: "16px" },
-  },
-  variables: {
-    colorPrimary: "#d6a61d",
-    colorPrimaryForeground: "#000000",
-    colorBackground: "#131313",
-    colorForeground: "#ffffff",
-    colorMutedForeground: "#a3a3a3",
-    colorNeutral: "#dcdcdc",
-    colorInput: "#1b1b1b",
-    colorInputForeground: "#ffffff",
-    colorBorder: "rgba(220, 220, 220, 0.12)",
-    colorRing: "#988858",
-    colorDanger: "#ff8a7a",
-    fontFamily: "var(--font-manrope), system-ui, sans-serif",
-    borderRadius: "14px",
+    socialButtonsBlockButton: { minHeight: "var(--control-h)", border: "1px solid var(--control-edge)", borderRadius: "var(--control-radius)" },
+    formFieldInput: { minHeight: "48px", fontSize: "1rem", borderColor: "var(--control-edge)" },
   },
 };
 
@@ -95,12 +75,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <a className="skip-link" href="#main">
             {pick(lang)("Ir al contenido", "Skip to content")}
           </a>
-          {/* El fondo del sitio (el del inicio, components/Hero.tsx): los destellos y el brillo dorado, quietos detrás de todo */}
-          <div className="site-backdrop" aria-hidden="true">
-            <Sparkles />
-          </div>
-          {/* Lo mismo que el sitio: el scroll suave, el cursor dorado y la barra de progreso arriba */}
-          <MotionProvider labels={siteCopy(lang).video}>{children}</MotionProvider>
+          {children}
         </ClerkProvider>
         <DiguiChat />
       </body>

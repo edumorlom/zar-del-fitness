@@ -11,7 +11,6 @@ export function ArticleHeader({ lang, crumbs, title, meta, children }: {
 }) {
   return (
     <header className={styles.head} id="top">
-      <div className={styles.glow} aria-hidden="true" />
       <div className={styles.narrow}>
         <Crumbs lang={lang} items={crumbs} className={styles.crumbs} />
         <p className={styles.meta}>{meta}</p>

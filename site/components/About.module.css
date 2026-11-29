@@ -28,13 +28,6 @@
   object-position: 50% 20%;
 }
 
-.frame {
-  position: absolute;
-  inset: 32px 0 28px 40px;
-  border: 1px solid var(--line-gold);
-  border-radius: var(--radius);
-  pointer-events: none;
-}
 
 .floatWrap {
   position: absolute;
@@ -47,20 +40,18 @@
   padding: 8px 8px 12px;
   background: var(--ink-2);
   border: 1px solid var(--line-gold);
-  border-radius: 16px;
-  transform: rotate(4deg);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  border-radius: var(--radius);
 }
 .float img {
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--control-radius);
 }
 .float figcaption {
   margin-top: 8px;
   text-align: center;
   color: var(--gold);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -89,18 +80,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.02);
+  padding: 4px 12px 4px 0;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--silver);
   transition: border-color 0.3s, background 0.3s;
-}
-.chips li:hover {
-  border-color: var(--gold);
-  background: rgba(152, 136, 88, 0.1);
 }
 .chips svg {
   color: var(--gold-bright);
@@ -110,7 +94,7 @@
 
 .quote {
   max-width: 1100px;
-  margin: clamp(100px, 14vw, 180px) auto 0;
+  margin: clamp(48px, 7vw, 96px) auto 0;
   text-align: center;
 }
 .quote p {
@@ -132,7 +116,7 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(80px, 10vw, 140px);
+  margin-top: clamp(40px, 6vw, 80px);
   border-top: 1px solid var(--line);
 }
 .stat {
@@ -155,13 +139,7 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.stat dd span {
-  background: var(--grad-gold);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.stat dd span { color: var(--gold-light); }
 .stat dd small {
   font-family: var(--font-serif);
   font-style: italic;

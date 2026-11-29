@@ -12,10 +12,7 @@ export function Visit({ lang }: { lang: Lang }) {
     <section className={`section ${styles.visit}`}>
       <div className={`container ${styles.grid}`}>
         <div>
-          <p className="eyebrow" data-reveal>
-            {v.antetitulo}
-          </p>
-          <h2 className="h2 h2--sm" data-lines>
+          <h2 className="h2 h2--sm">
             <Lines lines={[`${schedule.daysLabel},`, `*${v.acento}*`]} />
           </h2>
 
@@ -31,7 +28,7 @@ export function Visit({ lang }: { lang: Lang }) {
             }}
           />
 
-          <ul className={styles.list} data-reveal-stagger>
+          <ul className={styles.list}>
             <li>
               <Icon name="clock" />
               <div>
@@ -50,8 +47,8 @@ export function Visit({ lang }: { lang: Lang }) {
             </li>
           </ul>
 
-          <div className={styles.ctas} data-reveal>
-            <a className="btn btn--gold" href={links.waPresencial} data-magnetic>
+          <div className={styles.ctas}>
+            <a className="btn btn--gold" href={links.waPresencial}>
               <Icon name="wa" />
               <span>{v.boton}</span>
             </a>
@@ -61,7 +58,7 @@ export function Visit({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <div className={styles.map} data-reveal-img>
+        <div className={styles.map}>
           <iframe
             title={fill(v.mapa, { lugar: `${contact.gym}, ${contact.address}` })}
             src={links.mapEmbed}
@@ -78,7 +75,6 @@ export function Visit({ lang }: { lang: Lang }) {
             className={styles.mapLink}
             href={links.googleMaps}
             aria-label={fill(v.abrirMapa, { lugar: contact.gym })}
-            data-cursor={t.general.cursorMapa}
           />
         </div>
       </div>

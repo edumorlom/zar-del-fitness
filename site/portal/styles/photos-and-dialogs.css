@@ -34,9 +34,9 @@
   display: block;
   margin-bottom: 2px;
   color: var(--gold-light);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 .photos__count {
@@ -49,7 +49,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--ink-2);
   cursor: zoom-in;
   transition: border-color 0.3s;
@@ -175,3 +175,5 @@
 .viewer__nav--next {
   right: 12px;
 }
+
+@keyframes spin { to { transform: rotate(360deg); } }

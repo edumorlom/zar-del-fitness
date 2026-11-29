@@ -8,20 +8,19 @@ export function FinalCta({ lang }: { lang: Lang }) {
   const { t, contact, links, onlineOffer } = content(lang);
   return (
     <section className={styles.cta}>
-      <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
-        <h2 className={styles.title} data-lines>
+        <h2 className={styles.title}>
           <Lines lines={t.final.titulo} accent="gold" />
         </h2>
-        <p className={styles.sub} data-reveal>
+        <p className={styles.sub}>
           <em className="serif">{t.final.subtitulo}</em>
         </p>
-        <div className={styles.ctas} data-reveal>
-          <a className="btn btn--gold btn--lg" href={onlineOffer.href} data-magnetic>
+        <div className={styles.ctas}>
+          <a className="btn btn--gold btn--lg" href={onlineOffer.href}>
             <span>{t.final.boton}</span>
             <Icon name="arrow" />
           </a>
-          <a className="btn btn--ghost btn--lg" href={links.waInfo} data-magnetic>
+          <a className="btn btn--ghost btn--lg" href={links.waInfo}>
             <Icon name="wa" />
             <span>{contact.phone}</span>
           </a>

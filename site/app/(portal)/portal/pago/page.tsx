@@ -82,7 +82,7 @@ export default async function PaymentReturnPage({ searchParams }: { searchParams
           <span className="dot" /> {tr("Tu pase", "Your pass")}
         </p>
         <Title as="h1" plain={view.title[0]} accent={view.title[1]} className="h2" />
-        <div className="card turn" data-reveal>
+        <div className="card turn">
           <span className={view.chip[0]}>{view.chip[1]}</span>
           <p className="fact">{view.text}</p>
           {view.note && <p className="muted">{view.note}</p>}

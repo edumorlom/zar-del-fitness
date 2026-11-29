@@ -43,11 +43,9 @@ export function CollectionPage({ lang, collection, items, children }: {
         breadcrumbLd(lang, crumbs),
       ]} />
       <section className={styles.hero} id="top">
-        <div className={styles.glow} aria-hidden="true" />
         <div className={`container ${styles.grid}`}>
-          <div className={styles.copy}>
+          <div>
             <Crumbs lang={lang} items={crumbs} className={styles.crumbs} />
-            <p className="eyebrow"><span className="dot" /> {header.antetitulo}</p>
             <h1 className={styles.title}><Lines lines={header.titulo} /></h1>
             <div className={styles.lead}><p>{header.bajada}</p></div>
           </div>

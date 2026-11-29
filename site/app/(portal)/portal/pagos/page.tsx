@@ -118,7 +118,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         />
       )}
 
-      <div className="kpis kpis--4" data-reveal-stagger>
+      <div className="kpis kpis--4">
         <Kpi label="Clientes Premium" sub="Activos" value={passes.length} foot={`${by["al-dia"]} con el pase al día`} />
         <Kpi label="Por vencer" sub={`En ${PASS_DUE_DAYS} días o menos`} value={by["por-vencer"]} foot="Lo ven en su perfil, con el botón de pagar" />
         <Kpi label="Vencidos" sub="El pase ya pasó" value={by.vencido} foot={by["sin-fecha"] ? `${by["sin-fecha"]} sin vencimiento cargado` : "Todos tienen vencimiento"} />
@@ -175,7 +175,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       {passes.length > 0 && (
         <section className="anchor">
           <h2 className="section-title">Pases Premium</h2>
-          <div className="card table-wrap" data-reveal>
+          <div className="card table-wrap">
             <table className="table table--cards">
               <thead>
                 <tr>
@@ -239,7 +239,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         {payments.length === 0 ? (
           <Empty title="Todavía no hay pagos" text="Aparecen acá los de Mercado Pago y los que se carguen en el local." />
         ) : (
-          <div className="card table-wrap" data-reveal>
+          <div className="card table-wrap">
             <table className="table table--cards">
               <thead>
                 <tr>

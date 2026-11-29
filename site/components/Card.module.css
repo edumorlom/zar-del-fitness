@@ -5,15 +5,12 @@
 }
 
 .card {
-  border-radius: var(--radius);
-  background: var(--ink);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
 }
 .card:hover {
   border-color: var(--line-gold);
-  transform: translateY(-4px);
+
 }
 
 .link {
@@ -33,14 +30,14 @@
   transition: transform 0.8s var(--ease-out);
 }
 .card:hover .img img {
-  transform: scale(1.04);
+  transform: scale(1.015);
 }
 
 .body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 26px 28px;
+  padding: 18px 0 24px;
 }
 
 .meta {
@@ -66,5 +63,5 @@
 
 .desc {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }

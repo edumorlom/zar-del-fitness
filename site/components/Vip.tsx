@@ -10,29 +10,25 @@ export function Vip({ lang }: { lang: Lang }) {
       <div className={`container ${styles.grid}`}>
         <aside className={styles.aside}>
           <div className={styles.sticky}>
-            <p className="eyebrow" data-reveal>
-              <span className="num">05</span> {t.vip.antetitulo}
-            </p>
-            <h2 className="h2" data-lines>
+            <h2 className="h2">
               <Lines lines={t.vip.titulo} />
             </h2>
-            <p className={styles.note} data-reveal>
+            <p className={styles.note}>
               {vipNote}
             </p>
           </div>
         </aside>
 
-        <ol className={styles.perks}>
-          {perks.map(({ title, text }, i) => (
-            <li key={title} className={styles.perk} data-reveal>
-              <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
+        <ul className={styles.perks}>
+          {perks.map(({ title, text }) => (
+            <li key={title} className={styles.perk}>
               <div>
                 <strong className={styles.title}>{title}</strong>
                 <p>{text}</p>
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

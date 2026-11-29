@@ -24,7 +24,7 @@ export function Kpi({
       <p className="label">{label}</p>
       <p className="kpi__sub">{sub}</p>
       <p className={money ? "kpi__big kpi__big--money" : "kpi__big"}>
-        {money ? value : <span data-count={value}>{value}</span>}
+        {value}
         {unit && <small>{unit}</small>}
         {of && <span className="muted kpi__of">{of}</span>}
       </p>
@@ -38,14 +38,11 @@ export function Notice({
   title,
   text,
   aside,
-  reveal = true,
   role,
 }: {
   title: React.ReactNode;
   text?: React.ReactNode;
   aside?: React.ReactNode;
-  /** Entra animada al hacer scroll (data-reveal de components/motion/Reveals.tsx). */
-  reveal?: boolean;
   role?: string;
 }) {
   const body = (
@@ -55,7 +52,7 @@ export function Notice({
     </>
   );
   return (
-    <div className={aside ? "card notice notice--row" : "card notice"} data-reveal={reveal || undefined} role={role}>
+    <div className={aside ? "card notice notice--row" : "card notice"} role={role}>
       {aside ? (
         <>
           <div>{body}</div>
@@ -68,9 +65,9 @@ export function Notice({
   );
 }
 
-export function Empty({ title, text, reveal }: { title: string; text?: React.ReactNode; reveal?: boolean }) {
+export function Empty({ title, text }: { title: string; text?: React.ReactNode }) {
   return (
-    <div className="card empty" data-reveal={reveal || undefined}>
+    <div className="card empty">
       <p className="fact">{title}</p>
       {text && <p className="muted">{text}</p>}
     </div>

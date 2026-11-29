@@ -41,7 +41,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
             accent={open.status === "confirmed" ? tr("confirmado", "confirmed") : tr("de turno", "request")}
             className="h2"
           />
-          <div className="card turn" data-reveal>
+          <div className="card turn">
             <span className={open.status === "confirmed" ? "chip chip--gold" : "chip chip--due"}>
               {open.status === "confirmed"
                 ? open.requested_at
@@ -124,7 +124,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
           ))}
         </nav>
 
-        <div className="card form" data-reveal>
+        <div className="card form">
           <h2 className="card-title">{day ? longDate(day, lang) : tr("Sin días disponibles", "No available days")}</h2>
           {groups.length === 0 ? (
             <p className="muted">{tr("No quedan horarios libres este día: probá con otro.", "No free times left on this day: try another one.")}</p>

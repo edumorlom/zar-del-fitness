@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
 /**
- * Un título de db/textos.json, por líneas (cada una entra animada, ver data-lines en Reveals). La línea entre
+ * Un título de db/textos.json, por líneas (cada una entra animada, ver en Reveals). La línea entre
  * *asteriscos* es la destacada: en cursiva dorada (`em`), o sólo dorada (`gold`, en el inicio y el cierre).
  */
 export function Lines({ lines, accent = "em" }: { lines: string[]; accent?: "em" | "gold" }) {

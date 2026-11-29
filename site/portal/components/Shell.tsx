@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Reveals } from "@/components/motion/Reveals";
 import { homeOf } from "~/lib/access";
 import type { Viewer } from "~/lib/auth";
 import { getLang } from "~/lib/lang";
@@ -19,7 +18,7 @@ export async function Shell({ viewer, children }: { viewer: Viewer; children: Re
     <>
       <PostHogIdentify userId={viewer.id} name={viewer.name} email={viewer.email} role={viewer.scopes.join(", ")} />
       <SiteHeader login={{ ...SIGN_OUT, label: tr(SIGN_OUT.label, "Sign out") }} lang={lang} />
-      <main id="main" className="container portal">
+      <main id="main" tabIndex={-1} className="container portal">
         <div className="portal-bar">
           <span className="eyebrow">
             <span className="num">{tr("Mi progreso", "My progress")}</span>
@@ -38,8 +37,6 @@ export async function Shell({ viewer, children }: { viewer: Viewer; children: Re
           <a href={pages.terminos}>{t.legal.terminos}</a>
         </nav>
       </main>
-      {/* Último: conecta las animaciones data-* una vez montado todo el contenido */}
-      <Reveals />
     </>
   );
 }

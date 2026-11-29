@@ -3,7 +3,7 @@ import { Icon } from "./Icon";
 import { VideoButton } from "./motion/VideoButton";
 import { Lines } from "./Lines";
 import { Rich } from "./Rich";
-import { content, stats, videos } from "@/lib/content";
+import { content, videos } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import styles from "./About.module.css";
 
@@ -14,12 +14,11 @@ export function About({ lang }: { lang: Lang }) {
     <section className={`section ${styles.about}`} id="zar">
       <div className={`container ${styles.grid}`}>
         <div className={styles.media}>
-          <div className={styles.frame} aria-hidden="true" data-speed="0.08" />
-          <figure className={styles.img} data-reveal-img>
+          <figure className={styles.img}>
             <Image
-              src="/img/ronald-seated.webp"
+              src="/img/ronald-white.webp"
               alt={z.foto}
-              width={841}
+              width={749}
               height={1024}
               sizes="(max-width: 900px) 90vw, 45vw"
               // Sin lazy: la sección viene justo después del hero y, con lazy, el celular recién la pedía al llegar (y
@@ -28,8 +27,8 @@ export function About({ lang }: { lang: Lang }) {
               loading="eager"
             />
           </figure>
-          <div className={styles.floatWrap} data-speed="0.25">
-            <figure className={styles.float} data-reveal="scale">
+          <div className={styles.floatWrap}>
+            <figure className={styles.float}>
               <Image
                 src="/img/press-funcional.webp"
                 alt={z.portada}
@@ -43,20 +42,17 @@ export function About({ lang }: { lang: Lang }) {
         </div>
 
         <div className={styles.copy}>
-          <p className="eyebrow" data-reveal>
-            <span className="num">01</span> {z.antetitulo}
-          </p>
-          <h2 className="h2" data-lines>
+          <h2 className="h2">
             <Lines lines={z.titulo} />
           </h2>
-          <div className={styles.text} data-reveal>
+          <div className={styles.text}>
             {z.parrafos.map((p) => (
               <p key={p}>
                 <Rich text={p} />
               </p>
             ))}
           </div>
-          <ul className={styles.chips} data-reveal-stagger>
+          <ul className={styles.chips}>
             {z.credenciales.map((c) => (
               <li key={c}>
                 <Icon name="check" />
@@ -64,8 +60,8 @@ export function About({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <div data-reveal>
-            <VideoButton videoId={videos.historia} cursor={t.general.cursorVideo} className="link-arrow">
+          <div>
+            <VideoButton videoId={videos.historia} className="link-arrow">
               <span className="btn__play" style={{ marginLeft: 0 }}>
                 <Icon name="play" className="" />
               </span>
@@ -77,20 +73,16 @@ export function About({ lang }: { lang: Lang }) {
 
       <div className="container">
         <blockquote className={styles.quote}>
-          <p data-words>
-            {`“${z.cita}”`.split(" ").map((w, i) => (
-              <span key={i}>{w} </span>
-            ))}
-          </p>
-          <footer data-reveal>— Ronald Medina</footer>
+          <p>“{z.cita}”</p>
+          <footer>— Ronald Medina</footer>
         </blockquote>
 
-        <dl className={styles.stats} data-reveal-stagger>
+        <dl className={styles.stats}>
           <div className={styles.stat}>
             <dt>{z.cifras.evaluadas}</dt>
             <dd>
               <small>{z.cifras.casi}</small>
-              <span data-count={stats.peopleEvaluated} data-format="thousands">
+              <span>
                 {peopleEvaluated}
               </span>
             </dd>
@@ -98,13 +90,13 @@ export function About({ lang }: { lang: Lang }) {
           <div className={styles.stat}>
             <dt>{z.cifras.ciclo}</dt>
             <dd>
-              <span data-count="25">25</span>
+              <span>25</span>
             </dd>
           </div>
           <div className={styles.stat}>
             <dt>{z.cifras.chiquinquira}</dt>
             <dd>
-              <span data-count="2014" data-from="1990">
+              <span>
                 2014
               </span>
             </dd>
@@ -112,7 +104,7 @@ export function About({ lang }: { lang: Lang }) {
           <div className={styles.stat}>
             <dt>{z.cifras.emmy}</dt>
             <dd>
-              <span data-count="2024" data-from="2000">
+              <span>
                 2024
               </span>
             </dd>

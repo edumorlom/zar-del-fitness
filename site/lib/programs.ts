@@ -3,8 +3,6 @@ import { text, thousands, type Lang } from "./i18n";
 import { whatsapp } from "./site-address";
 import { siteCopy, type SiteCopy } from "./site-copy";
 
-export type ProgramArtVariant = "online" | "premium" | "general" | "reto";
-
 type Txt = string | { es: string; en: string };
 type Txts = string[] | { es: string[]; en: string[] };
 
@@ -31,22 +29,21 @@ function plan(id: string) {
 
 const cards: {
   id: string;
-  art: ProgramArtVariant;
   cta: "inscribirme" | "quieroEmpezar";
   message: keyof SiteCopy["whatsapp"];
   featured?: boolean;
 }[] = [
-  { id: "reto-online", art: "online", cta: "inscribirme", message: "retoOnline" },
-  { id: "premium", art: "premium", cta: "inscribirme", message: "premium", featured: true },
-  { id: "general", art: "general", cta: "inscribirme", message: "general" },
-  { id: "reto-internacional", art: "reto", cta: "quieroEmpezar", message: "internacional" },
+  { id: "reto-online", cta: "inscribirme", message: "retoOnline" },
+  { id: "premium", cta: "inscribirme", message: "premium", featured: true },
+  { id: "general", cta: "inscribirme", message: "general" },
+  { id: "reto-internacional", cta: "quieroEmpezar", message: "internacional" },
 ];
 
 export function programContent(lang: Lang) {
   const t = siteCopy(lang);
   const where = (p: Plan, field: string) => `db/planes.json (plan "${p.id}", ${field})`;
 
-  const programs = cards.map(({ id, art, cta, message, featured }) => {
+  const programs = cards.map(({ id, cta, message, featured }) => {
     const p = plan(id);
     const { monto, moneda } = p.precios[0];
     const pesos = moneda === "ARS";
@@ -67,7 +64,6 @@ export function programContent(lang: Lang) {
       monthly: p.periodo === "por mes",
       desc: text(p.resumen, lang, where(p, "resumen")),
       features: p.destacados ? text(p.destacados, lang, where(p, "destacados")) : [],
-      art: { variant: art, label: t.programas.ilustraciones[art] },
       cta: { label: t.programas[cta], href: whatsapp(t.whatsapp[message]) },
       featured,
     };
@@ -86,6 +82,5 @@ export function programContent(lang: Lang) {
     vipNote,
     perks,
     onlineOffer: { price: online.shortPrice, href: online.cta.href },
-    heroChips: programs.map((p) => ({ label: p.homeLabel, value: p.shortPrice })),
   };
 }

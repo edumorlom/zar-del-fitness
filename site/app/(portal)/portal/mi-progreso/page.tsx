@@ -42,7 +42,6 @@ export default async function MyProgressPage() {
           early: passStatus(client.pass_expires, todayISO()) === "al-dia",
         }
       : null;
-  const next = (checkins.length ? 3 : 2) + (diet ? 1 : 0);
   return (
     <Shell viewer={viewer}>
       <Hero client={client} checkins={checkins} appointment={appointment} pay={pay} lang={lang} />
@@ -51,9 +50,6 @@ export default async function MyProgressPage() {
         <section id="alimentacion">
           <div className="block__head">
             <div>
-              <p className="eyebrow">
-                <span className="num">03</span> {tr("Alimentación", "Nutrition")}
-              </p>
               <Title plain={tr("Tu plan de", "Your nutrition")} accent={tr("alimentación", "plan")} />
               <p className="sub">{tr("Lo arma tu coach en cada evaluación.", "Your coach puts it together at each evaluation.")}</p>
             </div>
@@ -64,9 +60,6 @@ export default async function MyProgressPage() {
       <section id="fotos">
         <div className="block__head">
           <div>
-            <p className="eyebrow">
-              <span className="num">{String(next).padStart(2, "0")}</span> {tr("Fotos", "Photos")}
-            </p>
             <Title plain={tr("Tu progreso", "Your progress")} accent={tr("en fotos", "in photos")} />
             <p className="sub">
               {tr(

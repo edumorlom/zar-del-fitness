@@ -15,9 +15,9 @@ export type PortalMenu = { items: { href: string; label: string }[]; name: strin
 type HeaderProps = {
   home: string;
   nav: { href: string; label: string }[];
-  announce: { text: string; price: string; cta: string; href: string };
+  announce?: { text: string; price: string; cta: string; href: string };
   waInfo: string;
-  login: { label: string; signedInLabel?: string; href: string };
+  login?: { label: string; signedInLabel?: string; href: string };
   labels: { logo: string; nav: string; navMobile: string; open: string; close: string; write: string };
   language: { href: string; lang: Lang; label: string };
   /** En el panel del equipo, el único menú móvil reúne el portal y el sitio. */
@@ -26,7 +26,7 @@ type HeaderProps = {
 
 export function Header({ home, nav, announce, waInfo, login, labels, language, portal }: HeaderProps) {
   const signedIn = useSignedIn();
-  const loginLabel = (signedIn && login.signedInLabel) || login.label;
+  const loginLabel = (signedIn && login?.signedInLabel) || login?.label;
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -95,15 +95,14 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
         data-open={open}
         data-portal={portal ? true : undefined}
       >
-        <a className={styles.announce} href={announce.href}>
-          <Icon name="spark" />
+        {announce && <a className={styles.announce} href={announce.href} tabIndex={scrolled || open ? -1 : undefined}>
           <span>
             {announce.text} <strong>{announce.price}</strong>
           </span>
           <span className={styles.announceCta}>
-            {announce.cta} <Icon name="arrow" />
+            {announce.cta}
           </span>
-        </a>
+        </a>}
 
         <div className={`container ${styles.bar}`}>
           <a className={styles.logo} href={isHome ? "#top" : home} aria-label={labels.logo} onClick={closeMenu}>
@@ -113,7 +112,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
           <nav className={styles.nav} aria-label={labels.nav}>
             {nav.map((item) => (
               <a key={item.href} href={item.href}>
-                <span data-text={item.label}>{item.label}</span>
+                {item.label}
               </a>
             ))}
           </nav>
@@ -129,9 +128,11 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
             {language.lang.toUpperCase()}
           </a>
 
-          <a className={`btn btn--gold btn--sm ${styles.login}`} href={login.href} data-magnetic>
-            <span>{loginLabel}</span>
-          </a>
+          {login && (
+            <a className={`btn btn--ghost btn--sm ${styles.login}`} href={login.href}>
+              <span>{loginLabel}</span>
+            </a>
+          )}
 
           <button
             ref={burger}
@@ -170,7 +171,6 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
             <nav className={styles.menuNav} aria-label={labels.navMobile}>
               {nav.map((item, i) => (
                 <a key={item.href} href={item.href} onClick={closeMenu} style={{ "--i": i } as React.CSSProperties}>
-                  {!portal && <small>0{i + 1}</small>}
                   {item.label}
                 </a>
               ))}
@@ -182,9 +182,11 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
             <Icon name="wa" />
             <span>{labels.write}</span>
           </a>
-          <a className="btn btn--ghost" href={login.href} onClick={closeMenu}>
-            <span>{loginLabel}</span>
-          </a>
+          {login && (
+            <a className="btn btn--ghost" href={login.href} onClick={closeMenu}>
+              <span>{loginLabel}</span>
+            </a>
+          )}
         </div>
       </div>
     </>

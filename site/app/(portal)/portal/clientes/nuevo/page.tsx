@@ -22,7 +22,7 @@ export default async function NewClientPage({ searchParams }: { searchParams: Pr
         </Link>
       )}
       <PageHead title="Nuevo" accent="cliente" sub="Con el correo que cargues entra al portal: con Google o con un código que le llega ahí." />
-      {creado && <Notice title="Cliente creado. Ya podés cargar otro." role="status" reveal={false} />}
+      {creado && <Notice title="Cliente creado. Ya podés cargar otro." role="status" />}
       <ClientForm key={creado} viewer={viewer} coaches={await getCoaches()} />
     </AdminShell>
   );

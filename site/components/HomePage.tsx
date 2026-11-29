@@ -1,6 +1,5 @@
 import { PageShell } from "./PageShell";
 import { Hero } from "./Hero";
-import { Marquee } from "./Marquee";
 import { About } from "./About";
 import { Programs } from "./Programs";
 import { Method } from "./Method";
@@ -12,7 +11,7 @@ import { Team } from "./Team";
 import { Faq } from "./Faq";
 import { FinalCta } from "./FinalCta";
 import { JsonLd } from "./JsonLd";
-import { content, videos } from "@/lib/content";
+import { content } from "@/lib/content";
 import { routes } from "@/lib/public-routes";
 import { otherLang, type Lang } from "@/lib/i18n";
 import { faqLd, pageMetadata, webPageLd } from "@/lib/seo";
@@ -51,16 +50,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         ]}
       />
       <PageShell lang={lang} alternate={alternates[otherLang(lang)]}>
-        <Hero
-          t={t.inicio}
-          hashtag={c.hashtag}
-          cta={c.onlineOffer}
-          trailer={videos.trailer}
-          featuredPress={c.featuredPress}
-          chips={c.heroChips}
-          cursorVideo={t.general.cursorVideo}
-        />
-        <Marquee label={t.cinta.descripcion} top={t.cinta.arriba} bottom={t.cinta.abajo} />
+        <Hero lang={lang} />
         <About lang={lang} />
         <Programs lang={lang} />
         <Method t={t.metodo} />

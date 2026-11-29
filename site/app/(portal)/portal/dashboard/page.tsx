@@ -61,7 +61,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Filters>
       </PageHead>
 
-      <div className="kpis" data-reveal-stagger>
+      <div className="kpis">
         <Kpi wide label="Cobertura de controles" sub="Clientes con un control en los últimos 30 días" value={d.coverage} unit="%" of={`${d.by["al-dia"]} de ${d.total}`}>
           <div className="seg" aria-hidden="true">
             {STATUS_ORDER.map((s) => (d.by[s] ? <span key={s} className={`seg__part st--${s}`} style={{ flexGrow: d.by[s] }} /> : null))}
@@ -102,7 +102,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
 
       <div className="dash-row">
-        <section className="card panel-card" data-reveal>
+        <section className="card panel-card">
           <h2 className="card-title">Controles por semana</h2>
           <p className="kpi__sub">Últimas 12 semanas</p>
           <LineChart
@@ -110,7 +110,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             points={d.weeks.map((w) => ({ label: short(w.week), tip: `Semana del ${short(w.week)}`, value: w.count }))}
           />
         </section>
-        <section className="card panel-card" data-reveal>
+        <section className="card panel-card">
           <h2 className="card-title">Mezcla de planes</h2>
           <p className="kpi__sub">Clientes activos por plan</p>
           <div className="seg seg--plans" aria-hidden="true">
@@ -130,7 +130,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
 
       {admin && (
-        <section className="card table-wrap" data-reveal>
+        <section className="card table-wrap">
           <div className="card-head">
             <h2 className="card-title">Clientes por coach</h2>
             <p className="kpi__sub">Carga, cobertura y cómo vienen con los controles</p>

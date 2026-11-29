@@ -1,6 +1,5 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { Reveals } from "./motion/Reveals";
 import { headerContent } from "./header-content";
 import type { Lang } from "@/lib/i18n";
 
@@ -8,9 +7,8 @@ export function PageShell({ lang, alternate, children }: { lang: Lang; alternate
   return (
     <>
       <Header {...headerContent(lang, alternate)} />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <Footer lang={lang} />
-      <Reveals />
     </>
   );
 }

@@ -88,7 +88,7 @@
 .note--legal {
   padding: 10px 12px;
   border: 1px solid var(--line-gold);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: rgba(152, 136, 88, 0.08);
 }
 .note--legal a {

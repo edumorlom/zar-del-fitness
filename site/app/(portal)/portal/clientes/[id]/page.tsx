@@ -100,7 +100,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         </a>
       </PageHead>
 
-      <section className="card profile" data-reveal>
+      <section className="card profile">
         <h2 className="card-title">Datos del cliente</h2>
         <div className="profile__body">
           {client.photo_url ? (
@@ -163,7 +163,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
 
       {/* Lo que el cliente aceptó (portal/lib/consent.ts): sin el consentimiento de salud no se le cargan evaluaciones ni
           fotos; sin el de imagen, sus fotos no se publican. Acá se carga lo que firmó en papel en el gimnasio. */}
-      <section id="permisos" className="card anchor" data-reveal>
+      <section id="permisos" className="card anchor">
         <h2 className="card-title">Permisos</h2>
         <ul className="chips">
           {CONSENT_KINDS.map((k) => {
