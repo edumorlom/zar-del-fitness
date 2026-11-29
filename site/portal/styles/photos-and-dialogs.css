@@ -151,8 +151,11 @@
   padding: 0 16px;
 }
 .viewer__img {
+  grid-row: 3;
   align-self: center;
   justify-self: center;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;

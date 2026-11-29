@@ -6,11 +6,12 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/Icon";
 import { addProgressPhoto, deleteProgressPhoto } from "~/photo-actions";
 import { Empty } from "./Cards";
+import { PortalPhoto } from "./PortalPhoto";
 import type { FormState } from "~/lib/form";
 import { Ask } from "./Form";
 import type { ProgressPhoto } from "~/lib/data";
 import { shortDate, todayISO } from "~/lib/format";
-import { shrinkPhoto } from "~/lib/shrink-photo";
+import { MAX_PHOTO_SIDE, shrinkPhoto } from "~/lib/shrink-photo";
 import { pick, type Lang } from "@/lib/i18n";
 
 type Shown = ProgressPhoto & { label: string };
@@ -114,7 +115,7 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
             {shown.map((p, i) => (
               <li key={p.id}>
                 <button type="button" className="photos__item" onClick={() => setOpen(i)} aria-label={tr(`Ver la ${p.label.toLowerCase()} foto, del ${shortDate(p.taken_on)}`, `See the ${p.label.toLowerCase()} photo, from ${shortDate(p.taken_on)}`)}>
-                  <img src={p.url} alt="" loading="lazy" decoding="async" />
+                  <PortalPhoto src={p.url} alt="" fill />
                   <span className="photos__date">
                     <span className="photos__label">{p.label}</span>
                     {shortDate(p.taken_on)}
@@ -215,7 +216,14 @@ function Viewer({
         />
       )}
       {error && <p className="form-msg form-msg--error viewer__error">{error}</p>}
-      <img className="viewer__img" src={photo.url} alt={tr(`Foto de progreso del ${shortDate(photo.taken_on)}`, `Progress photo from ${shortDate(photo.taken_on)}`)} />
+      <PortalPhoto
+        className="viewer__img"
+        src={photo.url}
+        alt={tr(`Foto de progreso del ${shortDate(photo.taken_on)}`, `Progress photo from ${shortDate(photo.taken_on)}`)}
+        width={MAX_PHOTO_SIDE}
+        height={MAX_PHOTO_SIDE}
+        loading="eager"
+      />
       {prev !== null && (
         <button type="button" className="icon-btn viewer__nav viewer__nav--prev" onClick={() => onIndex(prev)} aria-label={tr("Ver la primera", "See the first")} title={tr("Primera", "First")}>
           ‹

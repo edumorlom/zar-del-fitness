@@ -9,6 +9,7 @@ import { Empty } from "./Cards";
 import { Evolution } from "./Evolution";
 import { Form } from "./Form";
 import { initials } from "./Person";
+import { PortalPhoto } from "./PortalPhoto";
 import { ScrollTable } from "./ScrollTable";
 import { Title } from "./Title";
 import { legalPaths } from "@/lib/public-routes";
@@ -153,7 +154,7 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
           <>
             <div className="coach__img">
               {client.coach_photo ? (
-                <img src={client.coach_photo} alt={client.coach_name} />
+                <PortalPhoto src={client.coach_photo} alt={client.coach_name} fill />
               ) : (
                 <span className="coach__mono" aria-hidden="true">
                   {initials(client.coach_name)}

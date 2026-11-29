@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PortalPhoto } from "./PortalPhoto";
 
 export const initials = (name: string) =>
   name
@@ -8,7 +9,7 @@ export const initials = (name: string) =>
     .join("");
 
 export function Avatar({ name, photo, quiet }: { name: string | null; photo: string | null; quiet?: boolean }) {
-  if (photo) return <img className="person__img" src={photo} alt="" />;
+  if (photo) return <PortalPhoto className="person__img" src={photo} alt="" width={36} height={36} />;
   return (
     <span className={quiet ? "avatar avatar--sm avatar--quiet" : "avatar avatar--sm"} aria-hidden="true">
       {name ? initials(name) : "—"}

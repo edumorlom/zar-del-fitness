@@ -7,6 +7,7 @@ import { addCheckin, deleteCheckin, saveDiet } from "~/checkin-actions";
 import { deleteClient } from "~/client-actions";
 import { saveClientConsents } from "~/consent-actions";
 import { AdminShell, PageHead } from "~/components/AdminShell";
+import { PortalPhoto } from "~/components/PortalPhoto";
 import { CheckinFields } from "~/components/CheckinFields";
 import { ClientForm } from "~/components/ClientForm";
 import { DietFields } from "~/components/Diet";
@@ -103,7 +104,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         <h2 className="card-title">Datos del cliente</h2>
         <div className="profile__body">
           {client.photo_url ? (
-            <img className="profile__photo" src={client.photo_url} alt="" />
+            <PortalPhoto className="profile__photo" src={client.photo_url} alt="" width={88} height={88} />
           ) : (
             <span className="profile__mono" aria-hidden="true">
               {initials(client.name)}

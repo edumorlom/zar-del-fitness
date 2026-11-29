@@ -2,7 +2,7 @@
 // serverActions.bodySizeLimit de next.config.ts, y ahí Next.js corta el pedido con un error ("Body exceeded … limit")
 // antes de llegar a la acción: la página se cae en vez de mostrar el mensaje.
 
-const MAX_SIDE = 1600;
+export const MAX_PHOTO_SIDE = 1600;
 
 /**
  * Achica la foto y la pasa a JPEG. Así entran varias aunque el celular las saque de 8 MB, y de paso se pierden los
@@ -10,7 +10,7 @@ const MAX_SIDE = 1600;
  */
 export async function shrinkPhoto(file: Blob): Promise<Blob> {
   const bitmap = await createImageBitmap(file); // respeta la rotación de la cámara (EXIF)
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
