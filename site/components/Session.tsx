@@ -7,7 +7,8 @@ import { signedIn } from "~/lib/clerk-cookies";
 // Se consulta incluso sin esa cookie porque puede faltar con una sesión iniciada.
 const KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
-const ClerkSays = createContext<boolean | null>(null);
+// undefined mientras responde Clerk, null sin sesión y el id de la sesión activa en los demás casos.
+const ClerkSession = createContext<string | null | undefined>(undefined);
 
 const noop = () => () => {};
 const cookieSays = () => signedIn(document.cookie);
@@ -25,7 +26,7 @@ class ClerkFallback extends Component<{ children: React.ReactNode }, { failed: b
 }
 
 export function SiteSession({ children }: { children: React.ReactNode }) {
-  const [said, setSaid] = useState<boolean | null>(null);
+  const [sessionId, setSessionId] = useState<string | null>();
   const [load, setLoad] = useState(false);
 
   useEffect(() => {
@@ -41,21 +42,25 @@ export function SiteSession({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <ClerkSays.Provider value={said}>
+    <ClerkSession.Provider value={sessionId}>
       {children}
       {load && (
         <ClerkFallback>
           <Suspense fallback={null}>
-            <SessionClerk onChange={setSaid} />
+            <SessionClerk onChange={setSessionId} />
           </Suspense>
         </ClerkFallback>
       )}
-    </ClerkSays.Provider>
+    </ClerkSession.Provider>
   );
 }
 
-export function useSignedIn() {
-  const said = useContext(ClerkSays);
+export function useSiteSessionKey() {
+  const sessionId = useContext(ClerkSession);
   const cookie = useSyncExternalStore(noop, cookieSays, () => false);
-  return said ?? cookie;
+  return sessionId === undefined ? (cookie ? "pending" : null) : sessionId;
+}
+
+export function useSignedIn() {
+  return Boolean(useSiteSessionKey());
 }

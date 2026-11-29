@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/site-address";
 import { business, content } from "@/lib/content";
 import { locales, type Lang } from "@/lib/i18n";
 import { siteGraph } from "@/lib/seo";
-import { DiguiChat } from "~/components/DiguiChat";
+import { PublicChat } from "./PublicChat";
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -52,8 +52,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
             {children}
           </MotionProvider>
           <Analytics />
+          <PublicChat />
         </SiteSession>
-        <DiguiChat />
       </body>
     </html>
   );

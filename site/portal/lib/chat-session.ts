@@ -26,10 +26,13 @@ export function attachChatSession(req: NextRequest, response: Response) {
   const secret = process.env.DIGUI_SIGNING_SECRET;
   const document = req.headers.get("sec-fetch-dest") === "document" ||
     (!req.headers.has("sec-fetch-dest") && req.headers.get("accept")?.includes("text/html"));
-  if (secret && document && req.method === "GET" && requestHost(req.headers) === CHAT_HOST &&
-      response.status === 200 && !validChatSession(secret, req.cookies.get(CHAT_SESSION)?.value)) {
-    const session = newChatSession(secret);
-    response.headers.append("Set-Cookie", `${CHAT_SESSION}=${session}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_SECONDS}`);
-    response.headers.set("Cache-Control", "private, no-store");
-  }
+  if (!secret || (req.method !== "GET" && req.method !== "HEAD") || requestHost(req.headers) !== CHAT_HOST ||
+      response.status !== 200) return;
+
+  // Todas las páginas públicas terminan en "/". También si un caché pide su HTML con Accept: */*,
+  // la próxima visita tiene que pasar por acá para recibir su propia cookie.
+  if (document || req.nextUrl.pathname.endsWith("/")) response.headers.set("Cache-Control", "private, no-store");
+  if (!document || req.method !== "GET" || validChatSession(secret, req.cookies.get(CHAT_SESSION)?.value)) return;
+  const session = newChatSession(secret);
+  response.headers.append("Set-Cookie", `${CHAT_SESSION}=${session}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_SECONDS}`);
 }

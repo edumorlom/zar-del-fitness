@@ -3,15 +3,15 @@
 import { ClerkProvider, useAuth } from "@clerk/nextjs";
 import { useEffect } from "react";
 
-function Report({ onChange }: { onChange: (signedIn: boolean) => void }) {
-  const { isLoaded, isSignedIn } = useAuth();
+function Report({ onChange }: { onChange: (sessionId: string | null) => void }) {
+  const { isLoaded, isSignedIn, sessionId } = useAuth();
   useEffect(() => {
-    if (isLoaded) onChange(Boolean(isSignedIn));
-  }, [isLoaded, isSignedIn, onChange]);
+    if (isLoaded) onChange(isSignedIn ? sessionId : null);
+  }, [isLoaded, isSignedIn, sessionId, onChange]);
   return null;
 }
 
-export default function SessionClerk({ onChange }: { onChange: (signedIn: boolean) => void }) {
+export default function SessionClerk({ onChange }: { onChange: (sessionId: string | null) => void }) {
   return (
     // Sin los formularios de Clerk (prefetchUI), que en el sitio no se muestran
     <ClerkProvider prefetchUI={false} signInUrl="/portal/ingresar" signUpUrl="/portal/ingresar">
