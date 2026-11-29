@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T13:41:22Z",
+  "generatedAt": "2026-11-29T14:52:57Z",
   "title": "Zar del Fitness",
   "extensions": {
     "colorMeta": {
@@ -426,6 +426,26 @@
         "name": "The keyboard focus rule",
         "section": "colors",
         "body": "The visible keyboard outline is 2px brass. Buttons use a 3px offset. Standard form fields use 2px. The stronger field edge has 3.40:1 contrast against the field surface, and dark text on a brass action has 10.94:1 contrast."
+      },
+      {
+        "name": "Homepage reading order",
+        "section": "layout",
+        "body": "Place the challenge, description and price-bearing action beside the captioned coach portrait. At 700px and narrower, put the actions above the portrait and arrange the four plan links in two columns."
+      },
+      {
+        "name": "Program comparison",
+        "section": "components",
+        "body": "Use separate groups for the plan name and modality, inclusions, and price with enrollment. At 760px and narrower, stack those groups in that order. Keep currency and any supplied period with the price."
+      },
+      {
+        "name": "Editorial image and reading width",
+        "section": "layout",
+        "body": "Crop collection covers to 16:10. Preserve the complete image on an article page, use up to 1000px for its cover or an episode player, and return to a maximum of 760px for reading."
+      },
+      {
+        "name": "Public navigation",
+        "section": "components",
+        "body": "Use the full destination list above 1260px and the shared menu at or below that width. Keep language and portal access visible on public mobile pages. Restore focus to the menu button when Escape closes it."
       }
     ],
     "dos": [

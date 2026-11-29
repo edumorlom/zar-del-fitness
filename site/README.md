@@ -1,7 +1,7 @@
 # Zar del Fitness — sitio y portal
 
 Rediseño de [zardelfitness.com.ar](https://zardelfitness.com.ar/) con Next.js 16 (App Router), GSAP + ScrollTrigger y Lenis.
-El sitio y el portal comparten la base oscura, la plata y el dorado de la marca. La guía de uso está en [DESIGN.md](../DESIGN.md) y en el [manual en PDF](../docs/design/Zar-del-Fitness-Design-Language.pdf).
+El sitio y el portal comparten la base oscura, la plata y el dorado de la marca. La [guía de diseño web](../DESIGN.md#web-design-language) reúne las pautas para la portada, los planes, el blog, los podcasts y la navegación móvil. El [manual en PDF](../docs/design/Zar-del-Fitness-Design-Language.pdf) también incluye el portal de clientes y del equipo.
 
 En el mismo proyecto y el mismo build está el portal de los clientes,
 en `/portal/` (ver [Portal](#portal)): un solo servidor de Next.js en Railway sirve los dos.

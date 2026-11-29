@@ -138,6 +138,51 @@ Members bring a different question to the same brand. When is my next control? A
 
 The shared values come from the global stylesheet and the three bundled typefaces. [Global styles](site/app/globals.css) · [Fonts](site/lib/fonts.ts)
 
+## Web design language
+
+The public site introduces Ronald Medina, helps a visitor choose a training plan and gives readers a way into his articles and podcasts. Use Ronald’s own portrait, the cover of the piece being discussed and the prices supplied by the plan data. The wordmark and warm-black background belong on every public page. Reserve the largest Anton title and the brass enrollment button for the opening invitation.
+
+### Homepage and enrollment
+
+Set the challenge in chalk Anton and give its duration to brass Instrument Serif. In Spanish the accent lands on “25 días” and in English on “25-day”. Let the word order and line breaks follow each language. Set the explanation in Manrope with a maximum line length of 48ch. Put the enrollment verb and current price inside one button. “Ver trailer” is a separate text action with a play icon.
+
+Pair the invitation with the seated portrait. Keep Ronald’s eyes inside the crop and his name and role in a caption below it. At 700px and narrower, put the headline, explanation and actions above the portrait. Under the caption, the four-entry plan index changes from four columns to two. Each amount links to the full row for that plan. [Homepage component](site/components/Hero.tsx) · [Homepage styles](site/components/Hero.module.css)
+
+### Program comparison, method and results
+
+| Visitor task | Public pattern | Details to preserve |
+| --- | --- | --- |
+| Choose a plan | Separate the plans with horizontal rules. On wide screens, use three columns for identity, inclusions and offer. Stack those groups at 760px and narrower. | Keep the modality with the name, and the currency and billing period with the price. The featured Premium enrollment action uses a brass fill. The other plan actions use an outline. Include the plan name in the accessible label. |
+| Understand the method | Show the six steps as a numbered list with a title and a short explanation per step. | The introduction stays beside the list on wide screens and precedes it at 760px and narrower. Preserve the step order. |
+| Inspect a result | Use a horizontal gallery, with previous and next buttons, touch scrolling and a focusable track. | Fit each source image inside its frame so both halves of a comparison remain visible. Disable a direction at the corresponding end of the gallery. |
+| Browse press coverage | Pair each story with a small archival image and the outlet name. | Use the external-link arrow only for an item with a destination. Keep the title readable when it wraps. |
+
+Read prices, currencies and periods from the same data used by enrollment. A short amount in the homepage index can become a full offer in the comparison. For example, the Premium row adds ARS and its monthly billing period. [Plan data](db/planes.json) · [Comparison](site/components/Programs.tsx) · [Method](site/components/Method.tsx) · [Results](site/components/Results.tsx) · [Press list](site/components/PressList.tsx)
+
+### Blog, podcast and reading pages
+
+| Page | Reading order | Measure and image treatment |
+| --- | --- | --- |
+| Blog or podcast index | Breadcrumbs, collection title, introduction, then a linked cover, category or guest name, date, title and description for each item. | Use 16:10 covers. Each grid column aims for at least 340px and can shrink to the available width on a phone. Keep a 24px gap between items. |
+| Article | Breadcrumbs, category and date, reading time, headline, byline, cover and body. | Use up to 1000px for the full cover and 760px for prose. Set Manrope at 1.1rem with 1.75 line height. Underline links in the text. |
+| Podcast episode | Breadcrumbs, podcast label, date, duration and language, followed by the headline, guest, player and summary. | Give the 16:9 player the wider media column. Bring the summary back to the reading measure. |
+| Legal page | Breadcrumbs, document type and update date, headline, then the section index for a document with three or more indexed headings. | Use the same narrow reading column and visible in-text links. Keep the document’s own heading hierarchy. |
+
+The cover of *Cómo elegir un personal trainer adecuado: 10 claves* illustrates the two image treatments. The index crops the image of the two trainers to 16:10. The article preserves the original frame. [Collection](site/components/CollectionPage.tsx) · [Card styles](site/components/Card.module.css) · [Article styles](site/components/Article.module.css) · [Podcast episode](site/components/PodcastEpisode.tsx) · [Legal page](site/components/LegalPage.tsx)
+
+### Navigation, keyboard and responsive checks
+
+Keep the public wordmark, language switch and portal entry in the header. The full navigation shows above 1260px. At 1260px and narrower the same destinations move into the menu. Keep the language switch and sign-in action visible in the public header at phone sizes. On the sign-in screen itself, omit the redundant sign-in link so visitors can continue their authentication step.
+
+| CSS viewport | Change to verify |
+| --- | --- |
+| 1261px → 1260px | The destination links move into the menu. Opening it exposes the same labels and Escape returns focus to its trigger. |
+| 761px → 760px | Plan rows stack and the method introduction moves above the steps. |
+| 701px → 700px | The homepage becomes a single column, followed by the two-column plan index. |
+| 390px and 320px | Check both language versions. Let text wrap and keep the price inside its action. The gallery scrolls inside its own track. |
+
+Use the shared 2px brass focus outline. From the top of the page, the skip link should focus the main content. Verify that the trailer closes with Escape, FAQ buttons announce their expanded state, and choosing reduced motion keeps the content and controls available. [Public header](site/components/Header.tsx) · [Header breakpoints](site/components/Header.module.css) · [Focus and spacing](site/app/globals.css)
+
 ## Colors
 
 | Role | Application |
