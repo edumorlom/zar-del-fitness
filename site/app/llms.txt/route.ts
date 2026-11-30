@@ -33,7 +33,7 @@ function gymLines(lang: Lang) {
 
 const plain = (text: string) => text.replace(/\*+([^*]+)\*+/g, "$1");
 
-// Quién es Ronald, sus premios, la prensa y el equipo, en un idioma: es lo que la gente le pregunta a un asistente
+// Quién es Ronald, sus premios y el equipo, en un idioma: es lo que la gente le pregunta a un asistente
 // ("¿quién es el Zar del Fitness?", "¿es bueno?"). `h` es el nivel de los títulos ("##" o "###").
 function ronaldLines(lang: Lang, h: string) {
   const { t, press, team } = content(lang);
@@ -49,10 +49,6 @@ function ronaldLines(lang: Lang, h: string) {
     `${h}# ${t.seo.llms.premios}`,
     "",
     ...press.filter((p) => p.isAward).map(pressLine),
-    "",
-    `${h}# ${t.seo.llms.prensa}`,
-    "",
-    ...press.filter((p) => !p.isAward).map(pressLine),
     "",
     `${h}# ${t.equipo.antetitulo}`,
     "",

@@ -8,7 +8,6 @@ import { Results } from "./Results";
 import { Vip } from "./Vip";
 import { Visit } from "./Visit";
 import { InstagramFeed } from "./InstagramFeed";
-import { Press } from "./Press";
 import { Team } from "./Team";
 import { Faq } from "./Faq";
 import { FinalCta } from "./FinalCta";
@@ -73,7 +72,6 @@ export function HomePage({ lang }: { lang: Lang }) {
         {instagramProfile && (
           <InstagramFeed profile={instagramProfile} text={t.actividadInstagram} lang={lang} initialPosts={latestInstagramPosts(curated)} />
         )}
-        <Press lang={lang} />
         <Team lang={lang} />
         <Faq t={t.preguntas} faqs={c.faqs} askHref={c.links.waDudas} />
         <FinalCta lang={lang} />

@@ -112,7 +112,7 @@ y bajan a la sección (ver `components/RootShell.tsx` y `components/motion/Motio
   `data-reveal-img`, `data-speed`, `data-words`, `data-count`, `data-magnetic`.
 - Intro del hero, cursor dorado, scroll suave (Lenis), cintas infinitas que
   reaccionan a la velocidad del scroll, sección "Cómo funciona" fijada con scroll horizontal y contador de días,
-  galería de transformaciones con lightbox, lista de prensa con preview que sigue al cursor.
+  galería de transformaciones con lightbox.
 - Respeta `prefers-reduced-motion`: sin scroll suave, contenido visible de inmediato.
 
 ## Portal

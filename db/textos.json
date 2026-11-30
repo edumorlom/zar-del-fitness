@@ -296,15 +296,6 @@
     "noche": { "es": "por la noche", "en": "for the evening shift" }
   },
 
-  "trayectoria": {
-    "antetitulo": { "es": "Trayectoria", "en": "Career" },
-    "titulo": {
-      "es": ["De Maracaibo", "*a la pantalla.*"],
-      "en": ["From Maracaibo", "*to the screen.*"]
-    },
-    "imagen": { "es": "Ronald Medina en los medios", "en": "Ronald Medina in the media" }
-  },
-
   "equipo": {
     "antetitulo": { "es": "Equipo", "en": "Team" },
     "titulo": {
@@ -569,8 +560,7 @@
         "en": "Zar del Fitness is an LGBTQ+-owned, gay-owned business and an LGBTQ+-friendly gym in Buenos Aires."
       },
       "ronald": { "es": "Quién es Ronald Medina", "en": "Who Ronald Medina is" },
-      "premios": { "es": "Premios y reconocimientos", "en": "Awards and recognition" },
-      "prensa": { "es": "En los medios", "en": "In the media" }
+      "premios": { "es": "Premios y reconocimientos", "en": "Awards and recognition" }
     }
   }
 }

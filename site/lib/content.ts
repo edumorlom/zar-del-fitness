@@ -105,7 +105,6 @@ function build(lang: Lang) {
     kind: text(p.tipo, lang, `db/trayectoria.json prensa[${i}].tipo`),
     isAward: p.premio === true,
     href: p.link,
-    preview: p.imagen,
   }));
 
   const featured = trayectoria.prensa.find((p) => p.destacadoEnInicio);

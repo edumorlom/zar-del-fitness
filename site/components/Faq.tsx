@@ -15,7 +15,7 @@ export function Faq({ t, faqs, askHref }: { t: Content["t"]["preguntas"]; faqs: 
       <div className={`container ${styles.grid}`}>
         <header className={styles.head}>
           <p className="eyebrow" data-reveal>
-            <span className="num">07</span> {t.antetitulo}
+            <span className="num">06</span> {t.antetitulo}
           </p>
           <h2 className="h2" data-lines>
             <Lines lines={t.titulo} />
