@@ -5,11 +5,10 @@ import { BatchLogRecordProcessor, LoggerProvider } from "@opentelemetry/sdk-logs
 
 export function startPortalLogs() {
   const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
-  const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
-  if (!token || !host) {
+  const host = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+  if (!token) {
     if (process.env.NODE_ENV !== "production") {
-      const missing = token ? "NEXT_PUBLIC_POSTHOG_HOST" : "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN";
-      console.warn(`Sin ${missing}: no se envían los eventos del servidor a PostHog.`);
+      console.warn("Sin NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: no se envían los logs del servidor a PostHog.");
     }
     return;
   }

@@ -99,9 +99,12 @@ export function Form({
 
   useEffect(() => {
     if (reset && state?.ok) ref.current?.reset();
-    if (state?.error) mailBox.current?.close();
+    if (state?.error) {
+      mailBox.current?.close();
+      if (event) portalAnalytics()?.capture(`${event}_rejected`);
+    }
     else if (state?.mail && !mailBox.current?.open) mailBox.current?.showModal();
-  }, [reset, state]);
+  }, [event, reset, state]);
   useEffect(() => {
     if (!pending && mailBox.current?.open) mailDone.current?.focus();
   }, [pending, state]);

@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "node .next/standalone/site/server.js",
     "lint": "eslint",
-    "test": "node --test portal/*/*.test.ts",
+    "test": "node --test lib/*.test.ts portal/*/*.test.ts",
     "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
@@ -29,11 +29,13 @@
     "next": "16.4.6",
     "pg": "8.23.1",
     "posthog-js": "^1.455.4",
+    "posthog-node": "^6.2.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@posthog/nextjs-config": "^1.12.2",
     "@types/node": "^26",
     "@types/pg": "8.23.1",
     "@types/react": "^19",

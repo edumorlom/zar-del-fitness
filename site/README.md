@@ -196,9 +196,21 @@ imagen con lo que ya se construyó en GitHub (con la historia de git, para las f
 Bing de las páginas que cambiaron (`scripts/indexnow.mjs`).
 
 En GitHub hacen falta `RAILWAY_TOKEN` (secret) y `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` (variable o secret).
-Para activar las visitas del sitio y las reproducciones enmascaradas del sitio y del portal, configurá `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` como variable
-de Actions antes del build o en `site/.env.local` para probarlo en local. Usá el token público del proyecto de PostHog.
-El sitio usa PostHog US por defecto. `NEXT_PUBLIC_POSTHOG_HOST` también habilita los eventos explícitos del portal.
+Para activar PostHog, configurá `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` como variable de Actions antes del build o en
+`site/.env.local` para probarlo en local. Usá el token público del proyecto de PostHog. `NEXT_PUBLIC_POSTHOG_HOST`
+es opcional y por defecto es `https://us.i.posthog.com`.
+
+- Sitio y portal: visitas, Web Vitals, reproducciones enmascaradas, flags, errores del navegador y errores de
+  Next.js en el servidor (incluidas Server Actions). El servidor también manda los eventos del arranque a Logs.
+- En el sitio público se registran clics enmascarados y mapas de calor. Encuestas, tours y experimentos se
+  publican desde PostHog cuando se necesitan.
+- En el portal se registran interacciones definidas por la aplicación y rechazos de formularios sin motivo
+  ni contenido. La aplicación no identifica cuentas ante PostHog. Las URLs de diagnóstico se limpian de
+  parámetros e identificadores de clientes. Los errores conservan el tipo y las ubicaciones en el código,
+  con mensajes genéricos. La captura en el navegador respeta «No rastrear».
+- Para ver el código original de los errores compilados, el build puede subir los mapas de origen a PostHog.
+  Configurá el secret de Actions `POSTHOG_API_KEY` con permiso de escritura en Error Tracking y la variable
+  `POSTHOG_PROJECT_ID`. `POSTHOG_API_HOST` es opcional y por defecto es `https://us.posthog.com`.
 
 ## Pendientes
 

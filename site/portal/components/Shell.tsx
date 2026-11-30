@@ -5,7 +5,6 @@ import type { Viewer } from "~/lib/auth";
 import { getLang } from "~/lib/lang";
 import { content } from "@/lib/content";
 import { pick } from "@/lib/i18n";
-import { PostHogIdentify } from "./PostHogIdentify";
 import { SIGN_OUT } from "@/lib/portal-path";
 import { SiteHeader } from "./SiteHeader";
 
@@ -17,7 +16,6 @@ export async function Shell({ viewer, children }: { viewer: Viewer; children: Re
   const { t, pages } = content(lang);
   return (
     <>
-      <PostHogIdentify userId={viewer.id} name={viewer.name} email={viewer.email} role={viewer.scopes.join(", ")} />
       <SiteHeader login={{ ...SIGN_OUT, label: tr(SIGN_OUT.label, "Sign out") }} lang={lang} />
       <main id="main" className="container portal">
         <div className="portal-bar">

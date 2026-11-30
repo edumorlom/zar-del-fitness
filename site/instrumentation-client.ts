@@ -1,4 +1,5 @@
 import { isPortalPath } from "@/lib/portal-path";
+import { sanitizePostHogEvent } from "@/lib/posthog-events";
 import { replayUrl } from "@/lib/replay-url";
 import posthog from "posthog-js";
 
@@ -6,19 +7,30 @@ const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 const isPortal = isPortalPath(window.location.pathname);
 
-if (token) {
+if (token && navigator.doNotTrack !== "1") {
   posthog.init(token, {
     api_host: host || "https://us.i.posthog.com",
     defaults: "2026-08-30",
-    capture_pageview: isPortal ? false : "history_change",
-    capture_pageleave: !isPortal,
-    autocapture: false,
+    capture_pageview: "history_change",
+    capture_pageleave: true,
+    autocapture: isPortal ? false : { dom_event_allowlist: ["click"], capture_value_css_selector_allowlist: [] },
+    mask_all_element_attributes: true,
+    mask_all_text: true,
+    capture_heatmaps: !isPortal,
+    capture_dead_clicks: !isPortal,
+    rageclick: !isPortal,
+    save_referrer: !isPortal,
+    save_campaign_params: !isPortal,
+    disable_surveys: isPortal,
+    disable_product_tours: isPortal,
+    disable_web_experiments: isPortal,
+    disable_conversations: true,
     respect_dnt: true,
     disable_capture_url_hashes: true,
     mask_personal_data_properties: true,
     custom_personal_data_properties: ["c", "t", "token", "redirect_url", "__clerk_ticket"],
     enable_recording_console_log: false,
-    capture_performance: false,
+    capture_performance: { web_vitals: true, web_vitals_attribution: false, network_timing: !isPortal },
     session_recording: {
       maskAllInputs: true,
       maskTextSelector: "*",
@@ -31,15 +43,18 @@ if (token) {
       recordHeaders: false,
       recordBody: false,
       maskCapturedNetworkRequestFn: (request) => {
-        if (request.method || request.entryType) return null;
+        if (isPortal && (request.method || request.entryType)) return null;
         const name = replayUrl(request.name, window.location.origin);
         return name ? { ...request, name } : null;
       },
     },
-    person_profiles: "identified_only",
-    capture_exceptions: Boolean(host) || !isPortal,
-    // Sin el host, el portal sólo envía los datos necesarios para la reproducción.
-    before_send: (event) => isPortal && !host && event.event !== "$snapshot" ? null : event,
+    person_profiles: "never",
+    capture_exceptions: true,
+    loaded: (sdk) => {
+      // Las sesiones anteriores guardaban como identificador el ID numérico del portal.
+      if (/^\d+$/.test(sdk.get_distinct_id())) sdk.reset(true);
+    },
+    before_send: (event) => sanitizePostHogEvent(event, window.location.href),
     debug: process.env.NODE_ENV === "development",
   });
 }

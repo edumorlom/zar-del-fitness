@@ -62,6 +62,10 @@ jobs:
         run: npm ci
 
       - name: Verificar y construir
+        env:
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         # Lint, las pruebas del portal y el build.
         run: npm run check
 

@@ -10,7 +10,7 @@ export default function GlobalError({
   error: Error & { digest?: string }
 }) {
   useEffect(() => {
-    posthog.captureException(error)
+    if (posthog.__loaded && !error.digest) posthog.captureException(error)
   }, [error])
 
   return (

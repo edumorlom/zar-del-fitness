@@ -1,3 +1,4 @@
+import { withPostHogConfig } from "@posthog/nextjs-config";
 import { PHOTO_MAX_MB } from "./portal/lib/photo-file";
 import { DIGUI_ORIGIN } from "./portal/lib/digui-config";
 import path from "node:path";
@@ -57,4 +58,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const posthogApiKey = process.env.POSTHOG_API_KEY;
+const posthogProjectId = process.env.POSTHOG_PROJECT_ID;
+
+export default posthogApiKey && posthogProjectId
+  ? withPostHogConfig(nextConfig, {
+      personalApiKey: posthogApiKey,
+      projectId: posthogProjectId,
+      host: process.env.POSTHOG_API_HOST || "https://us.posthog.com",
+      sourcemaps: { enabled: true, deleteAfterUpload: true, failOnError: true },
+    })
+  : nextConfig;
