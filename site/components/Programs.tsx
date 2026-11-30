@@ -1,10 +1,24 @@
 import { Icon } from "./Icon";
 import { ProgramArt } from "./ProgramArt";
+import { ProgramBenefits } from "./ProgramBenefits";
 import { Lines } from "./Lines";
 import { TiltCard } from "./TiltCard";
 import { content } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import styles from "./Programs.module.css";
+
+function BenefitsList({ features }: { features: string[] }) {
+  return (
+    <ul className={styles.list}>
+      {features.map((feature) => (
+        <li key={feature}>
+          <Icon name="check" />
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Programs({ lang }: { lang: Lang }) {
   const { t, programs } = content(lang);
@@ -42,14 +56,13 @@ export function Programs({ lang }: { lang: Lang }) {
                     {p.monthly && <small>{t.programas.porMes}</small>}
                   </p>
                   <p className={styles.desc}>{p.desc}</p>
-                  <ul className={styles.list}>
-                    {p.features.map((f) => (
-                      <li key={f}>
-                        <Icon name="check" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                  {p.featured ? (
+                    <ProgramBenefits label={t.programas.verBeneficios}>
+                      <BenefitsList features={p.features} />
+                    </ProgramBenefits>
+                  ) : (
+                    <BenefitsList features={p.features} />
+                  )}
                   <div className={styles.ctas}>
                     <a className={`btn ${p.featured ? "btn--gold" : "btn--outline"}`} href={p.cta.href} data-magnetic={p.featured || undefined}>
                       <span>{p.cta.label}</span>

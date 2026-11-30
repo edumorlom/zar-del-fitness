@@ -205,6 +205,10 @@
   color: var(--gold-light);
 }
 
+.benefitsToggle {
+  display: none;
+}
+
 .ctas {
   display: flex;
   align-items: center;
@@ -259,6 +263,52 @@
   .list li {
     font-size: 0.88rem;
   }
+  .featured .media {
+    aspect-ratio: 2.35 / 1;
+  }
+  .featured .body {
+    padding: 16px 16px 18px;
+  }
+  .featured .price {
+    flex-wrap: wrap;
+    font-size: clamp(2.25rem, 11cqi, 2.8rem);
+  }
+
+  .benefits {
+    margin: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .benefitsToggle {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    color: var(--gold-light);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: start;
+  }
+  .benefitsToggle svg {
+    width: 16px;
+    height: 16px;
+    transform: rotate(90deg);
+  }
+  .benefits[data-expanded="false"] .benefitsContent {
+    display: none;
+  }
+  .benefits[data-expanded="true"] .benefitsToggle svg {
+    transform: rotate(-90deg);
+  }
+  .benefits .list {
+    margin: 0 0 8px;
+    padding-top: 2px;
+    border-top: 0;
+  }
+
   .ctas > a {
     flex: 1;
     justify-content: center;

@@ -159,6 +159,7 @@
       "en": "Personal training in Buenos Aires or online: choose the format that works best for you. Every plan is individual and designed from your assessment."
     },
     "destacado": { "es": "Experiencia exclusiva", "en": "Exclusive experience" },
+    "verBeneficios": { "es": "Qué incluye", "en": "What’s included" },
     "inscribirme": { "es": "Inscribirme", "en": "Sign me up" },
     "quieroEmpezar": { "es": "Quiero empezar", "en": "I want to start" },
     "ilustraciones": {
@@ -525,6 +526,10 @@
         "en": "Clients can book check-ins for Fridays. An administrator can reschedule an appointment for any available day and time."
       },
       "incluye": { "es": "Incluye", "en": "Includes" },
+      "beneficiosMovil": {
+        "es": "En el celular, tocá «{boton}» para abrir la lista de beneficios.",
+        "en": "On mobile, tap “{boton}” to expand the list of benefits."
+      },
       "porMes": { "es": "por mes", "en": "per month" },
       "gimnasio": { "es": "El gimnasio", "en": "The gym" },
       "instagram": { "es": "Publicaciones y reels de Ronald en Instagram", "en": "Ronald’s Instagram posts and Reels" },

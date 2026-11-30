@@ -13,7 +13,8 @@ function programLines(lang: Lang, withTag = false) {
   return programs.map((p) => {
     const monthly = p.monthly ? ` ${t.seo.llms.porMes}` : "";
     const includes = p.features.length ? ` ${t.seo.llms.incluye}: ${p.features.join("; ")}.` : "";
-    return `- [${p.title}](${abs(`${pages.home}#programas`)})${withTag ? ` (${p.tag})` : ""}: ${p.displayPrice}${monthly}. ${p.desc}${includes}`;
+    const mobileBenefits = p.featured ? ` ${fill(t.seo.llms.beneficiosMovil, { boton: t.programas.verBeneficios })}` : "";
+    return `- [${p.title}](${abs(`${pages.home}#programas`)})${withTag ? ` (${p.tag})` : ""}: ${p.displayPrice}${monthly}. ${p.desc}${includes}${mobileBenefits}`;
   });
 }
 
