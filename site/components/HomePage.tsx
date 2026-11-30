@@ -7,12 +7,15 @@ import { Method } from "./Method";
 import { Results } from "./Results";
 import { Vip } from "./Vip";
 import { Visit } from "./Visit";
+import { InstagramFeed } from "./InstagramFeed";
 import { Press } from "./Press";
 import { Team } from "./Team";
 import { Faq } from "./Faq";
 import { FinalCta } from "./FinalCta";
 import { JsonLd } from "./JsonLd";
 import { content, videos } from "@/lib/content";
+import curated from "@db/instagram.json";
+import { instagramProfile, latestInstagramPosts } from "@/lib/instagram";
 import { routes } from "@/lib/public-routes";
 import { otherLang, type Lang } from "@/lib/i18n";
 import { faqLd, pageMetadata, webPageLd } from "@/lib/seo";
@@ -67,6 +70,9 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Results t={t.resultados} hashtag={c.hashtag} reviews={c.googleReviews} shots={c.transformations} />
         <Vip lang={lang} />
         <Visit lang={lang} />
+        {instagramProfile && (
+          <InstagramFeed profile={instagramProfile} text={t.actividadInstagram} lang={lang} initialPosts={latestInstagramPosts(curated)} />
+        )}
         <Press lang={lang} />
         <Team lang={lang} />
         <Faq t={t.preguntas} faqs={c.faqs} askHref={c.links.waDudas} />

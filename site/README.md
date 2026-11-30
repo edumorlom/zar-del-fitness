@@ -65,6 +65,29 @@ El sitio está en castellano en la raíz (`/`) y en inglés en `/en/`, con las m
 
 El sitio es una sola página (`/`, todas las secciones) más el blog y los podcasts.
 
+### Instagram
+
+El carrusel del inicio muestra hasta seis publicaciones y reels del perfil de `../db/gimnasio.json`.
+Para leerlo con Digui, configurá `INSTAGRAM_ACCOUNT_ID` con el ID de la cuenta profesional de **Digui**
+y `INSTAGRAM_ACCESS_TOKEN` con su token de Facebook para Business Discovery. El perfil de Zar debe ser
+profesional y público. El nombre de usuario objetivo sale del enlace a Instagram del gimnasio.
+[Business Discovery en Meta](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery)
+
+También se puede conectar la cuenta del gimnasio directamente. Dejá `INSTAGRAM_ACCOUNT_ID` sin configurar. Para conectar
+`@zardelfitness`, usá su cuenta profesional (Business o Creator). En el panel de la app de Meta, abrí
+**Instagram → API setup with Instagram business login**, agregá la cuenta y elegí **Generate token**.
+El permiso de lectura es `instagram_business_basic`. Guardá el token en `INSTAGRAM_ACCESS_TOKEN`,
+en las variables del servicio web de Railway o en `site/.env.local` para desarrollo. Aplicá el cambio en
+Railway o reiniciá el servidor local. El token del panel dura 60 días y hay que renovarlo antes de que venza.
+[Guía de Meta](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started)
+
+El servidor consulta Instagram al recibir visitas y conserva la última respuesta válida en la caché de
+Next.js durante la actualización horaria. Para usar una selección manual, cargá objetos en
+`../db/instagram.json` con el enlace original (`permalink`), la fecha y hora ISO (`timestamp`) y,
+opcionalmente, el texto (`caption`) y la portada (`image`, por ejemplo una ruta en `/img/`).
+Esa selección también sirve si falla la primera consulta a Meta. Mientras no haya publicaciones
+disponibles, la sección enlaza al perfil.
+
 El blog es `/blog/` y cada nota en `/año/mes/día/nota/` (`../db/blog/`), las mismas URLs que tenían en el sitio
 anterior en WordPress, para no perder lo que Google ya había indexado. Se sacó el 2026-10-13 y volvió el 2026-10-20.
 

@@ -281,6 +281,13 @@
     "ahora": { "es": "Ahora", "en": "Now" }
   },
 
+  "actividadInstagram": {
+    "titulo": { "es": "Lo último en", "en": "Latest on" },
+    "anterior": { "es": "Publicación anterior", "en": "Previous post" },
+    "siguiente": { "es": "Publicación siguiente", "en": "Next post" },
+    "publicacion": { "es": "Publicación", "en": "Post" }
+  },
+
   "horario": {
     "y": { "es": "y", "en": "and" },
     "desdeHasta": { "es": "{desde} a {hasta}", "en": "{desde} to {hasta}" },
@@ -537,6 +544,7 @@
       "incluye": { "es": "Incluye", "en": "Includes" },
       "porMes": { "es": "por mes", "en": "per month" },
       "gimnasio": { "es": "El gimnasio", "en": "The gym" },
+      "instagram": { "es": "Publicaciones y reels de Ronald en Instagram", "en": "Ronald’s Instagram posts and Reels" },
       "horario": {
         "es": "Horario: {dias}, {franjas} (hora de Buenos Aires). Clases de ~{duracion}; último ingreso {ultimoIngreso}.",
         "en": "Hours: {dias}, {franjas} (Buenos Aires time). ~{duracion} classes; last entry {ultimoIngreso}."

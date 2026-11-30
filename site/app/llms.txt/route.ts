@@ -21,6 +21,7 @@ function gymLines(lang: Lang) {
   const { t, contact, pages, schedule } = content(lang);
   return [
     `- [The VIP](${abs(`${pages.home}#gym`)}): ${contact.address}.`,
+    `- [${t.seo.llms.instagram}](${abs(`${pages.home}#instagram`)})`,
     `- ${fill(t.seo.llms.horario, {
       dias: schedule.daysLabel,
       franjas: schedule.slots.map((s) => s.label).join(` ${t.horario.y} `),
