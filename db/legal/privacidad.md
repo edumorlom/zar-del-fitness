@@ -1,6 +1,6 @@
 ---
 titulo: Política de privacidad
-descripcion: Qué datos guarda Zar del Fitness, para qué, quién los ve, dónde se guardan y cómo pedir una copia, corregirlos o borrarlos. Incluye los datos de salud, la huella y las reproducciones enmascaradas del sitio y del portal.
+descripcion: Qué datos guarda Zar del Fitness, para qué, quién los ve, dónde se guardan y cómo pedir una copia, corregirlos o borrarlos. Incluye los datos de salud, la huella y qué se ve en las reproducciones del sitio y del portal y cómo se ocultan los datos personales.
 actualizado: 2026-11-30
 ---
 
@@ -85,7 +85,7 @@ Las cookies son pequeños archivos que el sitio guarda en tu navegador.
 
 - **Necesarias:** las de Clerk, para mantener tu sesión del portal; las de Cloudflare, para proteger el sitio de ataques; la del idioma del portal; y la del chat, para que sepa quién sos si iniciaste sesión. Sin ellas el sitio no funciona bien.
 - **Estadísticas:** las de Google Analytics (`_ga` y `_ga_…`), para contar visitas y ver qué páginas se usan. Google Analytics no guarda tu dirección IP; sólo deduce una ubicación aproximada.
-- **Reproducciones de sesión.** Usamos PostHog para ver en qué pantallas del sitio o del portal hay problemas. Las reproducciones muestran clics, desplazamientos y cambios de página. El navegador oculta el texto y los campos de los formularios, y excluye fotos, videos y contenido incrustado. Podés desactivar esta medición con la opción «No rastrear» de tu navegador.
+- **Reproducciones de sesión.** Usamos PostHog para ver en qué pantallas del sitio o del portal hay problemas. Las reproducciones muestran clics, desplazamientos y cambios de página. En la reproducción se leen textos públicos, etiquetas de ingreso y navegación. El navegador oculta lo que escribís y el contenido personal del portal, y excluye fotos, videos y contenido incrustado. Podés desactivar esta medición con la opción «No rastrear» de tu navegador.
 - **No usamos cookies de publicidad** ni hacemos remarketing.
 
 Podés borrar o bloquear las cookies desde tu navegador, y desactivar Google Analytics con el [complemento de Google](https://tools.google.com/dlpage/gaoptout).

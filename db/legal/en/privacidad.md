@@ -1,6 +1,6 @@
 ---
 titulo: Privacy policy
-descripcion: What data Zar del Fitness keeps, why, who sees it, where it is stored and how to get a copy, correct it or delete it. Includes health data, fingerprints and masked session replays on the website and client portal.
+descripcion: What data Zar del Fitness keeps, why, who sees it, where it is stored and how to get a copy, correct it or delete it. Includes health data, fingerprints and what appears in website and portal replays and how personal data is hidden.
 actualizado: 2026-11-30
 ---
 
@@ -87,7 +87,7 @@ Cookies are small files the website stores in your browser.
 
 - **Necessary:** Clerk's, to keep you signed in to the portal; Cloudflare's, to protect the website from attacks; the portal language cookie; and the chat cookie, so it knows who you are if you're signed in. The website doesn't work properly without them.
 - **Statistics:** Google Analytics cookies (`_ga` and `_ga_…`), to count visits and see which pages are used. Google Analytics doesn't store your IP address; it only infers an approximate location.
-- **Session replays.** We use PostHog to find problems on the website and client portal. Replays show clicks, scrolling and page changes. Your browser masks text and form fields and excludes photos, videos and embedded content. You can turn off this measurement using your browser’s Do Not Track setting.
+- **Session replays.** We use PostHog to find problems on the website and client portal. Replays show clicks, scrolling and page changes. Replays show public page text, sign-in labels and navigation. Your browser hides what you type and personal content in the portal, and excludes photos, videos and embedded content. You can turn off this measurement using your browser’s Do Not Track setting.
 - **We don't use advertising cookies** or remarketing.
 
 You can delete or block cookies in your browser, and turn off Google Analytics with [Google's add-on](https://tools.google.com/dlpage/gaoptout).

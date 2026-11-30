@@ -41,7 +41,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: scrollTopScript }} />
       </head>
-      <body>
+      <body data-public-site>
         <SiteSession>
           <JsonLd data={siteGraph(lang)} />
           <IconSprite />

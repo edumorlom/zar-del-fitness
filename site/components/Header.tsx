@@ -89,6 +89,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
   return (
     <>
       <header
+        data-replay-public
         className={styles.header}
         data-scrolled={scrolled}
         data-hidden={hidden && !open}
@@ -148,7 +149,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
         </div>
       </header>
 
-      <div ref={menu} className={styles.menu} id="mobile-menu" data-lenis-prevent data-open={open} data-portal={portal ? true : undefined} aria-hidden={!open} inert={!open}>
+      <div ref={menu} className={styles.menu} id="mobile-menu" data-replay-public={portal ? undefined : true} data-lenis-prevent data-open={open} data-portal={portal ? true : undefined} aria-hidden={!open} inert={!open}>
         <div className={styles.menuSections}>
           {portal && (
             <section className={styles.portalSection} aria-labelledby="portal-menu-label">

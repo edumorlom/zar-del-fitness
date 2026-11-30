@@ -1,5 +1,6 @@
 import { isPortalPath } from "@/lib/portal-path";
 import { sanitizePostHogEvent } from "@/lib/posthog-events";
+import { maskReplayAttribute, maskReplayText } from "@/lib/replay-masking";
 import { replayUrl } from "@/lib/replay-url";
 import posthog from "posthog-js";
 
@@ -33,8 +34,11 @@ if (token && navigator.doNotTrack !== "1") {
     capture_performance: { web_vitals: true, web_vitals_attribution: false, network_timing: !isPortal },
     session_recording: {
       maskAllInputs: true,
+      maskInputFn: () => "",
       maskTextSelector: "*",
-      maskAllElementAttributes: true,
+      maskTextFn: maskReplayText,
+      maskAllElementAttributes: false,
+      maskAttributeFn: maskReplayAttribute,
       // Un archivo, una foto, un gráfico o un iframe puede revelar datos sin mostrar texto.
       blockSelector: 'img, picture, video, audio, canvas, svg, iframe, object, embed, script, select, input[type="file"], input[type="checkbox"], input[type="radio"]',
       captureCanvas: { recordCanvas: false },
