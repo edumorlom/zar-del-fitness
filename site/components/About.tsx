@@ -17,10 +17,10 @@ export function About({ lang }: { lang: Lang }) {
           <div className={styles.frame} aria-hidden="true" data-speed="0.08" />
           <figure className={styles.img} data-reveal-img>
             <Image
-              src="/img/ronald-seated.webp"
+              src="/img/ronald-vip.webp"
               alt={z.foto}
               width={841}
-              height={1024}
+              height={1051}
               sizes="(max-width: 900px) 90vw, 45vw"
               // Sin lazy: la sección viene justo después del hero y, con lazy, el celular recién la pedía al llegar (y
               // la animación de entrada mostraba el fondo negro). Sin fetchPriority="low": así el navegador la adelanta
