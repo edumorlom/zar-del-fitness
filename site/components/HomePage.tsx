@@ -5,7 +5,6 @@ import { About } from "./About";
 import { Programs } from "./Programs";
 import { Method } from "./Method";
 import { Results } from "./Results";
-import { Vip } from "./Vip";
 import { Visit } from "./Visit";
 import { InstagramFeed } from "./InstagramFeed";
 import { Team } from "./Team";
@@ -67,11 +66,10 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Programs lang={lang} />
         <Method t={t.metodo} />
         <Results t={t.resultados} hashtag={c.hashtag} reviews={c.googleReviews} shots={c.transformations} />
-        <Vip lang={lang} />
-        <Visit lang={lang} />
         {instagramProfile && (
           <InstagramFeed profile={instagramProfile} text={t.actividadInstagram} lang={lang} initialPosts={latestInstagramPosts(curated)} />
         )}
+        <Visit lang={lang} />
         <Team lang={lang} />
         <Faq t={t.preguntas} faqs={c.faqs} askHref={c.links.waDudas} />
         <FinalCta lang={lang} />

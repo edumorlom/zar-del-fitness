@@ -16,9 +16,7 @@ type Plan = {
   precios: { monto: number; moneda: string }[];
   periodo?: string;
   resumen: Txt;
-  descripcion?: Txt;
   destacados?: Txts;
-  incluye?: { titulo: Txt; texto?: Txt }[];
 };
 
 const plans = planes as Plan[];
@@ -73,18 +71,9 @@ export function programContent(lang: Lang) {
     };
   });
 
-  const premium = plan("premium");
-  const vipNote = premium.descripcion ? text(premium.descripcion, lang, where(premium, "descripcion")) : "";
-  const perks = (premium.incluye ?? []).map(({ titulo, texto }, i) => ({
-    title: text(titulo, lang, where(premium, `incluye[${i}].titulo`)),
-    text: texto ? text(texto, lang, where(premium, `incluye[${i}].texto`)) : "",
-  }));
-
   const online = programs.find((p) => p.id === "reto-online")!;
   return {
     programs,
-    vipNote,
-    perks,
     onlineOffer: { price: online.shortPrice, href: online.cta.href },
     heroChips: programs.map((p) => ({ label: p.homeLabel, value: p.shortPrice })),
   };

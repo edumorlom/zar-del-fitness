@@ -255,14 +255,6 @@
     "fotoDosAlumnos": { "es": "Dos transformaciones de alumnos: antes y después", "en": "Two clients' transformations: before and after" }
   },
 
-  "vip": {
-    "antetitulo": { "es": "Sistema Premium", "en": "Premium System" },
-    "titulo": {
-      "es": ["The VIP.", "*Un gym sólo para vos.*"],
-      "en": ["The VIP.", "*A gym just for you.*"]
-    }
-  },
-
   "visita": {
     "antetitulo": { "es": "Horarios y ubicación", "en": "Hours and location" },
     "acento": { "es": "a tu medida.", "en": "on your schedule." },

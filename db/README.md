@@ -39,11 +39,11 @@ El sitio está en castellano (`zardelfitness.com.ar/`) y en inglés (`zardelfitn
 | `precios` | Lista de `{ "monto": 450000, "moneda": "ARS" }`. Se muestra el primero. | Tarjeta e inicio. |
 | `periodo` | `"por mes"` en los planes mensuales. Sólo en castellano: no se muestra, marca el precio como mensual. | — |
 | `resumen` | Una o dos frases. | Tarjeta. |
-| `descripcion` | Opcional. Del Sistema Premium, es el texto de la sección The VIP. | The VIP. |
+| `descripcion` | Opcional. Descripción ampliada del plan. | Datos del Sistema Premium. |
 | `destacados` | Lista corta de lo que incluye. | Tarjeta. |
-| `incluye` | Opcional: la lista completa, de `{ "titulo": …, "texto": … }` (`texto` es opcional). | Del Sistema Premium, la sección The VIP. |
+| `incluye` | Opcional: la lista completa, de `{ "titulo": …, "texto": … }` (`texto` es opcional). | Datos del Sistema Premium. |
 
-Los campos que se ven en el sitio van en castellano y en inglés: `nombre`, `nombreEnInicio`, `etiqueta`, `resumen` y `destacados` de los cuatro planes que muestra, y del Sistema Premium también `descripcion` e `incluye`.
+Los campos que se ven en el sitio van en castellano y en inglés: `nombre`, `nombreEnInicio`, `etiqueta`, `resumen` y `destacados` de los cuatro planes que muestra. Los datos del Sistema Premium en `descripcion` e `incluye` también están en los dos idiomas.
 
 El sitio muestra los planes `reto-online`, `premium`, `general` y `reto-internacional`, en las tarjetas de Programas y, con su precio, en los destacados de arriba del inicio. Para mostrar uno nuevo, agregarlo en `site/lib/programs.ts` (con su ilustración y su botón).
 

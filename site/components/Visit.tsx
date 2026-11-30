@@ -9,7 +9,7 @@ export function Visit({ lang }: { lang: Lang }) {
   const { t, contact, links, schedule } = content(lang);
   const v = t.visita;
   return (
-    <section className={`section ${styles.visit}`}>
+    <section className={`section ${styles.visit}`} id="gym">
       <div className={`container ${styles.grid}`}>
         <div>
           <p className="eyebrow" data-reveal>

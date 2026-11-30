@@ -20,8 +20,7 @@ function programLines(lang: Lang, withTag = false) {
 function gymLines(lang: Lang) {
   const { t, contact, pages, schedule } = content(lang);
   return [
-    `- [The VIP](${abs(`${pages.home}#gym`)}): ${contact.address}.`,
-    `- [${t.seo.llms.instagram}](${abs(`${pages.home}#instagram`)})`,
+    `- [${t.menu.gym}: ${t.visita.antetitulo}](${abs(`${pages.home}#gym`)}): ${contact.address}.`,
     `- ${fill(t.seo.llms.horario, {
       dias: schedule.daysLabel,
       franjas: schedule.slots.map((s) => s.label).join(` ${t.horario.y} `),
@@ -86,6 +85,8 @@ export function GET() {
     "",
     ...programLines("es"),
     "",
+    `[${t.seo.llms.instagram}](${abs(`${pages.home}#instagram`)})`,
+    "",
     `## ${t.seo.llms.gimnasio}`,
     "",
     ...gymLines("es"),
@@ -129,6 +130,7 @@ export function GET() {
     "",
     ...programLines("en", true),
     "",
+    `- [${en.t.seo.llms.instagram}](${abs(`${en.pages.home}#instagram`)})`,
     ...gymLines("en"),
     `- [${en.t.menu.blog}](${abs(en.pages.blog)}): ${en.t.seo.llms.blog}`,
     `- [${en.t.menu.podcasts}](${abs(en.pages.podcasts)}): ${en.t.seo.llms.podcasts}`,
