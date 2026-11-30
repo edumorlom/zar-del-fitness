@@ -15,7 +15,7 @@ import { availableSlots, bookableDaysFrom } from "~/lib/turnos";
 import { getLang } from "~/lib/lang";
 import { locales, pick } from "@/lib/i18n";
 
-export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Pedir turno", "Request a check-in") });
+export const generateMetadata = async (): Promise<Metadata> => ({ title: pick(await getLang())("Pedir turno", "Book a check-in") });
 
 export default async function BookingPage({ searchParams }: { searchParams: Promise<{ dia?: string }> }) {
   const viewer = await requireViewer();
@@ -62,8 +62,8 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
             {open.status === "requested" && (
               <p className="muted">
                 {tr(
-                  "Al confirmarse, recibís la invitación de Google Calendar por correo.",
-                  "Once confirmed, you’ll get a Google Calendar invite by email."
+                  "Te va a llegar la invitación de Google Calendar a tu correo cuando esté confirmado.",
+                  "You'll get the Google Calendar invite by email once it's confirmed."
                 )}
               </p>
             )}
@@ -75,8 +75,8 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
               confirm={{
                 title: tr("¿Cancelar", "Cancel"),
                 accent: tr("el turno?", "this booking?"),
-                text: tr(`El ${inline(dateOf(open.starts_at))} a las ${timeOf(open.starts_at)} h. Podés pedir otro después.`, `${inline(dateOf(open.starts_at))} at ${timeOf(open.starts_at)}. You can request another later.`),
-                yes: tr("Cancelar turno", "Cancel booking"),
+                text: tr("Si después querés otro, lo pedís de nuevo.", "If you want another one later, just book again."),
+                yes: tr("Sí, cancelar", "Yes, cancel"),
                 no: tr("Volver", "Back"),
               }}
             >
@@ -106,11 +106,11 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
             <p className="eyebrow">
               <span className="dot" /> {tr("Tu próximo control", "Your next check-in")}
             </p>
-            <Title as="h1" plain={tr("Pedí tu", "Request a")} accent={tr("turno", "check-in")} className="h2" />
+            <Title as="h1" plain={tr("Pedí tu", "Book your")} accent={tr("turno", "check-in")} className="h2" />
             <p className="sub">
               {tr(
-                `Elegí un horario del viernes. Hay hasta ${MAX_DAILY_APPOINTMENTS} turnos por día. El Zar confirma tu solicitud y recibís la invitación por correo.`,
-                `Pick a Friday time. Up to ${MAX_DAILY_APPOINTMENTS} check-ins per day. Once the Zar confirms, you’ll get an email invite.`
+                `Los controles se agendan los viernes, con un máximo de ${MAX_DAILY_APPOINTMENTS} turnos por día. Elegí un horario; lo confirma el Zar y te llega la invitación a tu correo.`,
+                `Check-ins are booked on Fridays, with up to ${MAX_DAILY_APPOINTMENTS} per day. Pick a time; the Zar confirms it and you get the invite by email.`
               )}
             </p>
           </div>
@@ -127,11 +127,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
         <div className="card form" data-reveal>
           <h2 className="card-title">{day ? longDate(day, lang) : tr("Sin días disponibles", "No available days")}</h2>
           {groups.length === 0 ? (
-            <p className="muted">
-              {day
-                ? tr("Sin horarios para este viernes. Probá con otro.", "No times left. Choose another Friday.")
-                : tr("Volvé a consultar más adelante.", "Check back later.")}
-            </p>
+            <p className="muted">{tr("No quedan horarios libres este día: probá con otro.", "No free times left on this day: try another one.")}</p>
           ) : (
             groups.map((g) => (
               <div key={g.label} className="slots">
@@ -146,10 +142,10 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
                       event="booking_requested"
                       className="inline-form"
                       confirm={{
-                        title: tr("¿Pedir", "Request"),
+                        title: tr("¿Pedir", "Book"),
                         accent: tr("este turno?", "this time?"),
                         text: tr(`El ${inline(day)} a las ${timeOf(s.start)} h.`, `${inline(day)} at ${timeOf(s.start)}.`),
-                        yes: tr("Pedir turno", "Request booking"),
+                        yes: tr("Pedir turno", "Book"),
                         no: tr("Volver", "Back"),
                       }}
                     >

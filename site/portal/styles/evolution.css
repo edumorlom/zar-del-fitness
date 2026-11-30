@@ -37,7 +37,7 @@
   color: var(--white);
 }
 .evo__tab[aria-selected="true"] {
-  background: var(--gold-light);
+  background: var(--grad-gold-flat);
   color: var(--black);
 }
 .evo__plot {
@@ -60,14 +60,14 @@
 }
 .evo__line {
   fill: none;
-  stroke: var(--gold-bright);
+  stroke: #d6a61d;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
 }
 .evo__dot {
-  fill: var(--gold-bright);
+  fill: #d6a61d;
   stroke: var(--ink);
   stroke-width: 2;
   transition: r 0.2s var(--ease-out);
@@ -112,7 +112,7 @@
   border-radius: 2px;
 }
 .evo__tip-row.is-active .evo__key {
-  background: var(--gold-bright);
+  background: #d6a61d;
 }
 .evo__tip-row.is-active span:last-child {
   color: var(--silver);
@@ -150,16 +150,16 @@
 }
 .danger .label {
   margin-bottom: 4px;
-  color: var(--danger);
+  color: #ff8a7a;
 }
 .danger .form-foot {
   margin-top: 0;
 }
 .btn--danger {
-  border: 1px solid var(--danger);
-  color: var(--danger);
+  border: 1px solid #ff8a7a;
+  color: #ff8a7a;
 }
 .btn--danger:hover {
-  background: var(--danger);
+  background: #ff8a7a;
   color: var(--black);
 }

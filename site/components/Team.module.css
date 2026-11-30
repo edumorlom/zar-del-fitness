@@ -14,7 +14,7 @@
 }
 
 .coach {
-  border-radius: var(--radius);
+  border-radius: 26px;
   background: var(--ink);
   border: 1px solid var(--line);
   overflow: hidden;

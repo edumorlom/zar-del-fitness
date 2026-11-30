@@ -33,6 +33,7 @@
 }
 .status[data-open="true"] .statusDot {
   background: var(--gold-bright);
+  animation: var(--motion-pulse) 2s infinite;
 }
 .timeline {
   margin-top: 36px;
@@ -51,7 +52,7 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: var(--gold-light);
+  background: var(--grad-gold-flat);
   color: var(--black);
   overflow: hidden;
   transform-origin: left;
@@ -181,8 +182,10 @@
   margin: -64px 0 0 -27px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  background: var(--gold-light);
+  background: var(--grad-gold-flat);
   color: var(--black);
+  box-shadow: 0 10px 30px rgba(214, 166, 29, 0.5);
+  animation: bob 2.4s ease-in-out infinite;
   pointer-events: none;
 }
 .mapLink {
@@ -196,7 +199,11 @@
   height: 24px;
   transform: rotate(45deg);
 }
-
+@keyframes bob {
+  50% {
+    translate: 0 -8px;
+  }
+}
 
 @media (max-width: 900px) {
   .grid {

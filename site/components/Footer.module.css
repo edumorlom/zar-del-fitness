@@ -90,6 +90,24 @@
   font-size: 0.85rem;
 }
 
+.mega {
+  margin-top: 8px;
+  margin-bottom: -0.2em;
+  font-family: var(--font-display);
+  font-size: 15.2vw;
+  line-height: 0.85;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(152, 136, 88, 0.35);
+  background: linear-gradient(180deg, rgba(152, 136, 88, 0.18), transparent 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  /* Las letras gigantes sobresalen por arriba de su caja y tapaban "Volver arriba": que no reciban clics. */
+  pointer-events: none;
+}
+
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: 1fr 1fr;

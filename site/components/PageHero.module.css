@@ -7,6 +7,19 @@
   border-bottom: 1px solid var(--line);
 }
 
+.glow {
+  position: absolute;
+  z-index: -1;
+  right: -15%;
+  top: -10%;
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(circle, rgba(152, 136, 88, 0.26) 0%, rgba(167, 137, 47, 0.07) 35%, transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+}
 
 .grid {
   display: grid;

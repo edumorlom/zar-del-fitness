@@ -105,8 +105,8 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
           title={tr("Todavía no hay fotos", "No photos yet")}
           text={
             you
-              ? tr("Acá vas a comparar tu primera foto con la más reciente.", "Compare your first check-in photo with your latest here.")
-              : "Subí una foto por control con la misma pose para comparar la primera y la última."
+              ? tr("Tu coach las saca en los controles: acá vas a ver la primera al lado de la última.", "Your coach takes them at your check-ins: here you'll see the first one next to the latest.")
+              : "Subí la del día del control, siempre con la misma pose: acá se ve la primera al lado de la última."
           }
         />
       ) : (
@@ -126,7 +126,7 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
           </ul>
           {photos.length > 2 && (
             <p className="muted photos__count">
-              {tr(`${photos.length} fotos · ves la primera y la última`, `${photos.length} photos · first and latest shown`)}
+              {tr(`${photos.length} fotos guardadas · se muestran la primera y la última`, `${photos.length} photos saved · showing the first and the latest`)}
             </p>
           )}
         </>

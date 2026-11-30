@@ -74,6 +74,9 @@ export function Results({ t, hashtag, reviews, shots }: {
     <section className={`section ${styles.results}`} id="resultados">
       <div className="container section-head section-head--row">
         <div>
+          <p className="eyebrow" data-reveal>
+            <span className="num">04</span> {hashtag.text}
+          </p>
           <h2 className="h2" data-lines>
             <Lines lines={t.titulo} />
           </h2>

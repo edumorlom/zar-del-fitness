@@ -58,6 +58,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           trailer={videos.trailer}
           featuredPress={c.featuredPress}
           chips={c.heroChips}
+          cursorVideo={t.general.cursorVideo}
         />
         <Marquee label={t.cinta.descripcion} top={t.cinta.arriba} bottom={t.cinta.abajo} />
         <About lang={lang} />

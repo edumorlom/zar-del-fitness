@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap, ScrollTrigger, useGSAP, reducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, finePointer, reducedMotion } from "@/lib/gsap";
 
 /**
  * Controlador global de animaciones al hacer scroll. Las secciones son Server Components
@@ -15,6 +15,7 @@ import { gsap, ScrollTrigger, useGSAP, reducedMotion } from "@/lib/gsap";
  *  data-speed="0.2"      parallax (positivo sube más rápido, negativo más lento)
  *  data-words            párrafo cuyas palabras (span) se iluminan con el scroll
  *  data-count="2000"     contador animado (data-from, data-format="thousands" | "decimal")
+ *  data-magnetic         botón magnético (sólo puntero fino)
  *
  * Las de CSS eran tweens de GSAP con un ScrollTrigger cada uno (unos 70): al hidratar, GSAP leía el estilo y la
  * posición de cada elemento entre escritura y escritura, y el navegador recalculaba el layout cada vez. Con la CPU
@@ -60,6 +61,7 @@ function cssReveals() {
     el.dataset.anim = "in";
     requestAnimationFrame(() => {
       if (!active) return;
+      // El brillo dorado se repite siempre. Sólo esperamos las animaciones de entrada.
       const entrances = el.getAnimations({ subtree: true }).filter((animation) =>
         animation instanceof CSSAnimation && animation.animationName.startsWith("reveal")
       );
@@ -193,6 +195,31 @@ export function Reveals() {
       counters.observe(el);
     });
     cleanups.push(() => counters.disconnect());
+
+    // Botones magnéticos. Los quickTo se crean con el primer movimiento: crearlos lee el transform de cada botón.
+    if (finePointer()) {
+      q("[data-magnetic]").forEach((el) => {
+        let xTo: gsap.QuickToFunc | undefined;
+        let yTo: gsap.QuickToFunc | undefined;
+        const move = (e: PointerEvent) => {
+          xTo ??= gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" });
+          yTo ??= gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" });
+          const r = el.getBoundingClientRect();
+          xTo((e.clientX - (r.left + r.width / 2)) * 0.3);
+          yTo((e.clientY - (r.top + r.height / 2)) * 0.4);
+        };
+        const leave = () => {
+          xTo?.(0);
+          yTo?.(0);
+        };
+        el.addEventListener("pointermove", move);
+        el.addEventListener("pointerleave", leave);
+        cleanups.push(() => {
+          el.removeEventListener("pointermove", move);
+          el.removeEventListener("pointerleave", leave);
+        });
+      });
+    }
 
     // Orden correcto con secciones fijadas (pin, en Method) y recalcular cuando cargan las fuentes. Sin
     // ScrollTrigger.refresh() acá: ScrollTrigger recalcula solo en el cuadro siguiente y al cargar la página (evento

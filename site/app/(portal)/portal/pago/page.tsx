@@ -46,7 +46,7 @@ export default async function PaymentReturnPage({ searchParams }: { searchParams
           text: r.passAfter
             ? tr(`Tu pase vence el ${longDate(r.passAfter).toLowerCase()}.`, `Your pass now expires on ${longDate(r.passAfter, "en")}.`)
             : tr("Tu pase ya está extendido.", "Your pass has been extended."),
-          note: tr("Mercado Pago te envía el recibo por correo.", "Mercado Pago emails you the receipt."),
+          note: tr("Mercado Pago te manda el comprobante a tu correo.", "Mercado Pago emails you the receipt."),
         }
       : r?.state === "pending" || r?.state === "review"
         ? {
@@ -54,7 +54,7 @@ export default async function PaymentReturnPage({ searchParams }: { searchParams
             title: [tr("Tu pago está", "Your payment is"), tr("en proceso", "in process")],
             text:
               r.state === "pending"
-                ? tr("Tu pase se extiende automáticamente cuando Mercado Pago aprueba el pago.", "Your pass extends automatically when Mercado Pago approves payment.")
+                ? tr("Cuando Mercado Pago lo apruebe, tu pase se extiende solo: no hace falta que hagas nada.", "Once Mercado Pago approves it, your pass is extended automatically: you don't need to do anything.")
                 : tr("Lo está revisando el equipo: te avisamos apenas esté.", "The team is reviewing it: we'll let you know as soon as it's done."),
             note: null,
           }
@@ -63,15 +63,15 @@ export default async function PaymentReturnPage({ searchParams }: { searchParams
               chip: ["chip chip--due", tr("Confirmando", "Confirming")],
               title: [tr("Estamos confirmando", "We're confirming"), tr("tu pago", "your payment")],
               text: tr(
-                "Esperamos la respuesta de Mercado Pago. Si se aprobó, tu pase se extiende en unos minutos.",
-                "We’re waiting for Mercado Pago. If approved, your pass extends within minutes."
+                "Mercado Pago todavía no nos respondió. Si el pago se aprobó, tu pase se extiende solo en unos minutos.",
+                "Mercado Pago hasn't answered yet. If the payment went through, your pass is extended automatically in a few minutes."
               ),
               note: null,
             }
           : {
               chip: ["chip chip--warn", tr("No se completó", "Not completed")],
               title: [tr("El pago no", "The payment wasn't"), tr("se completó", "completed")],
-              text: tr("No hubo cobro. Reintentá con el mismo medio u otro, o pagá en el gimnasio.", "You weren’t charged. Retry with the same or another method, or pay at the gym."),
+              text: tr("No se te cobró nada. Podés probar de nuevo, con otro medio si querés, o pagar en el gimnasio.", "You weren't charged. You can try again, with another method if you like, or pay at the gym."),
               note: null,
             };
 

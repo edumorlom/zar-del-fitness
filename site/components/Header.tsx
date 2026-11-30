@@ -96,6 +96,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
         data-portal={portal ? true : undefined}
       >
         <a className={styles.announce} href={announce.href}>
+          <Icon name="spark" />
           <span>
             {announce.text} <strong>{announce.price}</strong>
           </span>
@@ -112,7 +113,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
           <nav className={styles.nav} aria-label={labels.nav}>
             {nav.map((item) => (
               <a key={item.href} href={item.href}>
-                <span>{item.label}</span>
+                <span data-text={item.label}>{item.label}</span>
               </a>
             ))}
           </nav>
@@ -128,7 +129,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
             {language.lang.toUpperCase()}
           </a>
 
-          <a className={`btn btn--ghost btn--sm ${styles.login}`} href={login.href}>
+          <a className={`btn btn--gold btn--sm ${styles.login}`} href={login.href} data-magnetic>
             <span>{loginLabel}</span>
           </a>
 
@@ -169,6 +170,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
             <nav className={styles.menuNav} aria-label={labels.navMobile}>
               {nav.map((item, i) => (
                 <a key={item.href} href={item.href} onClick={closeMenu} style={{ "--i": i } as React.CSSProperties}>
+                  {!portal && <small>0{i + 1}</small>}
                   {item.label}
                 </a>
               ))}

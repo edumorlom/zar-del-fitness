@@ -35,7 +35,11 @@
 .dayNum {
   font-family: var(--font-display);
   font-size: clamp(5rem, 10vw, 9rem);
-  color: var(--gold-light);
+  background: var(--grad-gold);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-variant-numeric: tabular-nums;
   min-width: 2ch;
   text-align: right;
@@ -58,7 +62,7 @@
   width: clamp(300px, 28vw, 400px);
   min-height: clamp(320px, 46vh, 440px);
   padding: 30px;
-  border-radius: var(--radius);
+  border-radius: 26px;
   background: var(--ink);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -92,7 +96,7 @@
 }
 
 .final {
-  background: var(--gold-light);
+  background: var(--grad-gold-flat);
   border-color: transparent;
   color: var(--black);
 }
@@ -135,7 +139,7 @@
 }
 .bar {
   display: block;
-  background: var(--gold-light);
+  background: var(--grad-gold-flat);
   transform-origin: left;
   transform: scaleX(0);
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveals } from "@/components/motion/Reveals";
 import { homeOf } from "~/lib/access";
 import type { Viewer } from "~/lib/auth";
 import { getLang } from "~/lib/lang";
@@ -37,6 +38,8 @@ export async function Shell({ viewer, children }: { viewer: Viewer; children: Re
           <a href={pages.terminos}>{t.legal.terminos}</a>
         </nav>
       </main>
+      {/* Último: conecta las animaciones data-* una vez montado todo el contenido */}
+      <Reveals />
     </>
   );
 }

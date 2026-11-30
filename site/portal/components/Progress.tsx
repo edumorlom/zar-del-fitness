@@ -27,10 +27,10 @@ function win(checkins: Checkin[], lang: Lang) {
   const lostFat = fatDrop >= 0.5;
   const gainedLean = leanGain >= 0.5;
   if (lostFat && gainedLean) return {
-    title: tr("Recomposición corporal", "Body recomposition"),
+    title: tr("¡Recomposición corporal!", "Body recomposition!"),
     text: tr(
-      <>Desde el primer control, bajaste <b>{n(fatDrop)} puntos</b> de grasa y ganaste <b>{n(leanGain)} kg</b> de masa magra.</>,
-      <>Since your first check-in, body fat fell <b>{n(fatDrop)} points</b> and lean mass rose <b>{n(leanGain)} kg</b>.</>
+      <>Desde que empezaste bajaste <b>{n(fatDrop)} puntos</b> de grasa y sumaste <b>{n(leanGain)} kg</b> de masa magra. Así se hace.</>,
+      <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat and gained <b>{n(leanGain)} kg</b> of lean mass. That&apos;s how it&apos;s done.</>
     ),
   };
   if (lostFat) return {
@@ -38,7 +38,7 @@ function win(checkins: Checkin[], lang: Lang) {
     text: tr(<>Desde que empezaste bajaste <b>{n(fatDrop)} puntos</b> de grasa.</>, <>Since you started, you&apos;ve lost <b>{n(fatDrop)} points</b> of body fat.</>),
   };
   if (gainedLean) return {
-    title: tr("Más masa magra", "Lean mass gain"),
+    title: tr("¡Sumando músculo!", "Building muscle!"),
     text: tr(<>Desde que empezaste sumaste <b>{n(leanGain)} kg</b> de masa magra.</>, <>Since you started, you&apos;ve gained <b>{n(leanGain)} kg</b> of lean mass.</>),
   };
   return null;
@@ -46,7 +46,7 @@ function win(checkins: Checkin[], lang: Lang) {
 
 function nextControl(at: Date | null, lang: Lang) {
   const tr = pick(lang);
-  if (!at) return { fact: tr("A coordinar", "To be scheduled"), note: tr("Coordiná con tu coach.", "Ask your coach."), warn: false };
+  if (!at) return { fact: tr("A coordinar", "To be scheduled"), note: tr("Lo arreglás con tu coach.", "Set it up with your coach."), warn: false };
   const n = daysUntil(dateOf(at));
   const d = (k: number) => days(k, lang);
   const note =
@@ -85,7 +85,7 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
         <div className="meta intro">
           {client.plan && <span className="pill">★ {client.plan}</span>}
           <span>
-            {tr("Entrenás desde", "Training since")} {monthYear(client.client_since, lang)}
+            {tr("Entrenando con nosotros desde", "Training with us since")} {monthYear(client.client_since, lang)}
           </span>
         </div>
 
@@ -104,7 +104,7 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
         <dl className="facts intro">
           <div>
             <dt className="label">{tr("Tu objetivo", "Your goal")}</dt>
-            <dd className="fact">{client.goal ?? tr("Definilo con tu coach", "Set it with your coach")}</dd>
+            <dd className="fact">{client.goal ?? tr("Lo definís con tu coach", "You'll set it with your coach")}</dd>
           </div>
           <div>
             <dt className="label">{tr("Tu próximo control", "Your next check-in")}</dt>
@@ -112,7 +112,7 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
             <dd className={control.warn ? "note note--warn" : "note"}>{control.note}</dd>
             <dd>
               <Link className="link-arrow" href="/portal/turno">
-                {appointment ? tr("Ver tu turno", "See your booking") : tr("Pedí tu turno", "Request a check-in")}
+                {appointment ? tr("Ver tu turno", "See your booking") : tr("Pedí tu turno", "Book your check-in")}
               </Link>
             </dd>
           </div>
@@ -126,8 +126,8 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
                   {pay.processing && (
                     <p className="note">
                       {tr(
-                        "Mercado Pago está procesando tu pago. Tu pase se extiende al aprobarse.",
-                        "Mercado Pago is processing your payment. Your pass extends automatically on approval."
+                        "Tenés un pago con Mercado Pago en proceso: cuando se apruebe, el pase se extiende solo.",
+                        "You have a Mercado Pago payment in process: once it's approved, your pass is extended automatically."
                       )}
                     </p>
                   )}
@@ -139,8 +139,8 @@ export function Hero({ client, checkins, appointment, pay, lang }: { client: Cli
                   <Form action={payWithMercadoPago} submit={tr(`Pagar ${pay.amount}`, `Pay ${pay.amount}`)} button="btn btn--gold btn--sm" event="payment_checkout_started" className="inline-form" />
                   <p className="note">
                     {pay.early
-                      ? tr("Si pagás antes, sumás un mes desde el vencimiento.", "Pay early to add a month from your current expiry date.")
-                      : tr("Sumás un mes al aprobarse el pago.", "Approval extends your pass by one month.")}
+                      ? tr("Si pagás antes, el mes se suma a tu vencimiento: no perdés días.", "Paying early adds the month to your current expiry: you don't lose any days.")
+                      : tr("Se extiende un mes apenas se aprueba.", "It's extended one month as soon as it's approved.")}
                   </p>
                 </dd>
               )}
@@ -213,13 +213,16 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
       <section>
         <div className="block__head">
           <div>
+            <p className="eyebrow">
+              <span className="num">01</span> {tr("Resultados", "Results")}
+            </p>
             <Title plain={tr("Tus", "Your")} accent={tr("controles", "check-ins")} />
           </div>
         </div>
         <Empty
           reveal
           title={tr("Todavía no hay controles", "No check-ins yet")}
-          text={tr("Tu coach carga los resultados después de cada medición.", "Your coach adds results after each measurement.")}
+          text={tr("Tu coach los carga después de cada medición: acá vas a ver cómo cambia tu cuerpo.", "Your coach adds them after each measurement: this is where you'll see how your body changes.")}
         />
       </section>
     );
@@ -230,9 +233,12 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
       <section>
         <div className="block__head">
           <div>
+            <p className="eyebrow">
+              <span className="num">01</span> {tr("Resultados", "Results")}
+            </p>
             <Title plain={tr("Tu último", "Your latest")} accent={tr("control", "check-in")} />
             <p className="sub">
-              {longDate(last.date, lang)} {prev ? tr("· cambio desde el anterior", "· change since last check-in") : tr("· el primero", "· your first")}
+              {longDate(last.date, lang)} {prev ? tr("· comparado con el anterior", "· compared with the previous one") : tr("· el primero", "· your first")}
             </p>
           </div>
           <a className="btn btn--outline btn--sm" href="#controles">
@@ -251,7 +257,9 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
               <div className="card stat" key={s.key}>
                 <p className="label">{tr(s.label, s.en)}</p>
                 <p className="stat__val">
-                  <span>{n(value)}</span>
+                  <span data-count={value.toFixed(1)} data-format="decimal">
+                    {n(value)}
+                  </span>
                   <small>{s.unit}</small>
                 </p>
                 <p className={good ? "delta delta--good" : "delta"}>
@@ -298,6 +306,9 @@ export function Results({ checkins, lang }: { checkins: Checkin[]; lang: Lang })
       <section id="controles">
         <div className="block__head">
           <div>
+            <p className="eyebrow">
+              <span className="num">02</span> {tr("Historial", "History")}
+            </p>
             <Title plain={tr("Todos tus", "All your")} accent={tr("controles", "check-ins")} />
           </div>
           <a className="btn btn--outline btn--sm" href="/portal/mi-progreso/evaluaciones">

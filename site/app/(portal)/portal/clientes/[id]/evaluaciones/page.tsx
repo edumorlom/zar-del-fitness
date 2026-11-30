@@ -22,7 +22,7 @@ export default async function EvaluationsPage({ params }: { params: Promise<{ id
       <Link className="back" href={`/portal/clientes/${client.id}`}>
         ← {client.name}
       </Link>
-      <PageHead title="Detalle de" accent="evaluaciones" sub={`${client.name} · medidas y cambios desde el control anterior`} />
+      <PageHead title="Detalle de" accent="evaluaciones" sub={`${client.name} · todos los parámetros, con la variación contra la evaluación anterior`} />
       <EvaluationsTable checkins={checkins} />
     </AdminShell>
   );

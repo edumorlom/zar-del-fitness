@@ -11,7 +11,9 @@ export function Team({ lang }: { lang: Lang }) {
     <section className={`section ${styles.team}`}>
       <div className={`container ${styles.grid}`}>
         <header className={styles.head}>
-
+          <p className="eyebrow" data-reveal>
+            {t.equipo.antetitulo}
+          </p>
           <h2 className="h2 h2--sm" data-lines>
             <Lines lines={t.equipo.titulo} />
           </h2>

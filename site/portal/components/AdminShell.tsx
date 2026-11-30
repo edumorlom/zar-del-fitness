@@ -1,3 +1,4 @@
+import { Reveals } from "@/components/motion/Reveals";
 import { canHandlePayments, isTeam, SCOPE_LABEL } from "~/lib/access";
 import type { Viewer } from "~/lib/auth";
 import { PostHogIdentify } from "./PostHogIdentify";
@@ -48,6 +49,8 @@ export function AdminShell({ viewer, children }: { viewer: Viewer; children: Rea
         <main id="main" className="admin__main">
           {children}
         </main>
+        {/* Último: conecta las animaciones data-* una vez montado todo el contenido */}
+        <Reveals />
       </div>
     </>
   );

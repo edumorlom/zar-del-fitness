@@ -42,6 +42,7 @@ export default async function MyProgressPage() {
           early: passStatus(client.pass_expires, todayISO()) === "al-dia",
         }
       : null;
+  const next = (checkins.length ? 3 : 2) + (diet ? 1 : 0);
   return (
     <Shell viewer={viewer}>
       <Hero client={client} checkins={checkins} appointment={appointment} pay={pay} lang={lang} />
@@ -51,10 +52,10 @@ export default async function MyProgressPage() {
           <div className="block__head">
             <div>
               <p className="eyebrow">
-                {tr("Alimentación", "Nutrition")}
+                <span className="num">03</span> {tr("Alimentación", "Nutrition")}
               </p>
               <Title plain={tr("Tu plan de", "Your nutrition")} accent={tr("alimentación", "plan")} />
-              <p className="sub">{tr("Tu coach lo arma en cada control.", "Your coach prepares it at each check-in.")}</p>
+              <p className="sub">{tr("Lo arma tu coach en cada evaluación.", "Your coach puts it together at each evaluation.")}</p>
             </div>
           </div>
           <DietCard diet={diet} lang={lang} />
@@ -64,13 +65,13 @@ export default async function MyProgressPage() {
         <div className="block__head">
           <div>
             <p className="eyebrow">
-              {tr("Fotos", "Photos")}
+              <span className="num">{String(next).padStart(2, "0")}</span> {tr("Fotos", "Photos")}
             </p>
             <Title plain={tr("Tu progreso", "Your progress")} accent={tr("en fotos", "in photos")} />
             <p className="sub">
               {tr(
-                "Tu coach sube las fotos. Solo las ven vos, tu coach y el admin.",
-                "Your coach uploads check-in photos. Only you, your coach and the admin can see them."
+                "Las sube tu coach en los controles. Las ven sólo vos, tu coach y el admin.",
+                "Your coach uploads them at your check-ins. Only you, your coach and the admin can see them."
               )}
             </p>
           </div>

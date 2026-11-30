@@ -17,9 +17,9 @@ export function About({ lang }: { lang: Lang }) {
           <div className={styles.frame} aria-hidden="true" data-speed="0.08" />
           <figure className={styles.img} data-reveal-img>
             <Image
-              src="/img/ronald-white.webp"
+              src="/img/ronald-seated.webp"
               alt={z.foto}
-              width={749}
+              width={841}
               height={1024}
               sizes="(max-width: 900px) 90vw, 45vw"
               // Sin lazy: la sección viene justo después del hero y, con lazy, el celular recién la pedía al llegar (y
@@ -43,7 +43,9 @@ export function About({ lang }: { lang: Lang }) {
         </div>
 
         <div className={styles.copy}>
-
+          <p className="eyebrow" data-reveal>
+            <span className="num">01</span> {z.antetitulo}
+          </p>
           <h2 className="h2" data-lines>
             <Lines lines={z.titulo} />
           </h2>
@@ -63,7 +65,7 @@ export function About({ lang }: { lang: Lang }) {
             ))}
           </ul>
           <div data-reveal>
-            <VideoButton videoId={videos.historia} className="link-arrow">
+            <VideoButton videoId={videos.historia} cursor={t.general.cursorVideo} className="link-arrow">
               <span className="btn__play" style={{ marginLeft: 0 }}>
                 <Icon name="play" className="" />
               </span>

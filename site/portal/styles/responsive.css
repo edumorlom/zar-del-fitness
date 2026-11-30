@@ -109,6 +109,10 @@
   .danger {
     padding: 18px;
   }
+  .win {
+    padding: 18px;
+    gap: 14px;
+  }
   .coach__body {
     padding: 0 18px 22px;
   }

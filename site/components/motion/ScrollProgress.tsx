@@ -24,7 +24,7 @@ export function ScrollProgress() {
         style={{
           display: "block",
           height: "100%",
-          background: "var(--gold-light)",
+          background: "var(--grad-gold-flat)",
           transform: "scaleX(0)",
           transformOrigin: "left",
         }}

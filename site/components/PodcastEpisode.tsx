@@ -81,7 +81,7 @@ export function PodcastEpisode({ lang, id }: { lang: Lang; id: string }) {
             </h2>
             <CardGrid>
               {more.map((e) => (
-                <EpisodeCard key={e.id} episode={e} heading="h3" />
+                <EpisodeCard key={e.id} episode={e} cursor={t.general.cursorVideo} heading="h3" />
               ))}
             </CardGrid>
           </div>
