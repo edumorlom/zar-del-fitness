@@ -1,7 +1,7 @@
 ---
 titulo: Política de privacidad
-descripcion: Qué datos guarda Zar del Fitness, para qué, quién los ve, dónde se guardan y cómo pedir una copia, corregirlos o borrarlos. Incluye los datos de salud y la huella.
-actualizado: 2026-11-17
+descripcion: Qué datos guarda Zar del Fitness, para qué, quién los ve, dónde se guardan y cómo pedir una copia, corregirlos o borrarlos. Incluye los datos de salud, la huella y las reproducciones enmascaradas del sitio y del portal.
+actualizado: 2026-11-30
 ---
 
 > **En pocas palabras.** Guardamos tus datos para entrenarte y seguir tu progreso. Tus datos de salud los usamos sólo con tu permiso expreso, y los ven sólo tu coach y quien dirige el gimnasio. No vendemos tus datos ni los usamos para publicidad de terceros. Tus fotos se publican sólo si lo autorizás aparte, y podés retirar ese permiso cuando quieras. Podés pedir una copia de tus datos, corregirlos o borrarlos gratis, por WhatsApp, en el gimnasio o desde *Mis datos* en el portal.
@@ -29,7 +29,7 @@ Esta política cumple la Ley 25.326 de Protección de los Datos Personales y su 
 | Cuenta del portal | El identificador de tu cuenta para iniciar sesión (con Google o con un código por correo). No guardamos contraseñas | Clerk, nuestro proveedor de inicio de sesión |
 | Conversaciones | Lo que nos escribís por WhatsApp o en el chat del sitio | Vos |
 | Permisos y pedidos | Qué aceptaste y cuándo, y tus pedidos de baja o de acceso a tus datos | Vos |
-| Uso del sitio | Páginas que visitás, dispositivo, ubicación aproximada | Google Analytics, con cookies |
+| Uso del sitio | Páginas que visitás, dispositivo, ubicación aproximada | Google Analytics y PostHog, con cookies |
 
 **Qué es obligatorio.** Para entrenarte necesitamos tus datos de identificación y contacto, la declaración de aptitud física y los datos de tus evaluaciones: sin ellos no podemos prestarte el servicio. Son opcionales la huella, la publicación de tus fotos y las promociones: si no los das, entrenás igual.
 
@@ -68,6 +68,7 @@ Para que el sitio, el portal y los pagos funcionen, usamos estos proveedores. Ca
 | Cloudflare | Seguridad y velocidad del sitio | Red global |
 | Clerk | El inicio de sesión del portal | Estados Unidos |
 | Google | Estadísticas del sitio (Google Analytics), el inicio de sesión con Google si lo elegís y la agenda de turnos del equipo (Google Calendar) | Estados Unidos y otros países |
+| PostHog | Diagnóstico del sitio y del portal mediante eventos y reproducciones de sesión enmascaradas | Estados Unidos |
 | Resend | El envío de los correos | Estados Unidos |
 | Mercado Pago | Los pagos online. Mercado Pago es responsable de los datos que le das para pagar, según su propia política | Argentina |
 | Digui | El chat del sitio, que es un asistente de inteligencia artificial, no una persona (si querés hablar con alguien del equipo, escribinos por WhatsApp). Si iniciaste sesión, ve tu nombre, tus turnos, tus evaluaciones, tu plan de alimentación y tus pagos, para responderte. No ve tus datos de salud ni tu DNI | Sus servidores y los modelos de inteligencia artificial que usa pueden estar fuera de Argentina |
@@ -84,6 +85,7 @@ Las cookies son pequeños archivos que el sitio guarda en tu navegador.
 
 - **Necesarias:** las de Clerk, para mantener tu sesión del portal; las de Cloudflare, para proteger el sitio de ataques; la del idioma del portal; y la del chat, para que sepa quién sos si iniciaste sesión. Sin ellas el sitio no funciona bien.
 - **Estadísticas:** las de Google Analytics (`_ga` y `_ga_…`), para contar visitas y ver qué páginas se usan. Google Analytics no guarda tu dirección IP; sólo deduce una ubicación aproximada.
+- **Reproducciones de sesión.** Usamos PostHog para ver en qué pantallas del sitio o del portal hay problemas. Las reproducciones muestran clics, desplazamientos y cambios de página. El navegador oculta el texto y los campos de los formularios, y excluye fotos, videos y contenido incrustado. Podés desactivar esta medición con la opción «No rastrear» de tu navegador.
 - **No usamos cookies de publicidad** ni hacemos remarketing.
 
 Podés borrar o bloquear las cookies desde tu navegador, y desactivar Google Analytics con el [complemento de Google](https://tools.google.com/dlpage/gaoptout).

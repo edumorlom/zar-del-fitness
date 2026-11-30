@@ -1,7 +1,7 @@
 ---
 titulo: Privacy policy
-descripcion: What data Zar del Fitness keeps, why, who sees it, where it is stored and how to get a copy, correct it or delete it. Includes health data and fingerprints.
-actualizado: 2026-11-17
+descripcion: What data Zar del Fitness keeps, why, who sees it, where it is stored and how to get a copy, correct it or delete it. Includes health data, fingerprints and masked session replays on the website and client portal.
+actualizado: 2026-11-30
 ---
 
 > **In short.** We keep your data to train you and track your progress. We use your health data only with your express consent, and only your coach and the person who runs the gym see it. We don't sell your data or use it for third-party advertising. Your photos are published only if you authorize it separately, and you can withdraw that permission at any time. You can get a copy of your data, correct it or delete it for free, on WhatsApp, at the gym or from *My data* in the portal.
@@ -31,7 +31,7 @@ This policy follows Argentine Law 25,326 on Personal Data Protection and its Dec
 | Portal account | The ID of your sign-in account (with Google or an emailed code). We don't store passwords | Clerk, our sign-in provider |
 | Conversations | What you write to us on WhatsApp or in the website chat | You |
 | Choices and requests | What you agreed to and when, and your cancellation or data access requests | You |
-| Website use | Pages you visit, device, approximate location | Google Analytics, with cookies |
+| Website use | Pages you visit, device, approximate location | Google Analytics and PostHog, with cookies |
 
 **What's required.** To train you we need your identity and contact details, the fitness declaration and your evaluation data: without them we can't provide the service. Your fingerprint, publishing your photos and offers are optional: if you don't give them, you still train.
 
@@ -70,6 +70,7 @@ To run the website, the portal and payments, we use these providers. Each one pr
 | Cloudflare | Website security and speed | Global network |
 | Clerk | Portal sign-in | United States |
 | Google | Website statistics (Google Analytics), Google sign-in if you choose it and the team's session calendar (Google Calendar) | United States and other countries |
+| PostHog | Website and portal troubleshooting through events and masked session replays | United States |
 | Resend | Sending emails | United States |
 | Mercado Pago | Online payments. Mercado Pago is responsible for the data you give it to pay, under its own policy | Argentina |
 | Digui | The website chat, which is an artificial intelligence assistant, not a person (to talk to someone on the team, message us on WhatsApp). If you're signed in, it sees your name, sessions, evaluations, nutrition plan and payments, to answer you. It doesn't see your health data or ID number | Its servers and the AI models it uses may be outside Argentina |
@@ -86,6 +87,7 @@ Cookies are small files the website stores in your browser.
 
 - **Necessary:** Clerk's, to keep you signed in to the portal; Cloudflare's, to protect the website from attacks; the portal language cookie; and the chat cookie, so it knows who you are if you're signed in. The website doesn't work properly without them.
 - **Statistics:** Google Analytics cookies (`_ga` and `_ga_…`), to count visits and see which pages are used. Google Analytics doesn't store your IP address; it only infers an approximate location.
+- **Session replays.** We use PostHog to find problems on the website and client portal. Replays show clicks, scrolling and page changes. Your browser masks text and form fields and excludes photos, videos and embedded content. You can turn off this measurement using your browser’s Do Not Track setting.
 - **We don't use advertising cookies** or remarketing.
 
 You can delete or block cookies in your browser, and turn off Google Analytics with [Google's add-on](https://tools.google.com/dlpage/gaoptout).

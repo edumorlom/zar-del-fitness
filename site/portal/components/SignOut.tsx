@@ -2,13 +2,13 @@
 
 import { useClerk } from "@clerk/nextjs";
 import { useCallback } from "react";
-import { portalAnalytics } from "~/lib/analytics";
+import posthog from "posthog-js";
 import { Icon } from "@/components/Icon";
 
 export function usePortalSignOut() {
   const { signOut } = useClerk();
   return useCallback(() => {
-    portalAnalytics()?.reset();
+    if (posthog.__loaded) posthog.reset();
     void signOut({ redirectUrl: "/portal/ingresar" });
   }, [signOut]);
 }
