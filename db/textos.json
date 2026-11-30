@@ -115,12 +115,28 @@
     },
     "parrafos": [
       {
-        "es": "Venezolano, radicado en Buenos Aires. Creador del **Reto de los 25 días**, el motor de una marca que hoy es referencia en el mundo fitness de Venezuela y Argentina.",
-        "en": "Venezuelan, based in Buenos Aires. Creator of the **25-Day Challenge**, the engine of a brand that is now a benchmark in the fitness world of Venezuela and Argentina."
+        "es": "**EMMY® WINNER Y DIRECTOR DE THE VIP BY ZARDELFITNESS EXCLUSIVE GYM**, un espacio privado y exclusivo dedicado al entrenamiento personalizado, donde la atención individualizada, la excelencia y la innovación son los pilares de cada transformación.",
+        "en": "**EMMY® WINNER AND DIRECTOR OF THE VIP BY ZARDELFITNESS EXCLUSIVE GYM**, a private, exclusive space dedicated to personal training, where individual attention, excellence and innovation are the pillars of every transformation."
       },
       {
-        "es": "Personal trainer certificado por el Instituto Panamericano de Educación Física (IPEF) en la prescripción del ejercicio en personas con obesidad y enfermedades metabólicas. Conocido como *celebrity trainer* por su trayectoria en el medio artístico, ya evaluó a más de cuatro mil personas y acompaña online a alumnos de Latinoamérica y el mundo.",
-        "en": "Personal trainer certified by the Pan-American Institute of Physical Education (IPEF) in exercise prescription for people with obesity and metabolic diseases. Known as a *celebrity trainer* for a career in show business, Ronald has assessed over four thousand people and coaches clients online across Latin America and the world."
+        "es": "Venezolano de nacimiento y ciudadano argentino, empresario, entrenador personal, comunicador y productor audiovisual. Ganador de un premio Emmy® en 2024 por el documental *Detrás del Espejo: El Lado Oscuro del Fitness*.",
+        "en": "Venezuelan by birth and an Argentine citizen, entrepreneur, personal trainer, communicator and audiovisual producer. Winner of an Emmy® Award in 2024 for the documentary *Detrás del Espejo: El Lado Oscuro del Fitness*."
+      },
+      {
+        "es": "Creador del **Reto de los 25 Días** y fundador de una marca personal que ha trascendido fronteras, consolidando su presencia en Latinoamérica.",
+        "en": "Creator of the **25-Day Challenge** and founder of a personal brand that has crossed borders, consolidating its presence across Latin America."
+      },
+      {
+        "es": "Certificado por el Instituto Panamericano de Educación Física (IPEF), con formación en la prescripción del ejercicio para personas con obesidad y enfermedades metabólicas. Reconocido como *Celebrity Trainer* por mi trayectoria en el medio artístico, he evaluado a más de 4.000 personas y acompañado procesos de transformación física a nivel internacional.",
+        "en": "Certified by the Pan-American Institute of Physical Education (IPEF), with training in exercise prescription for people with obesity and metabolic diseases. Recognized as a *Celebrity Trainer* for my career in show business, I have assessed more than 4,000 people and guided physical transformations internationally."
+      },
+      {
+        "es": "Actualmente, lidero un ecosistema que integra entrenamiento personalizado, tecnología, inteligencia artificial, comunicación audiovisual y desarrollo profesional de entrenadores.",
+        "en": "Today I lead an ecosystem that brings together personal training, technology, artificial intelligence, audiovisual communication and the professional development of trainers."
+      },
+      {
+        "es": "Mi propósito trasciende la transformación física: construir una cultura de excelencia, conocimiento y evolución personal.",
+        "en": "My purpose goes beyond physical transformation: to build a culture of excellence, knowledge and personal growth."
       }
     ],
     "cita": {
@@ -133,8 +149,8 @@
     },
     "historia": { "es": "Conocé su historia", "en": "Watch Ronald's story" },
     "foto": {
-      "es": "Ronald Medina sentado, con ropa negra de Zar del Fitness",
-      "en": "Ronald Medina seated, wearing black Zar del Fitness clothes"
+      "es": "Ronald Medina en The VIP by Zar del Fitness, frente al logo del gimnasio",
+      "en": "Ronald Medina at The VIP by Zar del Fitness, in front of the gym's logo"
     },
     "portada": { "es": "Ronald Medina en la portada de Funcional Magazine", "en": "Ronald Medina on the cover of Funcional Magazine" },
     "portadaPie": { "es": "Portada · Funcional Magazine", "en": "Cover · Funcional Magazine" },
