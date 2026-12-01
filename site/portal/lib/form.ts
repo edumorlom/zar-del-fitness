@@ -6,9 +6,9 @@ export type Mail = { to: string; sent: boolean };
 
 /**
  * Lo que responde un formulario. `mail`: el correo que mandó; el formulario lo muestra en un cartel (components/Form.tsx).
- * `next`: adónde va la página al cerrar ese cartel.
+ * `next`: adónde va la página al cerrar ese cartel. `redirectTo`: adónde va apenas se guarda.
  */
-export type FormState = { error?: string; ok?: string; mail?: Mail; next?: string } | null;
+export type FormState = { error?: string; ok?: string; mail?: Mail; next?: string; redirectTo?: string } | null;
 
 /** Un campo de texto, sin espacios de más ("" si no vino). */
 export const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();

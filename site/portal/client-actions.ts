@@ -2,7 +2,6 @@
 
 import { randomUUID } from "node:crypto";
 import { refresh } from "next/cache";
-import { redirect } from "next/navigation";
 import { canCreate, canManage, isTeam, scopesToSave } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
 import { BODY_TYPES, CONDITIONS, PLANS } from "~/lib/clients";
@@ -26,7 +25,8 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
   if (next && !nextControl) return { error: "Revisá la fecha del próximo control." };
 
   if (id !== null && !viewer.scopes.includes("admin")) {
-    await db.query("update users set goal = $1, next_control_at = $2 where id = $3", [goal, nextControl, id]);
+    const { rowCount } = await db.query("update users set goal = $1, next_control_at = $2 where id = $3", [goal, nextControl, id]);
+    if (!rowCount) return { error: "Ese cliente ya no existe." };
     refresh();
     return { ok: "Guardado." };
   }
@@ -144,7 +144,10 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
   }
   if (previousProfileKey) await deleteFiles([previousProfileKey]);
   // Recepción no puede abrir la ficha que creó: vuelve al formulario, vacío para cargar otro.
-  if (created !== undefined) redirect(canManage(viewer, { coach_id: coachId }) ? `/portal/clientes/${created}` : `/portal/clientes/nuevo?creado=${created}`);
+  if (created !== undefined) {
+    const redirectTo = canManage(viewer, { coach_id: coachId }) ? `/portal/clientes/${created}` : `/portal/clientes/nuevo?creado=${created}`;
+    return { ok: "Guardado.", redirectTo };
+  }
   refresh();
   return { ok: "Guardado." };
 }
@@ -164,5 +167,5 @@ export async function deleteClient(_: FormState, form: FormData): Promise<FormSt
   });
   if (!keys) return { error: "Ese cliente ya no existe." };
   await deleteFiles(keys);
-  redirect("/portal/clientes");
+  return { ok: "Cliente borrado.", redirectTo: "/portal/clientes" };
 }
