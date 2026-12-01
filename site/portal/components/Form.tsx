@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { portalAnalytics } from "~/lib/analytics";
+import { portalAnalytics, trackFormResult } from "~/lib/analytics";
 import { startTransition, useActionState, useEffect, useId, useRef, useState, useTransition } from "react";
 import type { FormState } from "~/lib/form";
 
@@ -53,6 +53,7 @@ export function Form({
   label,
   reset = false,
   event,
+  eventOnSubmit = false,
   className,
   children,
 }: {
@@ -65,13 +66,18 @@ export function Form({
   label?: string;
   reset?: boolean;
   event?: string;
+  eventOnSubmit?: boolean;
   className?: string;
   children?: React.ReactNode;
 }) {
-  const [state, formAction, sending] = useActionState(action, null);
+  const router = useRouter();
+  const [state, formAction, sending] = useActionState(async (previous: FormState, data: FormData) => {
+    const result = await trackFormResult(action(previous, data), event, eventOnSubmit);
+    if (result?.redirectTo) router.push(result.redirectTo);
+    return result;
+  }, null);
   const [shrinking, startShrinking] = useTransition();
   const pending = sending || shrinking;
-  const router = useRouter();
   const ref = useRef<HTMLFormElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const asked = useRef<FormData | null>(null);
@@ -81,7 +87,7 @@ export function Form({
   const [to, setTo] = useState<string | null>(null); // a quién se le está mandando, desde que se aprieta el botón
 
   const send = (data: FormData, mailing: boolean) => {
-    if (event) portalAnalytics()?.capture(event);
+    if (event && eventOnSubmit) portalAnalytics()?.capture(event);
     if (mailing && mailTo) {
       setTo(mailTo);
       mailBox.current?.showModal();
@@ -99,12 +105,9 @@ export function Form({
 
   useEffect(() => {
     if (reset && state?.ok) ref.current?.reset();
-    if (state?.error) {
-      mailBox.current?.close();
-      if (event) portalAnalytics()?.capture(`${event}_rejected`);
-    }
+    if (state?.error) mailBox.current?.close();
     else if (state?.mail && !mailBox.current?.open) mailBox.current?.showModal();
-  }, [event, reset, state]);
+  }, [reset, state]);
   useEffect(() => {
     if (!pending && mailBox.current?.open) mailDone.current?.focus();
   }, [pending, state]);

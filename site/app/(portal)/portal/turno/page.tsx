@@ -140,6 +140,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
                       submit={`${timeOf(s.start)} h`}
                       button="slot"
                       event="booking_requested"
+                      eventOnSubmit
                       className="inline-form"
                       confirm={{
                         title: tr("¿Pedir", "Book"),

@@ -1,7 +1,6 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { redirect } from "next/navigation";
 import { canManage } from "~/lib/access";
 import { requireViewer, type Viewer } from "~/lib/auth";
 import { DIET_FIELDS, MEASURES, type DietFields } from "~/lib/clients";
@@ -164,7 +163,7 @@ export async function updateCheckin(_: FormState, form: FormData): Promise<FormS
   });
   if (!saved) return { error: "No podés editar esta evaluación." };
   const back = `/portal/clientes/${checkin.client_id}#historico`;
-  if (form.get("notify") !== "1") redirect(back);
+  if (form.get("notify") !== "1") return { ok: "Cambios guardados.", redirectTo: back };
   refresh();
   return mailed("Cambios guardados.", await mailEvaluation(id), back);
 }
@@ -173,7 +172,8 @@ export async function deleteCheckin(_: FormState, form: FormData): Promise<FormS
   const viewer = await requireViewer();
   const id = Number(form.get("id"));
   if (!(await managedCheckin(viewer, id))) return { error: "No podés borrar este control." };
-  await db.query("delete from checkins where id = $1", [id]);
+  const { rowCount } = await db.query("delete from checkins where id = $1", [id]);
+  if (!rowCount) return { error: "No podés borrar este control." };
   refresh();
-  return null;
+  return { ok: "Control borrado." };
 }
