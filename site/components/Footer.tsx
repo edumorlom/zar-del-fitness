@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { brandLogo } from "@/lib/brand";
 import { Icon } from "./Icon";
 import { gymYear } from "@/lib/gym-time";
 import { Year } from "./Year";
@@ -12,7 +13,7 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brand}>
-          <Image src="/img/logo.webp" alt="Zar del Fitness" width={666} height={361} sizes="200px" />
+          <Image {...brandLogo} alt="Zar del Fitness" sizes="150px" />
           <p>{t.lema}</p>
           <div className="socials">
             {socials.map((s) => (

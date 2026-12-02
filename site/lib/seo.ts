@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { brandLogo } from "./brand";
 import { business, content, socials } from "./content";
 import { LANGS, locales, otherLang, type Lang } from "./i18n";
 import { gymOffset } from "./gym-time";
@@ -108,7 +109,7 @@ export function siteGraph(lang: Lang) {
       ],
       knowsLanguage: "es",
       url: abs(pages.home),
-      logo: { "@type": "ImageObject", url: abs("/img/logo.webp"), width: 666, height: 361 },
+      logo: { "@type": "ImageObject", url: abs(brandLogo.src), width: brandLogo.width, height: brandLogo.height },
       image: [abs("/img/ronald-hero.jpg"), abs("/img/ronald-portrait.webp"), abs("/img/ronald-seated.webp")],
       telephone: business.phone,
       address: {

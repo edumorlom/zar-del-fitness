@@ -1,28 +1,16 @@
-import { ImageResponse } from "next/og";
+import path from "node:path";
+import sharp from "sharp";
 
-// El ícono para la pantalla de inicio del iPhone (no acepta SVG): el mismo dibujo que app/icon.svg.
-// Sin extensión (/apple-icon): Next.js lo sirve como image/png.
+// El ícono de iPhone usa el mismo dibujo que el favicon, sobre un fondo negro opaco.
 export const dynamic = "force-static";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-export default function AppleIcon() {
-  return new ImageResponse(
-    (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#000" }}>
-        <svg width="180" height="180" viewBox="0 0 64 64">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#A7892F" />
-              <stop offset=".5" stopColor="#E7C152" />
-              <stop offset="1" stopColor="#988858" />
-            </linearGradient>
-          </defs>
-          <circle cx="32" cy="32" r="25" fill="none" stroke="url(#g)" strokeWidth="2" />
-          <path d="M21 19h22v4L27.5 41H43v4H21v-4l15.5-18H21z" fill="url(#g)" />
-        </svg>
-      </div>
-    ),
-    size
-  );
+export default async function AppleIcon() {
+  const png = await sharp(path.join(process.cwd(), "app/icon.svg"), { density: 288 })
+    .resize(size.width, size.height)
+    .flatten({ background: "#000" })
+    .png()
+    .toBuffer();
+  return new Response(new Uint8Array(png), { headers: { "Content-Type": contentType } });
 }

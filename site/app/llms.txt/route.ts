@@ -1,4 +1,5 @@
 import { posts } from "@/lib/blog";
+import { brandLogo } from "@/lib/brand";
 import { content, socials } from "@/lib/content";
 import { fill, type Lang } from "@/lib/i18n";
 import { LEGAL_IDS } from "@/lib/public-routes";
@@ -141,6 +142,7 @@ export function GET() {
     "",
     "## Optional",
     "",
+    `- [${t.seo.llms.logo} / ${en.t.seo.llms.logo}](${abs(brandLogo.src)})`,
     ...socials.map((s) => `- [${s.label}](${s.href})`),
     "",
   ].join("\n");

@@ -82,6 +82,9 @@
 .logo img {
   width: 100%;
   height: auto;
+  max-height: calc(var(--header-h) - 12px);
+  object-fit: contain;
+  object-position: left;
 }
 .header[data-scrolled="true"] .logo {
   width: 88px;

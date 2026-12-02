@@ -519,6 +519,7 @@
       "acento": { "es": "charlas sin filtros sobre fitness", "en": "unfiltered talks about fitness" }
     },
     "llms": {
+      "logo": { "es": "Logotipo de Zar del Fitness", "en": "Zar del Fitness logo" },
       "resumen": {
         "es": "Entrenamiento personal con Ronald Medina en The VIP ({direccion}) y el Reto de los 25 días online, desde cualquier país. Las inscripciones y consultas son por WhatsApp: {telefono} ({link}).",
         "en": "Personal training with Ronald Medina at The VIP ({direccion}) and the online 25-Day Challenge, from any country. Sign-ups and questions go through WhatsApp: {telefono} ({link})."

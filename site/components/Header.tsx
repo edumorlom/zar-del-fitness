@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "./Icon";
 import { useSignedIn } from "./Session";
+import { brandLogo } from "@/lib/brand";
 import type { Lang } from "@/lib/i18n";
 import { scroll } from "@/lib/scroll";
 import styles from "./Header.module.css";
@@ -108,7 +109,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
 
         <div className={`container ${styles.bar}`}>
           <a className={styles.logo} href={isHome ? "#top" : home} aria-label={labels.logo} onClick={closeMenu}>
-            <Image src="/img/logo.webp" alt="Zar del Fitness" width={666} height={361} sizes="120px" preload />
+            <Image {...brandLogo} alt="Zar del Fitness" sizes="104px" preload />
           </a>
 
           <nav className={styles.nav} aria-label={labels.nav}>

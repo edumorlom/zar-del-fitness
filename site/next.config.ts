@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
   // Las rutas dinámicas también leen estos archivos desde el servidor standalone, fuera de site/.
   outputFileTracingIncludes: {
     "/*": ["../db/blog/**/*.md", "../db/legal/**/*.md"],
-    "**/opengraph-image*": ["lib/og/*.ttf", "../db/img/ronald-hero.jpg", "../db/img/podcasts/*.webp"],
+    "**/opengraph-image*": ["lib/og/*.ttf", "../db/img/logo.webp", "../db/img/ronald-hero.jpg", "../db/img/podcasts/*.webp"],
   },
   outputFileTracingExcludes: { "*": ["site/public/**"] },
   poweredByHeader: false,

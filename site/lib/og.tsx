@@ -4,6 +4,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { findPost, type PostParams } from "./blog";
+import { brandLogo } from "./brand";
 import { notFound } from "next/navigation";
 import { siteUrl } from "./site-address";
 import { siteCopy } from "./site-copy";
@@ -19,6 +20,8 @@ const fonts = Promise.all([
 ]);
 const photo = readFile(path.join(process.cwd(), "../db/img/ronald-hero.jpg"))
   .then((buffer) => `data:image/jpeg;base64,${buffer.toString("base64")}`);
+const logo = sharp(path.join(process.cwd(), "../db", brandLogo.src)).resize(144).png().toBuffer()
+  .then((buffer) => `data:image/png;base64,${buffer.toString("base64")}`);
 
 const GOLD = "#E7C152";
 const GOLD_DEEP = "#988858";
@@ -34,7 +37,7 @@ type Card = {
 };
 
 async function ogImage({ eyebrow, title, accent, withPhoto = true }: Card) {
-  const [[anton, serif], ronald] = await Promise.all([fonts, photo]);
+  const [[anton, serif], ronald, wordmark] = await Promise.all([fonts, photo, logo]);
   const textWidth = withPhoto ? 700 : 1040;
 
   const png = new ImageResponse(
@@ -75,12 +78,8 @@ async function ogImage({ eyebrow, title, accent, withPhoto = true }: Card) {
         />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: textWidth + 144, height: "100%" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: "Anton", fontSize: 30, letterSpacing: 6, color: GOLD }}>
-            <div style={{ width: 54, height: 54, borderRadius: 54, border: `2px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, letterSpacing: 0 }}>
-              Z
-            </div>
-            ZAR DEL FITNESS
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={wordmark} alt="Zar del Fitness" width={144} height={96} />
 
           <div style={{ display: "flex", flexDirection: "column", width: textWidth }}>
             <div style={{ display: "flex", fontFamily: "Anton", fontSize: 24, letterSpacing: 5, color: GOLD_DEEP, textTransform: "uppercase", marginBottom: 18 }}>
