@@ -1,6 +1,6 @@
 # Zar del Fitness · Web design language
 
-[Illustrated edition](docs/design/Zar-del-Fitness-Design-Language.pdf) · December 2, 2026
+[Illustrated edition](docs/design/Zar-del-Fitness-Design-Language.pdf) · [Español](DESIGN.es.md) · December 2, 2026
 
 The public site, member portal and email share black surfaces, metallic gold accents and a three-family type system. This guide describes the published website. Desktop examples were captured at 1440 × 900 and phone examples at 375 × 812.
 
