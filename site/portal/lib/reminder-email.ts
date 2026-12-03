@@ -4,7 +4,8 @@ import { addMonths } from "./calendar.ts";
 import { buttonRow, greeting, heroRow, image, page, textRow } from "./email-layout.ts";
 import { niceDate, statsRow } from "./email-checkin.ts";
 
-const REMINDER_MONTHS = 1;
+const REMINDER_MONTHS = 2;
+const PREVIOUS_REMINDER_MONTHS = 1;
 const REMINDER_HOURS = { from: 9, to: 21 };
 
 const REMINDER_SUBJECT = "Es hora de tu nueva evaluación";
@@ -38,7 +39,8 @@ type ReminderCandidate = {
 export function reminderDue(c: ReminderCandidate, today: string, now: Date) {
   if (!c.last || c.booked || (c.nextControl && c.nextControl > now)) return null;
   const due = addMonths(c.last, REMINDER_MONTHS);
-  if (due > today || (c.reminded && c.reminded >= due)) return null;
+  // Los recordatorios enviados con el plazo anterior también cuentan para esta evaluación.
+  if (due > today || (c.reminded && c.reminded >= addMonths(c.last, PREVIOUS_REMINDER_MONTHS))) return null;
   return due;
 }
 

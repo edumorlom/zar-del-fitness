@@ -8,7 +8,7 @@ import { todayISO } from "./format";
 import { inSendingHours, reminderDue, renderReminderEmail } from "./reminder-email";
 
 // El recordatorio de la evaluación (reminder-email.ts), automático: el servidor se fija una vez por hora (y al arrancar)
-// a qué cliente activo se le cumplió el mes de su última evaluación y le manda el correo, de 9 a 21 h. Cada envío se
+// a qué cliente activo se le cumplieron dos meses desde su última evaluación y le manda el correo, de 9 a 21 h. Cada envío se
 // anota en users.evaluation_reminder_on antes de mandarlo, en la misma consulta que se fija que no se haya mandado: si
 // durante un despliegue corren dos servidores, le llega uno solo. Si Resend no lo acepta, se borra la marca y se vuelve a
 // intentar a la hora siguiente.
@@ -52,8 +52,8 @@ export async function sendEvaluationReminders() {
     const due = reminderDue({ last: r.last_date, reminded: r.reminded, nextControl: r.next_control_at, booked: r.booked }, today, now);
     if (!due || !isEmail(r.email)) continue;
     const claimed = await db.query(
-      "update users set evaluation_reminder_on = $2 where id = $1 and (evaluation_reminder_on is null or evaluation_reminder_on < $3)",
-      [r.id, today, due]
+      "update users set evaluation_reminder_on = $2 where id = $1 and evaluation_reminder_on is not distinct from $3::date",
+      [r.id, today, r.reminded]
     );
     if (!claimed.rowCount) continue;
     const mail = renderReminderEmail({

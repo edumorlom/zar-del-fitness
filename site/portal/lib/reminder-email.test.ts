@@ -3,28 +3,28 @@ import { test } from "node:test";
 import { emailText } from "./test-email-text.ts";
 import { elapsed, inSendingHours, reminderDue, renderReminderEmail } from "./reminder-email.ts";
 
-const now = new Date("2026-11-13T15:00:00Z");
+const now = new Date("2026-12-13T15:00:00Z");
 const base = { last: "2026-10-13", reminded: null, nextControl: null, booked: false };
 
-test("le toca desde el día que se cumple el mes de su última evaluación", () => {
-  assert.equal(reminderDue(base, "2026-11-12", now), null);
-  assert.equal(reminderDue(base, "2026-11-13", now), "2026-11-13");
-  assert.equal(reminderDue(base, "2026-12-20", now), "2026-11-13"); // más tarde, también (si no se le mandó)
-  assert.equal(reminderDue({ ...base, last: "2026-01-31" }, "2026-02-28", now), "2026-02-28"); // fin de mes, como Postgres
-  assert.equal(reminderDue({ ...base, last: null }, "2026-11-13", now), null); // sin evaluaciones
+test("le toca desde el día que se cumplen dos meses de su última evaluación", () => {
+  assert.equal(reminderDue(base, "2026-11-13", now), null);
+  assert.equal(reminderDue(base, "2026-12-12", now), null);
+  assert.equal(reminderDue(base, "2026-12-13", now), "2026-12-13");
+  assert.equal(reminderDue(base, "2026-12-20", now), "2026-12-13");
+  assert.equal(reminderDue({ ...base, last: "2025-12-31" }, "2026-02-28", now), "2026-02-28");
+  assert.equal(reminderDue({ ...base, last: null }, "2026-12-13", now), null);
 });
 
-test("uno por evaluación: con uno mandado desde el mes no le llega otro; con una evaluación nueva, sí", () => {
-  assert.equal(reminderDue({ ...base, reminded: "2026-11-13" }, "2026-11-20", now), null);
+test("uno por evaluación, incluso si ya se mandó con el plazo anterior", () => {
   assert.equal(reminderDue({ ...base, reminded: "2026-11-13" }, "2027-01-20", now), null);
-  // El anterior fue por la evaluación de septiembre: ésta es otra.
-  assert.equal(reminderDue({ ...base, reminded: "2026-10-05" }, "2026-11-13", now), "2026-11-13");
+  assert.equal(reminderDue({ ...base, reminded: "2026-12-13" }, "2027-01-20", now), null);
+  assert.equal(reminderDue({ ...base, reminded: "2026-10-05" }, "2026-12-13", now), "2026-12-13");
 });
 
 test("con el próximo control ya pedido o puesto, no le llega", () => {
-  assert.equal(reminderDue({ ...base, booked: true }, "2026-11-13", now), null);
-  assert.equal(reminderDue({ ...base, nextControl: new Date("2026-11-20T13:00:00Z") }, "2026-11-13", now), null);
-  assert.equal(reminderDue({ ...base, nextControl: new Date("2026-11-06T13:00:00Z") }, "2026-11-13", now), "2026-11-13"); // ya pasó
+  assert.equal(reminderDue({ ...base, booked: true }, "2026-12-13", now), null);
+  assert.equal(reminderDue({ ...base, nextControl: new Date("2026-12-20T13:00:00Z") }, "2026-12-13", now), null);
+  assert.equal(reminderDue({ ...base, nextControl: new Date("2026-12-06T13:00:00Z") }, "2026-12-13", now), "2026-12-13");
 });
 
 test("se manda sólo de día, en hora de Buenos Aires", () => {
@@ -46,13 +46,13 @@ test("cuánto pasó desde la última evaluación", () => {
 test("el correo: saludo, cuándo fue, sus números contra la anterior y el botón para pedir turno", () => {
   const { subject, html, attachments } = renderReminderEmail({
     name: "JUAN <b>PÉREZ",
-    today: "2026-11-13",
+    today: "2026-12-13",
     last: { date: "2026-10-13", weight: 78.6, fat: 15.2 },
     prev: { date: "2026-09-10", weight: 80, fat: 16 },
     legacy: false,
   });
   assert.equal(subject, "Es hora de tu nueva evaluación");
-  assert.match(html, /Hola, Juan\. Ya pasó un mes desde tu última evaluación, el 13 de octubre\./);
+  assert.match(html, /Hola, Juan\. Ya pasaron 2 meses desde tu última evaluación, el 13 de octubre\./);
   const message = emailText(html);
   assert.match(message, /78,6 kg/);
   assert.match(html, /−1,4 kg desde el 10 de septiembre/);

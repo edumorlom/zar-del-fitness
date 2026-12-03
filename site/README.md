@@ -163,10 +163,10 @@ SSL "Full", delante de Railway:
   correos masivos de promociones no les llegan a quienes dijeron que no y traen un link firmado para darse de baja sin
   iniciar sesión (`/portal/correos`; la firma usa `UNSUBSCRIBE_SECRET` o, si no está, `CLERK_SECRET_KEY`).
 - **Recordatorio de evaluación** (`portal/lib/reminders.ts`; las reglas y el correo en `portal/lib/reminder-email.ts`): al
-  cliente activo, de cualquier plan o sin plan asignado, le llega un correo al cumplirse un mes de su última evaluación,
-  con su peso y % graso (contra la anterior) y el botón a `/portal/turno` para pedir la próxima. Es automático: el servidor se fija
+  cliente activo, de cualquier plan o sin plan asignado, le llega un correo a los dos meses de su última evaluación,
+  con su peso y % graso (contra la anterior) y el botón a `/portal/turno` para pedir la próxima. El servidor se fija
   al arrancar y una vez por hora, de 9 a 21 h, sólo en producción. Uno por evaluación (`users.evaluation_reminder_on`):
-  con una evaluación nueva, otro al mes de esa. No le llega si ya tiene un turno pedido o confirmado, o el próximo control
+  con una evaluación nueva, otro a los dos meses. No le llega si ya tiene un turno pedido o confirmado, o el próximo control
   puesto. Si Resend no lo acepta, se reintenta a la hora siguiente.
 - `instrumentation.ts` crea las tablas que falten al arrancar el servidor. Si la base no responde, el servidor arranca
   igual: el sitio no depende de ella.
