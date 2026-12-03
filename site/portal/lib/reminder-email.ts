@@ -4,7 +4,6 @@ import { addMonths } from "./calendar.ts";
 import { buttonRow, greeting, heroRow, image, page, textRow } from "./email-layout.ts";
 import { niceDate, statsRow } from "./email-checkin.ts";
 
-export const REMINDER_PLAN = "Premium";
 const REMINDER_MONTHS = 1;
 const REMINDER_HOURS = { from: 9, to: 21 };
 

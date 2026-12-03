@@ -5,10 +5,10 @@ import { sendMail } from "./mail";
 import { OPEN_APPOINTMENT } from "./appointment-data";
 import { isEmail } from "./form";
 import { todayISO } from "./format";
-import { inSendingHours, REMINDER_PLAN, reminderDue, renderReminderEmail } from "./reminder-email";
+import { inSendingHours, reminderDue, renderReminderEmail } from "./reminder-email";
 
 // El recordatorio de la evaluación (reminder-email.ts), automático: el servidor se fija una vez por hora (y al arrancar)
-// a qué cliente Premium se le cumplió el mes de su última evaluación y le manda el correo, de 9 a 21 h. Cada envío se
+// a qué cliente activo se le cumplió el mes de su última evaluación y le manda el correo, de 9 a 21 h. Cada envío se
 // anota en users.evaluation_reminder_on antes de mandarlo, en la misma consulta que se fija que no se haya mandado: si
 // durante un despliegue corren dos servidores, le llega uno solo. Si Resend no lo acepta, se borra la marca y se vuelve a
 // intentar a la hora siguiente.
@@ -44,8 +44,7 @@ export async function sendEvaluationReminders() {
             p.date as prev_date, p.weight_kg as prev_weight, p.body_fat_pct as prev_fat
      from users u
      ${LAST_CHECKINS_JOIN}
-     where 'user' = any(u.scopes) and u.active and u.plan = $1`,
-    [REMINDER_PLAN]
+     where 'user' = any(u.scopes) and u.active`
   );
 
   let sent = 0;
