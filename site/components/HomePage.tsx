@@ -58,7 +58,12 @@ export function HomePage({ lang }: { lang: Lang }) {
           cta={c.onlineOffer}
           trailer={videos.trailer}
           featuredPress={c.featuredPress}
-          chips={c.heroChips}
+          proof={[
+            { label: t.inicio.prueba.trayectoria, value: t.inicio.prueba.evaluadas.replace("{cantidad}", c.peopleEvaluated) },
+            { label: t.inicio.prueba.resenas, value: c.googleReviews.text, href: c.googleReviews.href },
+            { label: t.inicio.prueba.modalidad, value: t.inicio.prueba.modalidadValor },
+            { label: t.inicio.prueba.ciclo, value: t.inicio.prueba.cicloValor },
+          ]}
           cursorVideo={t.general.cursorVideo}
         />
         <Marquee label={t.cinta.descripcion} top={t.cinta.arriba} bottom={t.cinta.abajo} />

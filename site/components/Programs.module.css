@@ -1,18 +1,77 @@
-@property --angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+.programs {
+  background: var(--ink);
+  border-block: 1px solid var(--line);
 }
 
-.programs {
-  background: linear-gradient(180deg, #000 0%, var(--ink) 50%, #000 100%);
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ink-2);
+  border: 1px solid var(--line-strong);
+}
+
+.segBtn {
+  min-height: 38px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  transition: background-color 0.25s, color 0.25s;
+}
+.segBtn:hover {
+  color: var(--white);
+}
+.segBtn[aria-pressed="true"] {
+  background: var(--grad-gold-flat);
+  color: var(--black);
+  font-weight: 800;
+}
+
+.compareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold);
+  background: rgba(214, 178, 94, 0.05);
+  color: var(--gold-light);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.compareBtn:hover,
+.compareBtn[aria-expanded="true"] {
+  background: rgba(214, 178, 94, 0.14);
+  border-color: var(--gold-light);
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 18px;
   align-items: stretch;
+}
+.filtered {
+  grid-template-columns: repeat(2, minmax(0, 520px));
+  justify-content: center;
+  gap: 24px;
 }
 
 .cell {
@@ -27,32 +86,17 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-radius: 26px;
+  border-radius: var(--radius-lg);
   background: var(--ink-2);
   border: 1px solid var(--line);
   transform-style: preserve-3d;
   will-change: transform;
   isolation: isolate;
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
 }
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(260px circle at var(--mx) var(--my), var(--gold-light), transparent 60%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s;
-  pointer-events: none;
-}
-.card:hover::before {
-  opacity: 1;
+.card:hover {
+  border-color: var(--line-gold);
 }
 
 .glow {
@@ -60,95 +104,71 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(214, 166, 29, 0.12), transparent 50%);
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(214, 166, 29, 0.09), transparent 55%);
   opacity: 0;
   transition: opacity 0.4s;
+  pointer-events: none;
 }
 .card:hover .glow {
   opacity: 1;
 }
 
+/* Calm museum-grade featured card: top brushed-gold accent + champagne frame */
 .featured {
-  background: linear-gradient(180deg, #1b1b1b 0%, #131313 100%);
-  border-color: transparent;
-  box-shadow: 0 40px 100px -40px rgba(214, 166, 29, 0.45);
+  background:
+    radial-gradient(100% 55% at 50% 0%, rgba(214, 166, 29, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #1a1712 0%, #11100d 100%);
+  border-color: var(--line-gold-strong);
+  box-shadow: 0 30px 80px -36px rgba(214, 166, 29, 0.32), inset 0 1px 0 rgba(245, 231, 186, 0.35);
 }
-.featured::after {
+.featured::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: 1;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--angle),
-    var(--gold) 0deg,
-    transparent 70deg,
-    transparent 180deg,
-    var(--gold-light) 250deg,
-    var(--gold-pale) 270deg,
-    var(--gold-bright) 290deg,
-    var(--gold) 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: rotate-border 6s linear infinite;
-  pointer-events: none;
-}
-@keyframes rotate-border {
-  to {
-    --angle: 360deg;
-  }
-}
-
-.ribbon {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%) translateZ(40px);
-  white-space: nowrap;
-  box-shadow: 0 8px 24px -6px rgba(214, 166, 29, 0.6);
-  z-index: 3;
-  padding: 7px 12px;
-  border-radius: 999px;
+  inset: 0 0 auto 0;
+  height: 3px;
   background: var(--grad-gold-flat);
-  color: var(--black);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  margin: 8px 8px 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #000;
-}
-.media svg {
-  transition: transform 1.2s var(--ease-out);
-}
-.card:hover .media svg {
-  transform: scale(1.06);
+  z-index: 2;
 }
 
 .body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 26px clamp(20px, 6.6cqi, 26px) 28px;
-  transform: translateZ(30px);
+  padding: 28px clamp(20px, 6.2cqi, 26px) 26px;
+  transform: translateZ(20px);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--grad-gold-flat);
+  color: var(--black);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted-2);
 }
 
 .title {
-  margin-top: 8px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.6rem, 8.2cqi, 2rem);
+  font-size: clamp(1.65rem, 8.2cqi, 2.05rem);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -156,52 +176,53 @@
 .price {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 13cqi, 3.2rem);
+  font-size: clamp(2.25rem, 12cqi, 2.95rem);
   line-height: 1;
   color: var(--gold-light);
 }
 .cur {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   color: var(--gold);
 }
 .price small {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .desc {
-  margin-top: 14px;
+  margin-top: 16px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .list {
   display: grid;
   gap: 10px;
-  margin: 22px 0 28px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  margin: 20px 0 26px;
 }
 .list li {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
   color: var(--silver);
 }
 .list svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   margin-top: 3px;
-  padding: 2px;
-  border-radius: 50%;
-  background: rgba(214, 166, 29, 0.15);
   color: var(--gold-light);
 }
 
@@ -211,71 +232,92 @@
 
 .ctas {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
   margin-top: auto;
+}
+.ctas > a {
+  width: 100%;
+}
+
+/* Comparison matrix */
+.comparePanel {
+  margin-top: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--ink-2);
+  border: 1px solid var(--line-gold);
+  overflow-x: auto;
+}
+.comparePanel[hidden] {
+  display: none;
+}
+
+.compareTable {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+.compareTable th,
+.compareTable td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.compareTable thead th {
+  background: rgba(214, 178, 94, 0.06);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.compareTable thead th small {
+  display: block;
+  margin-top: 4px;
+  color: var(--silver);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.compareTable tbody th {
+  color: var(--silver);
+  font-weight: 600;
+}
+.compareTable tbody tr:last-child th,
+.compareTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+.cmpAccent {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+.cmpMuted {
+  color: var(--muted-2);
 }
 
 @media (max-width: 1240px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    max-width: 920px;
+    gap: 20px;
+    max-width: 940px;
     margin-inline: auto;
   }
 }
 
 @media (max-width: 700px) {
-  .cards {
+  .cards,
+  .filtered {
     grid-template-columns: 1fr;
     max-width: 560px;
-  }
-  .featured {
-    order: -1;
   }
   .cell:has(.featured) {
     order: -1;
   }
-
-  /* En el celular cada tarjeta ocupaba casi toda la pantalla: arte más bajo y todo más compacto */
-  .media {
-    aspect-ratio: 2 / 1;
-    margin: 6px 6px 0;
-    border-radius: 18px;
-  }
   .body {
-    padding: 20px 20px 22px;
+    padding: 22px 20px 22px;
   }
-  .price {
-    margin-top: 12px;
-  }
-  .desc {
-    margin-top: 10px;
-    font-size: 0.9rem;
-  }
-  .list {
-    gap: 8px;
-    margin: 16px 0 20px;
-    padding-top: 16px;
-  }
-  .list li {
-    font-size: 0.88rem;
-  }
-  .featured .media {
-    aspect-ratio: 2.35 / 1;
-  }
-  .featured .body {
-    padding: 16px 16px 18px;
-  }
-  .featured .price {
-    flex-wrap: wrap;
-    font-size: clamp(2.25rem, 11cqi, 2.8rem);
-  }
-
   .benefits {
-    margin: 10px 0;
+    margin: 12px 0 18px;
     border-top: 1px solid var(--line);
   }
   .benefitsToggle {
@@ -288,7 +330,7 @@
     padding: 8px 0;
     color: var(--gold-light);
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 700;
     text-align: start;
   }
@@ -304,13 +346,6 @@
     transform: rotate(-90deg);
   }
   .benefits .list {
-    margin: 0 0 8px;
-    padding-top: 2px;
-    border-top: 0;
-  }
-
-  .ctas > a {
-    flex: 1;
-    justify-content: center;
+    margin: 4px 0 6px;
   }
 }

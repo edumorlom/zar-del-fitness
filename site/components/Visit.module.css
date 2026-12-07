@@ -29,6 +29,7 @@
 }
 .status[data-open="true"] {
   border-color: var(--line-gold);
+  background: rgba(214, 178, 94, 0.08);
   color: var(--white);
 }
 .status[data-open="true"] .statusDot {
@@ -36,13 +37,17 @@
   animation: var(--motion-pulse) 2s infinite;
 }
 .timeline {
-  margin-top: 36px;
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  border: 1px solid var(--line);
 }
 .bar {
   position: relative;
-  height: 58px;
-  border-radius: 14px;
-  background: linear-gradient(90deg, var(--ink-2) calc(100% - 1px), #000 calc(100% - 1px));
+  height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--black) calc(100% - 1px), rgba(247, 245, 240, 0.06) calc(100% - 1px));
   border: 1px solid var(--line);
 }
 .slot {
@@ -116,12 +121,16 @@
 
 .list {
   display: grid;
-  gap: 18px;
-  margin-top: 32px;
+  gap: 14px;
+  margin-top: 24px;
 }
 .list li {
   display: flex;
   gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(247, 245, 240, 0.02);
+  border: 1px solid var(--line);
 }
 .list svg {
   width: 22px;
@@ -148,13 +157,13 @@
 
 .map {
   position: relative;
-  aspect-ratio: 4 / 5;
-  max-height: 640px;
+  aspect-ratio: 4 / 4.6;
+  max-height: 620px;
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--line-gold);
-  background: var(--ink);
+  background: var(--ink-2);
 }
 .map iframe {
   width: 100%;

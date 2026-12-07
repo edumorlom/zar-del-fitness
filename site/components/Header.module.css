@@ -9,9 +9,9 @@
   transform: translateY(-100%);
 }
 .header[data-scrolled="true"] {
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(6, 6, 5, 0.84);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom-color: var(--line);
 }
 .header[data-open="true"] {
@@ -27,19 +27,22 @@
   gap: 10px;
   height: 36px;
   padding-inline: 16px;
-  background: var(--grad-gold-flat);
-  color: var(--black);
-  font-size: 0.78rem;
-  font-weight: 600;
+  background: #0d0c0a;
+  border-bottom: 1px solid var(--line-gold);
+  color: var(--silver);
+  font-size: 0.76rem;
+  font-weight: 500;
   overflow: hidden;
-  transition: height 0.45s var(--ease-out), opacity 0.3s;
+  transition: height 0.45s var(--ease-out), opacity 0.3s, border-color 0.3s;
 }
 .announce strong {
+  color: var(--white);
   font-weight: 800;
 }
 .announce .icon {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
+  color: var(--gold-light);
 }
 .announceCta {
   display: inline-flex;
@@ -47,11 +50,12 @@
   gap: 6px;
   padding-left: 12px;
   margin-left: 4px;
-  border-left: 1px solid rgba(0, 0, 0, 0.25);
+  border-left: 1px solid var(--line-strong);
+  color: var(--gold-light);
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
 }
 .announce:hover .announceCta .icon {
   transform: translateX(3px);
@@ -63,6 +67,7 @@
 .header[data-open="true"] .announce {
   height: 0;
   opacity: 0;
+  border-bottom-color: transparent;
 }
 
 .bar {
@@ -94,15 +99,24 @@
   display: flex;
   gap: 4px;
   margin-inline: auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(247, 245, 240, 0.03);
+  border: 1px solid var(--line);
 }
 .nav a {
   position: relative;
-  padding: 10px 14px;
-  font-size: 0.82rem;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--silver);
   overflow: hidden;
+  transition: background-color 0.25s;
+}
+.nav a:hover {
+  background: rgba(214, 178, 94, 0.08);
 }
 .nav a span {
   position: relative;

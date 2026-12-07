@@ -1,14 +1,29 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
 import { Icon } from "./Icon";
 import { Lines } from "./Lines";
 import { useMarquee } from "@/lib/useMarquee";
+import { scroll } from "@/lib/scroll";
 import type { Content } from "@/lib/content";
 import styles from "./Results.module.css";
 
-function Row({ shots, direction, label }: { shots: Content["transformations"][number]; direction: 1 | -1; label: string }) {
+type Shot = Content["transformations"][number][number];
+
+function Row({
+  shots,
+  direction,
+  label,
+  enlargeLabel,
+  onSelect,
+}: {
+  shots: Content["transformations"][number];
+  direction: 1 | -1;
+  label: string;
+  enlargeLabel: string;
+  onSelect: (shot: Shot, trigger: HTMLButtonElement) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useMarquee(ref, `.${styles.track}`, { direction, speed: 1.4, pauseOnHover: true });
 
@@ -17,19 +32,19 @@ function Row({ shots, direction, label }: { shots: Content["transformations"][nu
       <div className={styles.track}>
         {[0, 1].map((copy) =>
           shots.map((s) => (
-            <div
+            <button
               key={`${copy}-${s.src}`}
+              type="button"
               className={styles.shot}
               style={{ aspectRatio: `${s.w} / ${s.h}` }}
               aria-hidden={copy === 1 || undefined}
+              tabIndex={copy === 1 ? -1 : undefined}
+              aria-label={copy === 0 ? `${enlargeLabel}: ${s.alt}` : undefined}
+              onClick={(e) => onSelect(s, e.currentTarget)}
             >
-              {/* La copia (para que el loop sea continuo) también lleva su alt: los analizadores SEO marcan alt="" como
-                  faltante. El lector de pantalla no la repite porque el div tiene aria-hidden. */}
               <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="(max-width: 700px) 70vw, 30vw" />
-              {/* "Antes / Después" lo escribe el CSS (data-label): repetido en cada foto, no es texto de la página para
-                  Google ni los analizadores de palabras clave. */}
               <span className={styles.label} data-label={label} aria-hidden="true" />
-            </div>
+            </button>
           ))
         )}
       </div>
@@ -38,9 +53,7 @@ function Row({ shots, direction, label }: { shots: Content["transformations"][nu
 }
 
 /**
- * Baja y decodifica todas las fotos de la galería cuando la sección está a una pantalla de distancia. Con lazy, cada
- * foto se bajaba al entrar en la cinta, ya en movimiento, y en el iPhone cada decodificación era un tirón (uno cada
- * dos o tres segundos).
+ * Baja y decodifica todas las fotos de la galería cuando la sección está a una pantalla de distancia.
  */
 function usePreload(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -62,14 +75,44 @@ function usePreload(ref: RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
-export function Results({ t, hashtag, reviews, shots }: {
+export function Results({
+  t,
+  hashtag,
+  reviews,
+  shots,
+}: {
   t: Content["t"]["resultados"];
   hashtag: { text: string; href: string };
-  reviews: { text: string; href: string };
+  reviews: Content["googleReviews"];
   shots: Content["transformations"];
 }) {
   const gallery = useRef<HTMLDivElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const [selected, setSelected] = useState<Shot | null>(null);
+
   usePreload(gallery);
+
+  useEffect(() => {
+    if (!selected) return;
+    const unlock = scroll.lock();
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      unlock();
+      lastTrigger.current?.focus();
+    };
+  }, [selected]);
+
+  const handleSelect = (shot: Shot, trigger: HTMLButtonElement) => {
+    lastTrigger.current = trigger;
+    setSelected(shot);
+  };
+
   return (
     <section className={`section ${styles.results}`} id="resultados">
       <div className="container section-head section-head--row">
@@ -81,21 +124,63 @@ export function Results({ t, hashtag, reviews, shots }: {
             <Lines lines={t.titulo} />
           </h2>
         </div>
-        <div className={styles.links} data-reveal>
-          <a className="link-arrow" href={reviews.href}>
-            {reviews.text} <Icon name="arrow-ur" />
-          </a>
-          <a className="link-arrow" href={hashtag.href}>
-            {t.instagram} <Icon name="arrow-ur" />
-          </a>
-        </div>
+
+        <a className={styles.trust} href={reviews.href} target="_blank" rel="noopener noreferrer" data-reveal>
+          <span className={styles.trustScore}>{reviews.score}</span>
+          <div>
+            <span className={styles.trustStars} aria-hidden="true">
+              ★★★★★
+            </span>
+            <span className={styles.trustMeta}>
+              {reviews.verifiedLabel} <Icon name="arrow-ur" />
+            </span>
+          </div>
+        </a>
       </div>
 
       <div className={styles.gallery} ref={gallery} data-reveal>
-        <Row shots={shots[0]} direction={-1} label={t.antesDespues} />
-        <Row shots={shots[1]} direction={1} label={t.antesDespues} />
+        <Row shots={shots[0]} direction={-1} label={t.antesDespues} enlargeLabel={t.ampliar} onSelect={handleSelect} />
+        <Row shots={shots[1]} direction={1} label={t.antesDespues} enlargeLabel={t.ampliar} onSelect={handleSelect} />
       </div>
-      <p className={`container ${styles.note}`}>{t.aclaracion}</p>
+
+      <div className={`container ${styles.foot}`}>
+        <p className={styles.note}>{t.aclaracion}</p>
+        <a className="link-arrow" href={hashtag.href} target="_blank" rel="noopener noreferrer">
+          {t.instagram} <Icon name="arrow-ur" />
+        </a>
+      </div>
+
+      {selected && (
+        <div
+          className={styles.lightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.alt}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelected(null);
+          }}
+        >
+          <div className={styles.lightboxBox}>
+            <button
+              ref={closeBtn}
+              type="button"
+              className={styles.lightboxClose}
+              aria-label={t.cerrar}
+              onClick={() => setSelected(null)}
+            >
+              <Icon name="close" className="" />
+            </button>
+            <Image
+              src={selected.src}
+              alt={selected.alt}
+              width={selected.w}
+              height={selected.h}
+              sizes="90vw"
+              className={styles.lightboxImg}
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

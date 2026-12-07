@@ -33,10 +33,10 @@ function Row({ items, direction, gold }: { items: Item[]; direction: 1 | -1; gol
 }
 
 export function Marquee({ label, top, bottom }: { label: string; top: string[]; bottom: string[] }) {
+  const combined = [...top, ...bottom];
   return (
     <section className={styles.band} aria-label={label}>
-      <Row direction={-1} items={top.map((text, i) => ({ text, outline: i % 2 === 1 }))} />
-      <Row direction={1} gold items={bottom.map((text) => ({ text }))} />
+      <Row direction={-1} items={combined.map((text, i) => ({ text, outline: i % 2 === 1 }))} />
     </section>
   );
 }

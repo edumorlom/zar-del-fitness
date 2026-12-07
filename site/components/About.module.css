@@ -44,12 +44,11 @@
   max-width: 220px;
 }
 .float {
-  padding: 8px 8px 12px;
+  padding: 8px 8px 11px;
   background: var(--ink-2);
   border: 1px solid var(--line-gold);
-  border-radius: 16px;
-  transform: rotate(4deg);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  border-radius: 14px;
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.85);
 }
 .float img {
   width: 100%;
@@ -68,15 +67,50 @@
 
 .text {
   display: grid;
-  gap: 16px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 24px;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 0.99rem;
   max-width: 580px;
+}
+.lead {
+  color: var(--white);
+  font-size: 1.07rem;
+  font-weight: 500;
+  line-height: 1.58;
 }
 .text strong,
 .text em {
   color: var(--white);
+}
+.bioDisclosure {
+  display: grid;
+  gap: 14px;
+}
+.more {
+  display: grid;
+  gap: 14px;
+}
+.more[hidden] {
+  display: none;
+}
+.bioToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding-block: 4px;
+  color: var(--gold-light);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+.bioToggle:hover {
+  color: var(--gold-pale);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .chips {
@@ -108,22 +142,63 @@
   height: 14px;
 }
 
+.press {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+  margin-top: clamp(56px, 8vw, 96px);
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+}
+.pressLabel {
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pressList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+}
+.pressList a,
+.pressList span {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.pressList a:hover,
+.pressList span:hover {
+  color: var(--gold-light);
+}
+.pressAward a,
+.pressAward span {
+  color: var(--gold-light);
+}
+
 .quote {
-  max-width: 1100px;
-  margin: clamp(100px, 14vw, 180px) auto 0;
+  max-width: 1020px;
+  margin: clamp(64px, 9vw, 120px) auto 0;
   text-align: center;
 }
 .quote p {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.9rem, 4.4vw, 4rem);
-  line-height: 1.12;
+  font-size: clamp(1.85rem, 4vw, 3.5rem);
+  line-height: 1.14;
   letter-spacing: -0.01em;
 }
 .quote footer {
-  margin-top: 28px;
+  margin-top: 24px;
   color: var(--gold);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -132,8 +207,8 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(80px, 10vw, 140px);
-  border-top: 1px solid var(--line);
+  margin-top: clamp(56px, 8vw, 100px);
+  border-top: 1px solid var(--line-gold);
 }
 .stat {
   display: flex;

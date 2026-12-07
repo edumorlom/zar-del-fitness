@@ -1,8 +1,8 @@
 # Zar del Fitness · Lenguaje de diseño web
 
-[Edición ilustrada en PDF](docs/design/Zar-del-Fitness-Design-Language.es.pdf) · [English](DESIGN.md) · 2 de diciembre de 2026
+[Edición ilustrada en PDF](docs/design/Zar-del-Fitness-Design-Language.es.pdf) · [English](DESIGN.md) · 7 de diciembre de 2026
 
-El sitio público, el portal de socios y los correos comparten superficies negras, detalles en dorado metalizado y tres familias tipográficas. Esta guía documenta el sitio publicado. Las capturas de escritorio se tomaron a 1440 × 900 px y las de celular, a 375 × 812 px.
+El sitio público, el portal de socios y los correos comparten superficies en obsidiana cálida, detalles en dorado champaña metalizado y tres familias tipográficas. Esta guía documenta el sitio publicado. Las capturas de escritorio se tomaron a 1440 × 900 px y las de celular, a 375 × 812 px.
 
 ## Fundamentos
 
@@ -10,39 +10,41 @@ El sitio público, el portal de socios y los correos comparten superficies negra
 
 Al entrar al sitio, el visitante ve el Reto de los 25 días junto al retrato de Ronald, su entrenador. «25 días» es la primera frase que aparece en dorado y vincula el color con la duración del programa.
 
-**Orden de lectura.** El encabezado ubica el entrenamiento en Buenos Aires. Después se leen el nombre del reto, el hashtag de la comunidad, la explicación y el botón de inscripción, que incluye el precio.
+**Orden de lectura.** El encabezado ubica el entrenamiento en Buenos Aires. Después se leen el nombre del reto, el hashtag de la comunidad, la explicación y el botón de inscripción, que incluye el precio. Al pie de la portada, una franja de cuatro columnas resume trayectoria, reseñas de Google, modalidad y duración del ciclo.
 
-**Identidad.** El logotipo identifica el sitio en el encabezado. Un arco enmarca la foto principal y el sello circular de los 25 días se superpone al borde inferior.
+**Identidad.** El logotipo identifica el sitio en el encabezado. Una franja de anuncio en obsidiana con borde inferior dorado reserva el protagonismo cromático para el título y el botón principal. Un arco enmarca la foto principal sobre una luz de estudio suave y líneas guía sutiles, mientras el sello circular de los 25 días se superpone al borde inferior.
 
-**Recorrido.** Después de la presentación, el visitante puede conocer a Ronald, comparar los programas, entender el método y ver las transformaciones de sus alumnos.
+**Recorrido.** Una cinta horizontal arquitectónica conecta la portada con la biografía escaneable y prensa de Ronald, los programas filtrables, el método interactivo de 25 días y las transformaciones de sus alumnos.
 
-[site/components/HomePage.tsx](site/components/HomePage.tsx) · [site/components/Hero.tsx](site/components/Hero.tsx)
+[site/components/HomePage.tsx](site/components/HomePage.tsx) · [site/components/Hero.tsx](site/components/Hero.tsx) · [site/components/Marquee.tsx](site/components/Marquee.tsx)
 
-### Negro, plata y dorado
+### Obsidiana cálida, plata y dorado champaña
 
-Sobre el fondo negro se destacan las fotos y los detalles dorados. Los distintos tonos neutros separan el fondo de la página, los paneles y los campos. Cada color de texto tiene una función en los títulos, los párrafos y los detalles secundarios.
+Sobre el fondo de obsidiana cálida se destacan las fotos y los detalles dorados, acompañados por un grano fotográfico muy sutil (`body::before`, 3 % de opacidad). Los distintos tonos neutros separan el fondo de la página, los paneles y las tarjetas. Cada color de texto tiene una función en los títulos, los párrafos y los detalles secundarios.
 
 | Variable CSS | Valor |
 | --- | --- |
-| `--black` | `#000000` |
-| `--ink` | `#131313` |
-| `--ink-2` | `#1b1b1b` |
-| `--ink-3` | `#242424` |
-| `--gold` | `#988858` |
-| `--gold-deep` | `#a7892f` |
+| `--black` | `#060605` |
+| `--ink` | `#0e0d0b` |
+| `--ink-2` | `#151411` |
+| `--ink-3` | `#1d1b17` |
+| `--gold` | `#a6925c` |
+| `--gold-deep` | `#9d7f2c` |
 | `--gold-bright` | `#d6a61d` |
-| `--gold-light` | `#e7c152` |
-| `--gold-pale` | `#f3e3ad` |
-| `--silver` | `#dcdcdc` |
-| `--white` | `#ffffff` |
-| `--muted` | `#a3a3a3` |
-| `--muted-2` | `#7a7a7a` |
-| `--line` | `rgba(220, 220, 220, 0.12)` |
-| `--line-gold` | `rgba(152, 136, 88, 0.35)` |
+| `--gold-light` | `#e8c661` |
+| `--gold-pale` | `#f5e7ba` |
+| `--silver` | `#d4d1ca` |
+| `--white` | `#f7f5f0` |
+| `--muted` | `#98938a` |
+| `--muted-2` | `#6b665e` |
+| `--line` | `rgba(247, 245, 240, 0.09)` |
+| `--line-strong` | `rgba(247, 245, 240, 0.16)` |
+| `--line-gold` | `rgba(214, 178, 94, 0.28)` |
+| `--line-gold-strong` | `rgba(232, 198, 97, 0.55)` |
 
-**Bordes.** Las líneas divisorias usan plata al 12 % de opacidad. Los bordes dorados usan el dorado base al 35 %. El resultado depende del color de fondo.
+**Bordes.** Las líneas divisorias neutras usan blanco cálido al 9 % de opacidad (`--line`) y al 16 % en controles (`--line-strong`). Los bordes dorados usan champaña al 28 % (`--line-gold`) y al 55 % en estados destacados o activos (`--line-gold-strong`).
 
-**Rellenos.** Los botones principales llevan texto negro sobre un degradado de 120° que pasa del dorado oscuro al claro y termina en el tono base. El degradado de 110°, con siete puntos de color, se usa en las letras metalizadas y los detalles decorativos.
+**Rellenos.** Los botones principales llevan texto en obsidiana sobre un degradado de 125° (`#b89432` → `--gold-light` → `#b5943c`). El degradado de 110°, con siete puntos de color, se reserva para letras metalizadas y acentos decorativos.
 
 [site/app/globals.css](site/app/globals.css)
 
@@ -74,11 +76,11 @@ La forma permite reconocer un botón, una imagen, un campo editable o un grupo d
 
 Un contenedor de hasta 1320 px y márgenes laterales flexibles alinean las secciones del sitio. Cada componente cambia de disposición según el espacio que necesita.
 
-**Hasta 1260 px.** Los enlaces de navegación pasan al menú. El encabezado conserva el selector de idioma y el acceso al portal. En pantallas de hasta 560 px, la franja del anuncio oculta la etiqueta de inscripción independiente.
+**Hasta 1260 px.** Los enlaces de la cápsula de navegación de escritorio pasan al menú. El encabezado conserva el selector de idioma y el botón de contorno del portal. En pantallas de hasta 560 px, la franja de anuncio en obsidiana oculta la etiqueta de inscripción independiente.
 
-**1240 px y 700 px.** Las tarjetas de programas pasan a dos columnas a los 1240 px y a una a los 700 px. En una sola columna, la lista de beneficios de Premium se despliega dentro de la tarjeta.
+**1240 px y 700 px.** Las tarjetas de programas pasan a dos columnas a los 1240 px y a una a los 700 px (al filtrar por modalidad se centran en dos columnas en escritorio). En una sola columna, la lista de beneficios de Premium se despliega dentro de la tarjeta.
 
-**Hasta 900 px.** La portada, la biografía y las preguntas frecuentes se organizan en una columna. Los márgenes laterales varían entre 16 y 48 px. Las secciones que usan la clase compartida tienen entre 88 y 168 px de espacio interior vertical.
+**Hasta 900 px.** La portada, la biografía y las preguntas frecuentes se organizan en una columna, y la barra de prueba de la portada pasa a una grilla de 2 × 2. Los márgenes laterales varían entre 18 y 48 px. Las secciones que usan la clase compartida tienen entre 80 y 148 px de espacio interior vertical. Los radios de tarjeta estándar son 18 px (`--radius`) y 22 px (`--radius-lg`).
 
 [site/app/globals.css](site/app/globals.css) · [site/components/Header.module.css](site/components/Header.module.css) · [site/components/Programs.module.css](site/components/Programs.module.css)
 
@@ -96,59 +98,59 @@ El nombre del reto y el precio aparecen antes que el retrato. Tanto en español 
 
 ### El entrenador detrás del reto
 
-La biografía presenta a Ronald, su gimnasio y su formación junto a una foto actual. La tapa de Funcional Magazine, en un tamaño menor, aporta contexto a su trayectoria.
+La biografía presenta a Ronald, su gimnasio y su formación junto a una foto actual. La tapa de Funcional Magazine, alineada al borde inferior, aporta contexto a su trayectoria.
 
 **Fotografía.** Usá el retrato actual de Ronald en el gimnasio para la biografía. El texto alternativo debe identificar a Ronald y a The VIP. La campaña de la portada tiene su propia fotografía.
 
-**Trayectoria.** La biografía cuenta su historia, las etiquetas resumen sus credenciales y el video permite conocerlo mejor. A continuación aparecen una cita de Ronald y las cifras sobre evaluaciones, duración del ciclo y premios.
+**Trayectoria y prensa.** Una bajada editorial y dos párrafos abren la historia, mientras un botón accesible («Leer trayectoria completa») despliega el resto de la biografía sin quitarla del documento. Siguen las credenciales, el video de su historia, una franja de reconocimientos y prensa (Emmy® 2024, TN, Olé, Pronto, Funcional Magazine, TV), la cita personal y las cifras sobre una regla dorada.
 
-[site/components/About.tsx](site/components/About.tsx) · [db/textos.json](db/textos.json) · [db/trayectoria.json](db/trayectoria.json)
+[site/components/About.tsx](site/components/About.tsx) · [site/components/AboutBio.tsx](site/components/AboutBio.tsx) · [db/textos.json](db/textos.json) · [db/trayectoria.json](db/trayectoria.json)
 
 ### Cuatro formas de entrenar
 
-Las cuatro tarjetas siguen el mismo orden de lectura. Así, el visitante puede comparar modalidad, precio y beneficios antes de inscribirse.
+Las cuatro tarjetas siguen un orden arquitectónico claro y se acompañan de un selector de modalidad («Todos» / «Presencial · The VIP» / «Online · 25 Días») y una tabla comparativa desplegable.
 
-**Orden de la tarjeta.** Imagen del programa, modalidad, título, precio, condiciones de cobro, descripción, beneficios y botón. Las ofertas locales e internacionales muestran el importe en su moneda.
+**Orden de la tarjeta.** Etiqueta de modalidad e índice editorial (o insignia exclusiva), título, precio dorado separado por una línea fina, condiciones de cobro, descripción, beneficios y botón de ancho completo. Las ofertas locales e internacionales muestran el importe en su moneda.
 
-**Premium.** Una cinta, un borde dorado más marcado y un botón de inscripción con relleno distinguen el plan destacado. En pantallas de hasta 700 px, «Qué incluye» despliega los beneficios dentro de la tarjeta.
+**Premium.** Una barra superior dorada de 3 px, un marco champaña (`--line-gold-strong`), un resplandor superior cálido y el botón con relleno distinguen el plan destacado con sobriedad, sin bordes giratorios. En pantallas de hasta 700 px, «Qué incluye» despliega los beneficios dentro de la tarjeta.
 
 **Inscripción.** Cada botón debe abrir el mensaje de WhatsApp preparado para ese plan. Usá los datos de la oferta cada vez que se muestre el mismo precio en el sitio.
 
-[db/planes.json](db/planes.json) · [site/lib/programs.ts](site/lib/programs.ts) · [site/components/Programs.tsx](site/components/Programs.tsx) · [site/components/ProgramBenefits.tsx](site/components/ProgramBenefits.tsx)
+[db/planes.json](db/planes.json) · [site/lib/programs.ts](site/lib/programs.ts) · [site/components/Programs.tsx](site/components/Programs.tsx) · [site/components/ProgramsInteractive.tsx](site/components/ProgramsInteractive.tsx) · [site/components/ProgramBenefits.tsx](site/components/ProgramBenefits.tsx)
 
 ### Seis pasos en 25 días
 
-El método explica qué ocurre a lo largo del reto. Los números grandes de contorno marcan el orden. La última tarjeta, en dorado, permite volver a los programas.
+El método presenta el recorrido del reto en una grilla interactiva de 3 × 2 sin secuestrar el desplazamiento vertical. Los números grandes de contorno marcan el orden y pasan a dorado sólido en el paso activo; la última tarjeta, en dorado, devuelve al visitante a los programas.
 
-**Secuencia.** Inscripción, Evaluación, Tu plan, Entrenás, Controles, Resultados. Cada paso de la lista conserva su título y una explicación breve.
+**Secuencia.** Inscripción, Evaluación, Tu plan, Entrenás, Controles, Resultados. Cada tarjeta reúne su etiqueta de etapa («Día 01» hasta «Cierre de ciclo»), su título y una explicación breve.
 
-**Movimiento en escritorio.** A partir de 960 px, si las animaciones están activadas, la sección queda fija mientras las tarjetas avanzan en horizontal al desplazarse por la página. El contador va del día 01 al 25 y la barra indica el progreso.
+**Interacción.** Al pasar el puntero, tocar o enfocar cada paso, se actualiza el contador dorado del día (`01` a `25`) y avanza la barra de progreso superior.
 
-**Otras pantallas.** En pantallas más chicas, los pasos se leen de arriba abajo. Con movimiento reducido en escritorio, las tarjetas se distribuyen en varias filas y se pueden leer sin la animación.
+**Adaptación.** La grilla pasa de tres columnas a dos a los 1040 px y a una a los 680 px, y mantiene la misma legibilidad con movimiento reducido.
 
 [site/components/Method.tsx](site/components/Method.tsx) · [site/components/Method.module.css](site/components/Method.module.css) · [db/textos.json](db/textos.json)
 
 ### Resultados y actividad reciente
 
-Las fotos de transformación muestran el antes y el después lado a lado. Desde la sección de Instagram se puede abrir la publicación o el reel original.
+Las fotos de transformación muestran el antes y el después lado a lado a todo color. Desde la sección de Instagram se puede abrir la publicación o el reel original.
 
-**Resultados.** Dos filas de imágenes avanzan en sentidos opuestos. Al pasar el puntero sobre una fila, esta se detiene. La sección incluye reseñas de Google, el hashtag de la comunidad y una aclaración sobre los resultados individuales.
+**Resultados.** Dos filas de imágenes avanzan en sentidos opuestos y se detienen al pasar el puntero. Una tarjeta de reseñas de Google (`4.8 ★`) acompaña el encabezado, mientras el enlace a Instagram y la aclaración sobre resultados individuales comparten el pie. Al activar cualquier foto se abre un cuadro de diálogo ampliado (se cierra con botón, clic afuera o Escape) que fija el fondo y devuelve el foco al cerrarse.
 
 **Instagram.** Mostrá hasta seis publicaciones. Si no entran todas, los controles avanzan de a una y se desactivan en el extremo correspondiente. El enlace al perfil sigue disponible cuando no hay publicaciones.
 
 [site/components/Results.tsx](site/components/Results.tsx) · [site/lib/useMarquee.ts](site/lib/useMarquee.ts) · [site/components/InstagramFeed.tsx](site/components/InstagramFeed.tsx)
 
-### Horarios y preguntas frecuentes
+### Horarios, equipo y preguntas frecuentes
 
-Antes de enviar un mensaje, el visitante puede consultar cuándo ir al gimnasio o abrir la respuesta a una pregunta concreta.
+Antes de enviar un mensaje, el visitante puede consultar cuándo ir al gimnasio, conocer a los entrenadores o abrir la respuesta a una pregunta concreta.
 
-**Horarios.** La línea de tiempo marca las franjas de apertura. El estado usa la hora de Buenos Aires y se actualiza cada minuto. Mostrá la hora del último ingreso junto a la duración de la clase, porque el gimnasio cierra más tarde.
+**Horarios.** La línea de tiempo se presenta dentro de una tarjeta enmarcada (`--ink-2`) con las franjas de apertura. El estado usa la hora de Buenos Aires y se actualiza cada minuto. La duración de las clases y la dirección aparecen en filas con borde fino junto al mapa enmarcado en dorado.
 
-**Cómo llegar.** La dirección también aparece escrita junto al mapa. Al tocar el mapa se abre la ficha del gimnasio en Google Maps. El enlace para consultar el recorrido queda a la vista.
+**Equipo.** Las tarjetas de los entrenadores se alinean en la misma altura con retratos cálidos que recuperan su saturación completa al pasar el puntero.
 
-**Preguntas.** Cada pregunta es un botón que indica si está desplegado y a qué respuesta corresponde. Al abrir otra pregunta, se cierra la anterior. Para otras consultas, hay un botón de WhatsApp.
+**Preguntas.** Cada pregunta lleva un índice en cursiva serif (`01`–`12`), indica si está desplegada y resalta su borde inferior en dorado mientras permanece abierta. Al abrir otra pregunta, se cierra la anterior. Para otras consultas, hay un botón de WhatsApp.
 
-[site/components/OpeningTimeline.tsx](site/components/OpeningTimeline.tsx) · [site/components/Visit.tsx](site/components/Visit.tsx) · [site/components/Faq.tsx](site/components/Faq.tsx) · [db/horarios.json](db/horarios.json)
+[site/components/OpeningTimeline.tsx](site/components/OpeningTimeline.tsx) · [site/components/Visit.tsx](site/components/Visit.tsx) · [site/components/Team.tsx](site/components/Team.tsx) · [site/components/Faq.tsx](site/components/Faq.tsx) · [db/horarios.json](db/horarios.json)
 
 ### De la portada al artículo
 

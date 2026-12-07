@@ -1,106 +1,65 @@
 "use client";
 
-import { useRef } from "react";
+import { useState } from "react";
 import { Icon } from "./Icon";
 import { Lines } from "./Lines";
-import { gsap, useGSAP } from "@/lib/gsap";
 import type { Content } from "@/lib/content";
 import styles from "./Method.module.css";
 
+const STEP_DAYS = ["01", "02", "03", "08", "15", "25"];
+
 export function Method({ t }: { t: Content["t"]["metodo"] }) {
   const steps = t.pasos;
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      const day = root.current!.querySelector<HTMLElement>("[data-day]")!;
-
-      mm.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
-        const track = root.current!.querySelector<HTMLElement>(`.${styles.track}`)!;
-        const distance = () => track.scrollWidth - window.innerWidth;
-
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: root.current,
-            pin: true,
-            scrub: 1,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              day.textContent = String(Math.round(1 + self.progress * 24)).padStart(2, "0");
-            },
-          },
-        });
-        tl.to(track, { x: () => -distance() }, 0).fromTo(`.${styles.bar}`, { scaleX: 0 }, { scaleX: 1 }, 0);
-
-        gsap.utils.toArray<HTMLElement>(`.${styles.step}`).forEach((step) => {
-          gsap.from(step.querySelector(`.${styles.num}`), {
-            yPercent: 60,
-            opacity: 0,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: step,
-              containerAnimation: tl,
-              start: "left 85%",
-              end: "left 45%",
-              scrub: true,
-            },
-          });
-        });
-      });
-
-      mm.add("(max-width: 959px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>(`.${styles.step}`).forEach((step) => {
-          gsap.from(step, {
-            opacity: 0,
-            y: 50,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: { trigger: step, start: "top 88%" },
-          });
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: root }
-  );
+  const [active, setActive] = useState(0);
+  const currentDay = STEP_DAYS[active] ?? steps[active]?.numero ?? "01";
+  const progress = ((active + 1) / steps.length) * 100;
 
   return (
-    <section className={styles.method} id="metodo" ref={root}>
-      <div className={styles.pin}>
-        <div className={`container ${styles.head}`}>
+    <section className={`section ${styles.method}`} id="metodo">
+      <div className="container">
+        <div className={styles.head}>
           <div>
-            <p className="eyebrow">
+            <p className="eyebrow" data-reveal>
               <span className="num">03</span> {t.antetitulo}
             </p>
             <h2 className="h2" data-lines>
               <Lines lines={t.titulo} />
             </h2>
           </div>
-          <div className={styles.day} aria-hidden="true">
+
+          <div className={styles.day} aria-live="polite">
             <span className={styles.dayLabel}>{t.dia}</span>
-            <span className={styles.dayNum} data-day>
-              01
-            </span>
+            <span className={styles.dayNum}>{currentDay}</span>
           </div>
         </div>
 
-        <ol className={styles.track}>
+        <div className={styles.rail} aria-hidden="true">
+          <div className={styles.railFill} style={{ width: `${progress}%` }} />
+        </div>
+
+        <ol className={styles.grid} data-reveal-stagger>
           {steps.map((s, i) => {
             const final = i === steps.length - 1;
+            const isActive = active === i;
+            const stageLabel = t.etapas[i] ?? `${t.dia} ${s.numero}`;
             return (
-              <li key={s.numero} className={`${styles.step} ${final ? styles.final : ""}`}>
-                <span className={styles.num}>{s.numero}</span>
+              <li
+                key={s.numero}
+                className={`${styles.step} ${final ? styles.final : ""} ${isActive ? styles.active : ""}`}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+                onFocus={() => setActive(i)}
+              >
+                <div className={styles.stepTop}>
+                  <span className={styles.num}>{s.numero}</span>
+                  <span className={styles.pill}>{stageLabel}</span>
+                </div>
                 <div>
                   <strong className={styles.title}>{s.titulo}</strong>
                   <p>{s.texto}</p>
                 </div>
                 {final && (
-                  <a className="btn btn--outline" href="#programas" style={{ alignSelf: "flex-start" }}>
+                  <a className={`btn ${styles.finalBtn}`} href="#programas">
                     <span>{t.boton}</span>
                     <Icon name="arrow" />
                   </a>
@@ -109,12 +68,6 @@ export function Method({ t }: { t: Content["t"]["metodo"] }) {
             );
           })}
         </ol>
-
-        <div className={`container ${styles.progress}`} aria-hidden="true">
-          <i className={styles.bar} />
-          <span>{t.dia} 01</span>
-          <span>{t.dia} 25</span>
-        </div>
       </div>
     </section>
   );

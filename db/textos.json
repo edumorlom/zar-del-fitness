@@ -89,7 +89,16 @@
       "en": "START THE CHALLENGE ✦ 25 DAYS ✦ BY RONALD MEDINA ✦ "
     },
     "dias": { "es": "días", "en": "days" },
-    "scroll": { "es": "Scroll", "en": "Scroll" }
+    "scroll": { "es": "Scroll", "en": "Scroll" },
+    "prueba": {
+      "trayectoria": { "es": "Trayectoria", "en": "Track record" },
+      "evaluadas": { "es": "+{cantidad} personas evaluadas", "en": "{cantidad}+ people assessed" },
+      "resenas": { "es": "Reseñas verificadas", "en": "Verified reviews" },
+      "modalidad": { "es": "Modalidad", "en": "Format" },
+      "modalidadValor": { "es": "Colegiales, CABA + Online", "en": "Buenos Aires + Online" },
+      "ciclo": { "es": "Ciclo del método", "en": "Method cycle" },
+      "cicloValor": { "es": "Resultados cada 25 días", "en": "Results every 25 days" }
+    }
   },
 
   "cinta": {
@@ -148,6 +157,9 @@
       "en": ["Personal Trainer · IPEF", "Obesity and metabolic diseases", "Sports supplementation", "Nutrition for muscle mass"]
     },
     "historia": { "es": "Conocé su historia", "en": "Watch Ronald's story" },
+    "leerMas": { "es": "Leer trayectoria completa", "en": "Read full story" },
+    "leerMenos": { "es": "Ocultar detalles", "en": "Show less" },
+    "prensaTitulo": { "es": "Reconocimientos y prensa", "en": "Awards & press" },
     "foto": {
       "es": "Ronald Medina en The VIP by Zar del Fitness, frente al logo del gimnasio",
       "en": "Ronald Medina at The VIP by Zar del Fitness, in front of the gym's logo"
@@ -178,6 +190,64 @@
     "verBeneficios": { "es": "Qué incluye", "en": "What’s included" },
     "inscribirme": { "es": "Inscribirme", "en": "Sign me up" },
     "quieroEmpezar": { "es": "Quiero empezar", "en": "I want to start" },
+    "filtros": {
+      "etiqueta": { "es": "Filtrar programas por modalidad", "en": "Filter programs by format" },
+      "todos": { "es": "Todos (4)", "en": "All (4)" },
+      "presencial": { "es": "Presencial · The VIP", "en": "In person · The VIP" },
+      "online": { "es": "Online · 25 Días", "en": "Online · 25 Days" }
+    },
+    "comparar": { "es": "Comparar planes", "en": "Compare plans" },
+    "cerrarComparar": { "es": "Ocultar comparativa", "en": "Hide comparison" },
+    "comparacion": {
+      "caracteristica": { "es": "Característica", "en": "Feature" },
+      "filas": [
+        {
+          "etiqueta": { "es": "Modalidad", "en": "Format" },
+          "valores": [
+            { "es": "Presencial · The VIP", "en": "In person · The VIP" },
+            { "es": "Presencial · The VIP", "en": "In person · The VIP" },
+            { "es": "100% Online · Argentina", "en": "100% Online · Argentina" },
+            { "es": "100% Online · Global", "en": "100% Online · Global" }
+          ]
+        },
+        {
+          "etiqueta": { "es": "Plan de entrenamiento y alimentación individual", "en": "Individual training & nutrition plan" },
+          "valores": [
+            { "es": "Incluido", "en": "Included" },
+            { "es": "Incluido", "en": "Included" },
+            { "es": "Incluido", "en": "Included" },
+            { "es": "Incluido", "en": "Included" }
+          ]
+        },
+        {
+          "etiqueta": { "es": "Acompañamiento", "en": "Coaching" },
+          "valores": [
+            { "es": "El Zar + 2 asistentes premium", "en": "The Zar + 2 premium assistants" },
+            { "es": "Asistentes (compartido)", "en": "Assistants (shared)" },
+            { "es": "Asistencia permanente por WhatsApp", "en": "Ongoing WhatsApp support" },
+            { "es": "Seguimiento por WhatsApp", "en": "WhatsApp follow-up" }
+          ]
+        },
+        {
+          "etiqueta": { "es": "Traumatólogo, bebidas premium y acceso con huella", "en": "Orthopedic doctor, premium drinks & fingerprint access" },
+          "valores": [
+            { "es": "Exclusivo", "en": "Exclusive" },
+            { "es": "—", "en": "—" },
+            { "es": "—", "en": "—" },
+            { "es": "—", "en": "—" }
+          ]
+        },
+        {
+          "etiqueta": { "es": "Pausa por viaje (hasta 1 semana) y amigo 1×/mes", "en": "Travel pause (up to 1 week) & friend 1×/month" },
+          "valores": [
+            { "es": "Incluido", "en": "Included" },
+            { "es": "—", "en": "—" },
+            { "es": "—", "en": "—" },
+            { "es": "—", "en": "—" }
+          ]
+        }
+      ]
+    },
     "ilustraciones": {
       "online": { "es": "Sistema Online de entrenamiento", "en": "Online training system" },
       "premium": { "es": "Sistema Premium de entrenamiento", "en": "Premium training system" },
@@ -202,6 +272,10 @@
       "en": ["25 days.", "*A before and after.*"]
     },
     "dia": { "es": "Día", "en": "Day" },
+    "etapas": {
+      "es": ["Día 01", "Día 02", "Día 03", "Días 04–14", "Día 15", "Cierre de ciclo"],
+      "en": ["Day 01", "Day 02", "Day 03", "Days 04–14", "Day 15", "End of cycle"]
+    },
     "boton": { "es": "Quiero mi plan", "en": "I want my plan" },
     "pasos": [
       {
@@ -262,6 +336,9 @@
     },
     "instagram": { "es": "Ver más en Instagram", "en": "See more on Instagram" },
     "google": { "es": "{puntaje} ★ · {cantidad} reseñas en Google", "en": "{puntaje} ★ · {cantidad} Google reviews" },
+    "googleEtiqueta": { "es": "{cantidad} reseñas verificadas en Google Maps", "en": "{cantidad} verified reviews on Google Maps" },
+    "ampliar": { "es": "Ampliar transformación", "en": "Enlarge transformation" },
+    "cerrar": { "es": "Cerrar imagen", "en": "Close image" },
     "aclaracion": {
       "es": "Fotos reales de alumnos del Zar. Cada cuerpo responde distinto: el resultado depende de tu punto de partida y de tu constancia.",
       "en": "Real photos of the Zar's clients. Every body responds differently: your result depends on your starting point and your consistency."

@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Icon } from "./Icon";
-import { Sparkles } from "./Sparkles";
 import { VideoButton } from "./motion/VideoButton";
 import { gsap, useGSAP, reducedMotion, finePointer } from "@/lib/gsap";
 import { Lines } from "./Lines";
@@ -11,17 +10,19 @@ import { Rich } from "./Rich";
 import type { Content } from "@/lib/content";
 import styles from "./Hero.module.css";
 
+type ProofItem = { label: string; value: string; href?: string };
+
 type HeroProps = {
   t: Content["t"]["inicio"];
   hashtag: { text: string; href: string };
   cta: { price: string; href: string };
   trailer: string;
   featuredPress: Content["featuredPress"];
-  chips: Content["heroChips"];
+  proof: ProofItem[];
   cursorVideo: string;
 };
 
-export function Hero({ t, hashtag, cta, trailer, featuredPress, chips, cursorVideo }: HeroProps) {
+export function Hero({ t, hashtag, cta, trailer, featuredPress, proof, cursorVideo }: HeroProps) {
   const root = useRef<HTMLElement>(null);
 
   // La intro (título, foto, sello, textos) es con CSS (Hero.module.css), para que arranque con la primera pintada.
@@ -54,11 +55,8 @@ export function Hero({ t, hashtag, cta, trailer, featuredPress, chips, cursorVid
 
   return (
     <section className={styles.hero} id="top" ref={root}>
-      <Sparkles className={styles.sparkles} />
       <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.bgWord} aria-hidden="true" data-speed="0.35">
-        ZAR
-      </div>
+      <div className={styles.gridlines} aria-hidden="true" />
 
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
@@ -139,13 +137,17 @@ export function Hero({ t, hashtag, cta, trailer, featuredPress, chips, cursorVid
       </div>
 
       <div className={`container ${styles.foot}`} data-hero-fade>
-        <span className={styles.scroll}>
-          <i /> {t.scroll}
-        </span>
-        <ul className={styles.chips}>
-          {chips.map((c) => (
-            <li key={c.label}>
-              {c.label} <span>{c.value}</span>
+        <ul className={styles.ledger}>
+          {proof.map((item) => (
+            <li key={item.label} className={styles.ledgerItem}>
+              <span className={styles.ledgerLabel}>{item.label}</span>
+              {item.href ? (
+                <a className={styles.ledgerVal} href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.value}
+                </a>
+              ) : (
+                <span className={styles.ledgerVal}>{item.value}</span>
+              )}
             </li>
           ))}
         </ul>
@@ -157,7 +159,9 @@ export function Hero({ t, hashtag, cta, trailer, featuredPress, chips, cursorVid
 function PressTag({ label, title }: { label: string; title: string }) {
   return (
     <>
-      <Icon name="spark" />
+      <span className={styles.tagBadge} aria-hidden="true">
+        <Icon name="spark" />
+      </span>
       <span>
         <strong>{label}</strong>
         <span>{title}</span>

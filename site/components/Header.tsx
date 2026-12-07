@@ -131,7 +131,7 @@ export function Header({ home, nav, announce, waInfo, login, labels, language, p
             {language.lang.toUpperCase()}
           </a>
 
-          <a className={`btn btn--gold btn--sm ${styles.login}`} href={login.href} data-magnetic>
+          <a className={`btn btn--outline btn--sm ${styles.login}`} href={login.href} data-magnetic>
             <span>{loginLabel}</span>
           </a>
 

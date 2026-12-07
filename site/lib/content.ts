@@ -147,6 +147,11 @@ function build(lang: Lang) {
     links,
     hashtag: { text: gimnasio.hashtag, href: links.hashtag },
     googleReviews: {
+      score: gimnasio.resenasGoogle.puntaje.toLocaleString(locales[lang].intl),
+      count: gimnasio.resenasGoogle.cantidad,
+      verifiedLabel: fill(t.resultados.googleEtiqueta, {
+        cantidad: gimnasio.resenasGoogle.cantidad,
+      }),
       text: fill(t.resultados.google, {
         puntaje: gimnasio.resenasGoogle.puntaje.toLocaleString(locales[lang].intl),
         cantidad: gimnasio.resenasGoogle.cantidad,

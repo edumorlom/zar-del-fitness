@@ -43,7 +43,12 @@ export function Faq({ t, faqs, askHref }: { t: Content["t"]["preguntas"]; faqs: 
                   aria-controls={`${id}-${i}`}
                   onClick={() => setOpen(isOpen ? null : i)}
                 >
-                  <span>{q}</span>
+                  <span className={styles.qText}>
+                    <span className={styles.qNum} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{q}</span>
+                  </span>
                   <span className={styles.icon}>
                     <Icon name="plus" className="" />
                   </span>

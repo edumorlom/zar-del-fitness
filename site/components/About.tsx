@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "./Icon";
 import { VideoButton } from "./motion/VideoButton";
+import { AboutBio } from "./AboutBio";
 import { Lines } from "./Lines";
 import { Rich } from "./Rich";
 import { content, stats, videos } from "@/lib/content";
@@ -8,8 +9,11 @@ import type { Lang } from "@/lib/i18n";
 import styles from "./About.module.css";
 
 export function About({ lang }: { lang: Lang }) {
-  const { t, peopleEvaluated } = content(lang);
+  const { t, peopleEvaluated, press } = content(lang);
   const z = t.elZar;
+  const [lead, ...rest] = z.parrafos;
+  const visible = rest.slice(0, 2);
+  const hidden = rest.slice(2);
   return (
     <section className={`section ${styles.about}`} id="zar">
       <div className={`container ${styles.grid}`}>
@@ -50,11 +54,25 @@ export function About({ lang }: { lang: Lang }) {
             <Lines lines={z.titulo} />
           </h2>
           <div className={styles.text} data-reveal>
-            {z.parrafos.map((p) => (
+            {lead && (
+              <p className={styles.lead}>
+                <Rich text={lead} />
+              </p>
+            )}
+            {visible.map((p) => (
               <p key={p}>
                 <Rich text={p} />
               </p>
             ))}
+            {hidden.length > 0 && (
+              <AboutBio moreLabel={z.leerMas} lessLabel={z.leerMenos}>
+                {hidden.map((p) => (
+                  <p key={p}>
+                    <Rich text={p} />
+                  </p>
+                ))}
+              </AboutBio>
+            )}
           </div>
           <ul className={styles.chips} data-reveal-stagger>
             {z.credenciales.map((c) => (
@@ -76,6 +94,23 @@ export function About({ lang }: { lang: Lang }) {
       </div>
 
       <div className="container">
+        <div className={styles.press} data-reveal>
+          <p className={styles.pressLabel}>{z.prensaTitulo}</p>
+          <ul className={styles.pressList}>
+            {press.map((item) => (
+              <li key={item.src} className={item.isAward ? styles.pressAward : undefined}>
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" title={item.title}>
+                    {item.src}
+                  </a>
+                ) : (
+                  <span title={item.title}>{item.src}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <blockquote className={styles.quote}>
           <p data-words>
             {`“${z.cita}”`.split(" ").map((w, i) => (

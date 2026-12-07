@@ -1,8 +1,8 @@
 # Zar del Fitness · Web design language
 
-[Illustrated edition](docs/design/Zar-del-Fitness-Design-Language.pdf) · [Español](DESIGN.es.md) · December 2, 2026
+[Illustrated edition](docs/design/Zar-del-Fitness-Design-Language.pdf) · [Español](DESIGN.es.md) · December 7, 2026
 
-The public site, member portal and email share black surfaces, metallic gold accents and a three-family type system. This guide describes the published website. Desktop examples were captured at 1440 × 900 and phone examples at 375 × 812.
+The public site, member portal and email share warm obsidian surfaces, champagne metallic gold accents and a three-family type system. This guide describes the published website. Desktop examples were captured at 1440 × 900 and phone examples at 375 × 812.
 
 ## The foundations
 
@@ -10,39 +10,41 @@ The public site, member portal and email share black surfaces, metallic gold acc
 
 A visitor meets the 25-day challenge and the coach in the same frame. The duration is the first gold phrase on the page. Ronald’s portrait gives the offer a recognizable face.
 
-**Read the opening in order.** Local training headline, challenge name, community hashtag, explanation, enrollment. The price belongs inside the enrollment action.
+**Read the opening in order.** Local training headline, challenge name, community hashtag, explanation, enrollment. The price belongs inside the enrollment action. A four-column proof ledger anchors the foot of the hero with track record, Google reviews, modality and cycle length.
 
-**Keep the identity visible.** The wordmark identifies the site in the header. The arch frames the hero photograph, and the circular 25-day seal overlaps its lower edge.
+**Keep the identity visible.** The wordmark identifies the site in the header. An obsidian announcement strip with a champagne hairline preserves gold focus for the hero title and primary CTA. The arch frames the hero photograph on a calm studio spotlight with subtle center hairlines, and the circular 25-day seal overlaps its lower edge.
 
-**Move from interest to evidence.** The introduction leads into Ronald’s biography, program choices, the method and actual client transformations.
+**Move from interest to evidence.** A single horizontal architectural ticker leads into Ronald’s scannable biography and press bar, filterable program choices, the interactive 25-day method and actual client transformations.
 
-[site/components/HomePage.tsx](site/components/HomePage.tsx) · [site/components/Hero.tsx](site/components/Hero.tsx)
+[site/components/HomePage.tsx](site/components/HomePage.tsx) · [site/components/Hero.tsx](site/components/Hero.tsx) · [site/components/Marquee.tsx](site/components/Marquee.tsx)
 
-### Black, silver and gold
+### Warm obsidian, silver and champagne gold
 
-Black gives photography and gold room to stand out. The neutral steps separate page, panel and field. Use the text colors for headings, reading copy and supporting details.
+Warm obsidian surfaces give photography and metallic gold room to stand out, backed by an ultra-subtle tactile film grain (`body::before`, 3% opacity). The neutral steps separate page, panel and card. Use the text colors for headings, reading copy and supporting details.
 
 | Token | Value |
 | --- | --- |
-| `--black` | `#000000` |
-| `--ink` | `#131313` |
-| `--ink-2` | `#1b1b1b` |
-| `--ink-3` | `#242424` |
-| `--gold` | `#988858` |
-| `--gold-deep` | `#a7892f` |
+| `--black` | `#060605` |
+| `--ink` | `#0e0d0b` |
+| `--ink-2` | `#151411` |
+| `--ink-3` | `#1d1b17` |
+| `--gold` | `#a6925c` |
+| `--gold-deep` | `#9d7f2c` |
 | `--gold-bright` | `#d6a61d` |
-| `--gold-light` | `#e7c152` |
-| `--gold-pale` | `#f3e3ad` |
-| `--silver` | `#dcdcdc` |
-| `--white` | `#ffffff` |
-| `--muted` | `#a3a3a3` |
-| `--muted-2` | `#7a7a7a` |
-| `--line` | `rgba(220, 220, 220, 0.12)` |
-| `--line-gold` | `rgba(152, 136, 88, 0.35)` |
+| `--gold-light` | `#e8c661` |
+| `--gold-pale` | `#f5e7ba` |
+| `--silver` | `#d4d1ca` |
+| `--white` | `#f7f5f0` |
+| `--muted` | `#98938a` |
+| `--muted-2` | `#6b665e` |
+| `--line` | `rgba(247, 245, 240, 0.09)` |
+| `--line-strong` | `rgba(247, 245, 240, 0.16)` |
+| `--line-gold` | `rgba(214, 178, 94, 0.28)` |
+| `--line-gold-strong` | `rgba(232, 198, 97, 0.55)` |
 
-**Edges.** A neutral divider uses silver at 12% opacity. A gold edge uses the base gold at 35%. Both depend on the surface underneath.
+**Edges.** Neutral hairlines use warm white at 9% opacity (`--line`) and 16% for interactive chrome (`--line-strong`). Gold edges use champagne gold at 28% (`--line-gold`) and 55% for featured or active states (`--line-gold-strong`).
 
-**Fills.** Primary buttons use the shorter 120° gradient from deep gold through light gold to base gold. Their labels are black. The seven-stop 110° gradient is reserved for metallic text and decorative details.
+**Fills.** Primary buttons use the 125° brushed-gold gradient (`#b89432` → `--gold-light` → `#b5943c`) with obsidian labels. The seven-stop 110° gradient is reserved for metallic text and decorative highlights.
 
 [site/app/globals.css](site/app/globals.css)
 
@@ -74,11 +76,11 @@ The silhouette distinguishes an action from an image, an editable value or a gro
 
 A 1320px container and fluid side gutters line up the public sections. Each component changes layout at the width its content needs.
 
-**1260px and below.** Public destinations move into the menu. The header keeps the language switch and portal entry. The announcement loses its separate sign-up label at 560px.
+**1260px and below.** Public destinations move from the pill-framed desktop navigation bar into the menu. The header keeps the language switch and outline portal entry. The obsidian announcement bar loses its separate sign-up label at 560px.
 
-**1240px and 700px.** Program cards move to two columns at 1240px and one at 700px. The Premium benefits list becomes a disclosure in the one-column layout.
+**1240px and 700px.** Program cards move to two columns at 1240px and one at 700px (filtering by modality centers two columns on desktop). The Premium benefits list becomes a disclosure in the one-column layout.
 
-**900px and below.** The homepage hero, biography and FAQ stack. Global gutters scale between 16px and 48px. Public sections use 88–168px of vertical padding where the shared section class applies.
+**900px and below.** The homepage hero, biography and FAQ stack, and the hero proof ledger moves from four columns to a 2×2 grid. Global gutters scale between 18px and 48px. Public sections use 80–148px of vertical padding where the shared section class applies. Standard card radii are 18px (`--radius`) and 22px (`--radius-lg`).
 
 [site/app/globals.css](site/app/globals.css) · [site/components/Header.module.css](site/components/Header.module.css) · [site/components/Programs.module.css](site/components/Programs.module.css)
 
@@ -96,59 +98,59 @@ The challenge name and the price arrive before the portrait. Spanish and English
 
 ### The coach behind the challenge
 
-The biography gives Ronald’s name, his gym and his credentials a place beside the current photograph. The smaller Funcional Magazine cover adds context to the portrait.
+The biography gives Ronald’s name, his gym and his credentials a place beside the current photograph. The smaller Funcional Magazine cover sits flush beside the portrait.
 
 **Photography.** Use the current gym portrait in the biography. Keep the image description specific to Ronald and The VIP. The homepage campaign uses a separate photograph.
 
-**Credentials.** His biography, qualification chips and story video have distinct roles. Follow them with the personal quotation and the figures for evaluations, cycle length and awards.
+**Credentials and press.** An editorial lead and two opening paragraphs introduce Ronald immediately, while an accessible “Read full story” disclosure reveals the extended biography without hiding it from the document. Qualification chips and the story video follow, leading into a press recognition bar (Emmy® 2024, TN, Olé, Pronto, Funcional Magazine, TV), the personal quotation and a gold-ruled metric ledger for evaluations, cycle length and awards.
 
-[site/components/About.tsx](site/components/About.tsx) · [db/textos.json](db/textos.json) · [db/trayectoria.json](db/trayectoria.json)
+[site/components/About.tsx](site/components/About.tsx) · [site/components/AboutBio.tsx](site/components/AboutBio.tsx) · [db/textos.json](db/textos.json) · [db/trayectoria.json](db/trayectoria.json)
 
 ### Four ways to train
 
-The four program cards share a reading order. A visitor can compare the type of training, price and inclusions before opening enrollment.
+The four program cards share an architectural reading order, paired with a modality filter (`All` / `In person · The VIP` / `Online · 25 Days`) and an expandable side-by-side comparison matrix.
 
-**Read a card.** Program artwork, modality, title, amount, billing terms, description, benefits and action. The local and international offers keep their own currency.
+**Read a card.** Modality tag and editorial index (or exclusivity badge), title, gold price separated by a hairline rule, billing terms, concise summary, benefits and full-width bottom action. Local and international offers keep their own currency.
 
-**Premium.** A ribbon, stronger gold edge and filled enrollment button identify the featured plan. At 700px and below, “Qué incluye” opens the longer list inside its card.
+**Premium.** A 3px brushed-gold top accent bar, champagne hairline frame (`--line-gold-strong`), subtle overhead radial warmth and filled enrollment button identify the featured plan without distracting border animations. At 700px and below, “Qué incluye” / “What’s included” opens the benefits list inside its card.
 
 **Enrollment.** Keep each CTA attached to its own plan and prefilled WhatsApp message. Use the offer data wherever the same price appears elsewhere on the site.
 
-[db/planes.json](db/planes.json) · [site/lib/programs.ts](site/lib/programs.ts) · [site/components/Programs.tsx](site/components/Programs.tsx) · [site/components/ProgramBenefits.tsx](site/components/ProgramBenefits.tsx)
+[db/planes.json](db/planes.json) · [site/lib/programs.ts](site/lib/programs.ts) · [site/components/Programs.tsx](site/components/Programs.tsx) · [site/components/ProgramsInteractive.tsx](site/components/ProgramsInteractive.tsx) · [site/components/ProgramBenefits.tsx](site/components/ProgramBenefits.tsx)
 
 ### Six steps in 25 days
 
-The method turns the length of the challenge into a sequence. Large outlined numerals establish order, and the final gold card takes the visitor back to the programs.
+The method turns the length of the challenge into an interactive 3×2 editorial grid without scroll-jacking. Large outlined numerals establish order, filling with champagne gold on the active step, and the final gold card takes the visitor back to the programs.
 
-**Sequence.** Inscripción, Evaluación, Tu plan, Entrenás, Controles, Resultados. Keep the title and short explanation together in each ordered-list item.
+**Sequence.** Inscripción, Evaluación, Tu plan, Entrenás, Controles, Resultados. Each card carries its stage pill (`Day 01` through `End of cycle`), title and short explanation.
 
-**Desktop motion.** At 960px and above with motion enabled, a pinned horizontal track follows the scroll. The day counter moves from 01 to 25 and the progress rule fills.
+**Interaction.** Hovering, clicking or focusing any step updates the oversized gold day readout (`01` to `25`) and advances the champagne progress rail across the full container width.
 
-**Other layouts.** On smaller screens the steps follow the page vertically. With reduced motion the desktop track wraps and the visitor can read the sequence without the pinned animation.
+**Responsive layouts.** The grid moves from three columns to two at 1040px and one at 680px, staying equally readable with reduced motion enabled.
 
 [site/components/Method.tsx](site/components/Method.tsx) · [site/components/Method.module.css](site/components/Method.module.css) · [db/textos.json](db/textos.json)
 
 ### Results and recent activity
 
-Transformation photographs show the two moments side by side. The Instagram section takes visitors to the original posts and reels.
+Transformation photographs show the two moments side by side in full natural color. The Instagram section takes visitors to the original posts and reels.
 
-**Results.** Two image tracks move in opposite directions. Hover pauses a track. The section includes Google reviews, the community hashtag and the qualification about individual results.
+**Results.** Two image tracks move in opposite directions; hover pauses a track. An integrated Google Reviews trust card (`4.8 ★`) sits in the section header beside the title, while the Instagram link and individual-results qualification share the footer row. Activating any transformation opens an accessible lightbox dialog (dismissible with the close button, backdrop click or Escape) that locks page scroll and restores focus on close.
 
 **Instagram.** Show up to six posts. When the track overflows, its controls advance one item and disable at the ends. The profile link stays available when the feed has no posts.
 
 [site/components/Results.tsx](site/components/Results.tsx) · [site/lib/useMarquee.ts](site/lib/useMarquee.ts) · [site/components/InstagramFeed.tsx](site/components/InstagramFeed.tsx)
 
-### Hours and questions
+### Hours, team and questions
 
-The schedule and FAQ answer two different questions before a visitor sends a message. The schedule explains when to come in. The FAQ lets someone open the detail they need.
+The schedule, coaches and FAQ answer practical questions before a visitor sends a message.
 
-**Opening hours.** The timeline marks the opening intervals. Its status uses Buenos Aires time and refreshes each minute. Show the last admission alongside class length, since the doors stay open beyond the last entry.
+**Opening hours.** The timeline sits inside a framed obsidian card (`--ink-2`) and marks the opening intervals. Its status uses Buenos Aires time and refreshes each minute. Class length and street address sit in hairline-bordered detail rows beside the dark-framed Google Maps card.
 
-**Getting there.** The street address stays in text beside the map. The map surface opens the gym’s Google Maps listing, and the directions action remains available.
+**Team.** Coach cards align cleanly across the grid with warm portrait toning that brightens to full color on hover.
 
-**Questions.** Each question is a button with an expanded state and a reference to its answer. Opening another question closes the previous answer. A separate WhatsApp action handles follow-up questions.
+**Questions.** Each question carries an italic serif index (`01`–`12`), an expanded state and a reference to its answer, shifting its bottom rule to champagne gold while open. Opening another question closes the previous answer. A separate WhatsApp action handles follow-up questions.
 
-[site/components/OpeningTimeline.tsx](site/components/OpeningTimeline.tsx) · [site/components/Visit.tsx](site/components/Visit.tsx) · [site/components/Faq.tsx](site/components/Faq.tsx) · [db/horarios.json](db/horarios.json)
+[site/components/OpeningTimeline.tsx](site/components/OpeningTimeline.tsx) · [site/components/Visit.tsx](site/components/Visit.tsx) · [site/components/Team.tsx](site/components/Team.tsx) · [site/components/Faq.tsx](site/components/Faq.tsx) · [db/horarios.json](db/horarios.json)
 
 ### From cover to article
 
