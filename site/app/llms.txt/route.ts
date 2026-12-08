@@ -5,7 +5,8 @@ import { fill, type Lang } from "@/lib/i18n";
 import { LEGAL_IDS } from "@/lib/public-routes";
 import { legalDocs } from "@/lib/legal";
 import { episodes } from "@/lib/podcasts";
-import { abs } from "@/lib/site-address";
+import { abs, portalLogin, portalUrl } from "@/lib/site-address";
+import { DAYS_AHEAD, MAX_DAILY_APPOINTMENTS, SLOT_MINUTES } from "~/lib/slots";
 
 export const dynamic = "force-static";
 
@@ -19,16 +20,60 @@ function programLines(lang: Lang, withTag = false) {
   });
 }
 
+function gymHours(lang: Lang) {
+  const { t, schedule } = content(lang);
+  return fill(t.seo.llms.horario, {
+    dias: schedule.daysLabel,
+    franjas: schedule.slots.map((s) => s.label).join(` ${t.horario.y} `),
+    duracion: schedule.classLength,
+    ultimoIngreso: schedule.lastEntries,
+  });
+}
+
 function gymLines(lang: Lang) {
-  const { t, contact, pages, schedule } = content(lang);
+  const { t, contact, pages } = content(lang);
   return [
     `- [${t.menu.gym}: ${t.visita.antetitulo}](${abs(`${pages.home}#gym`)}): ${contact.address}.`,
-    `- ${fill(t.seo.llms.horario, {
-      dias: schedule.daysLabel,
-      franjas: schedule.slots.map((s) => s.label).join(` ${t.horario.y} `),
-      duracion: schedule.classLength,
-      ultimoIngreso: schedule.lastEntries,
-    })}`,
+    `- ${gymHours(lang)}`,
+  ];
+}
+
+function faqLines(lang: Lang, heading: string) {
+  const { t, faqs, contact, links, pages, programs } = content(lang);
+  const llms = t.seo.llms;
+  const prices = programs.map((p) => `${p.title} (${p.displayPrice}${p.monthly ? ` ${llms.porMes}` : ""})`);
+  const values = {
+    precios: new Intl.ListFormat(lang).format(prices),
+    programas: abs(`${pages.home}#programas`),
+    direccion: contact.address,
+    mapa: links.googleMaps,
+    horario: gymHours(lang),
+    telefono: contact.phone,
+    whatsapp: contact.phoneHref,
+    ingreso: portalLogin,
+    progreso: `${portalUrl}/mi-progreso`,
+    medidas: `${portalUrl}/mi-progreso/evaluaciones`,
+    turno: `${portalUrl}/turno`,
+    datos: `${portalUrl}/mis-datos`,
+    privacidad: abs(pages.privacidad),
+    terminos: abs(pages.terminos),
+    diasTurno: DAYS_AHEAD,
+    cupoTurnos: MAX_DAILY_APPOINTMENTS,
+    minutosTurno: SLOT_MINUTES,
+  };
+
+  return [
+    `${heading} ${llms.preguntas}`,
+    "",
+    ...llms.faqSecciones.flatMap(({ titulo, preguntas }) => [
+      `${heading}# ${titulo}`,
+      "",
+      ...preguntas.map(({ pregunta, respuesta }) => `- **${pregunta}** ${fill(respuesta, values)}`),
+      "",
+    ]),
+    `${heading}# ${llms.preguntasSitio}`,
+    "",
+    ...faqs.map(({ q, a }) => `- **${q}** ${a}`),
   ];
 }
 
@@ -64,7 +109,7 @@ function legalLines(lang: Lang) {
 // /llms.txt (llmstxt.org): el sitio resumido en Markdown para ChatGPT, Claude y otros asistentes.
 // Sale de db/, como el resto del sitio (los textos en inglés también): no hay que editarlo a mano.
 export function GET() {
-  const { t, contact, faqs, pages } = content("es");
+  const { t, contact, pages } = content("es");
   const en = content("en");
   const resumen = (lang: Lang) =>
     fill(content(lang).t.seo.llms.resumen, { direccion: contact.address, telefono: contact.phone, link: contact.phoneHref });
@@ -74,6 +119,8 @@ export function GET() {
     `> ${t.inicio.descripcion}`,
     "",
     resumen("es"),
+    "",
+    `- [${t.encabezado.miPortal} · ${t.encabezado.ingresar}](${portalLogin}): ${t.seo.llms.portalIntro}`,
     "",
     t.seo.llms.lgbt,
     "",
@@ -93,11 +140,9 @@ export function GET() {
     "",
     ...gymLines("es"),
     "",
+    ...faqLines("es", "##"),
+    "",
     ...ronaldLines("es", "##"),
-    "",
-    `## ${t.seo.llms.preguntas}`,
-    "",
-    ...faqs.map(({ q, a }) => `- ${q} ${a}`),
     "",
     `## ${t.menu.blog}`,
     "",
@@ -121,6 +166,7 @@ export function GET() {
     en.t.seo.llms.lgbt,
     "",
     `- [${en.t.seo.llms.otroIdioma}](${abs(en.pages.home)}): ${en.t.seo.inicio.descripcion}`,
+    `- [${en.t.encabezado.miPortal} · ${en.t.encabezado.ingresar}](${portalLogin}): ${en.t.seo.llms.portalIntro}`,
     "",
     `### ${en.t.seo.llms.servicios}`,
     "",
@@ -139,6 +185,8 @@ export function GET() {
     ...posts.en.filter((p) => !p.listed).map((p) => `- [${p.title}](${abs(p.path)}): ${p.description}`),
     `- [${en.t.menu.podcasts}](${abs(en.pages.podcasts)}): ${en.t.seo.llms.podcasts}`,
     ...legalLines("en"),
+    "",
+    ...faqLines("en", "###"),
     "",
     ...ronaldLines("en", "###"),
     "",

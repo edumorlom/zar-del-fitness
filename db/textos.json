@@ -602,22 +602,26 @@
         "en": "Personal training with Ronald Medina at The VIP ({direccion}) and the online 25-Day Challenge, from any country. Sign-ups and questions go through WhatsApp: {telefono} ({link})."
       },
       "programas": { "es": "Programas", "en": "Programs" },
-      "servicios": { "es": "Servicios, productos y precios", "en": "Services, products and prices" },
+      "servicios": { "es": "Servicios de entrenamiento, planes y precios", "en": "Training services, plans and prices" },
+      "portalIntro": {
+        "es": "Portal privado para clientes registrados. Consultá tus evaluaciones, tu plan de alimentación, tus fotos, tus turnos y, si tenés un Premium activo, la renovación de tu pase.",
+        "en": "Private portal for registered clients. View assessments, your nutrition plan, photos and appointments, and renew your pass if you have an active Premium plan."
+      },
       "pagos": {
-        "es": "Se puede pagar en persona, con tarjeta, en efectivo, por transferencia o con Mercado Pago.",
-        "en": "You can pay in person, by card, in cash, by bank transfer or with Mercado Pago."
+        "es": "Los planes se pueden pagar en efectivo, con tarjeta o por transferencia. Los clientes Premium activos también pueden renovar su pase con Mercado Pago desde Mi Portal.",
+        "en": "Plans can be paid for in cash, by card or by bank transfer. Active Premium clients can also renew their pass through Mercado Pago in My Portal."
       },
       "supervision": {
         "es": "No se puede entrenar por cuenta propia: siempre hay un entrenador personal supervisando.",
         "en": "You can't train on your own: a personal trainer always supervises the session."
       },
       "visitas": {
-        "es": "No se puede conocer el local ni las instalaciones sin ser miembro.",
-        "en": "You can't visit the gym or its facilities unless you are a member."
+        "es": "The VIP es para miembros. La única modalidad de prueba es el día de invitado sin costo que un miembro Premium puede ofrecer una vez al mes.",
+        "en": "The VIP is for members. The only trial option is the free guest day a Premium member can offer once a month."
       },
       "turnos": {
-        "es": "Los clientes pueden pedir turnos de control para los viernes. El administrador puede reprogramar un turno para cualquier día y horario libre.",
-        "en": "Clients can book check-ins for Fridays. An administrator can reschedule an appointment for any available day and time."
+        "es": "Los clientes pueden pedir turnos de evaluación para los viernes. El equipo confirma los pedidos y el administrador puede reprogramarlos a otro horario futuro disponible.",
+        "en": "Clients can request Friday assessment appointments. The team confirms requests, and an administrator can reschedule them to another available future time."
       },
       "incluye": { "es": "Incluye", "en": "Includes" },
       "beneficiosMovil": {
@@ -632,6 +636,369 @@
         "en": "Hours: {dias}, {franjas} (Buenos Aires time). ~{duracion} classes; last entry {ultimoIngreso}."
       },
       "preguntas": { "es": "Preguntas frecuentes", "en": "Frequently asked questions" },
+      "preguntasSitio": { "es": "Más preguntas del sitio", "en": "More questions from the website" },
+      "faqSecciones": [
+        {
+          "titulo": { "es": "Planes, precios e inscripción", "en": "Plans, prices and enrollment" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Qué servicios ofrece Zar del Fitness?", "en": "What services does Zar del Fitness offer?" },
+              "respuesta": {
+                "es": "Ronald Medina y su equipo ofrecen entrenamiento personal presencial en The VIP, en Colegiales, y entrenamiento online para Argentina y el exterior. Los planes combinan evaluación, entrenamiento personalizado, orientación alimentaria y seguimiento. El acompañamiento, la frecuencia de los controles y los beneficios dependen del programa. [Ver los cuatro planes]({programas}).",
+                "en": "Ronald Medina and his team offer in-person personal training at The VIP in Colegiales and online coaching for clients in Argentina and abroad. Plans combine assessment, personalized training, nutrition guidance and follow-up. Coaching, check-in frequency and benefits depend on the program. [See all four plans]({programas})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cuánto cuesta cada plan y en qué moneda se cobra?", "en": "How much does each plan cost and what currency is it billed in?" },
+              "respuesta": {
+                "es": "Precios publicados: {precios}. Los planes en pesos argentinos muestran precios finales. El programa para el exterior se cobra en dólares estadounidenses. [Ver los programas]({programas}).",
+                "en": "Published prices are {precios}. The Argentine peso prices are final prices. The program for clients abroad is billed in US dollars. [See the programs]({programas})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo me inscribo o elijo un plan?", "en": "How do I enroll or choose a plan?" },
+              "respuesta": {
+                "es": "Elegí el programa en la web y tocá el botón de inscripción para abrir WhatsApp con el nombre del plan. También podés escribir al {telefono} y contarle al equipo dónde querés entrenar, tu nivel y tu objetivo. El equipo te orienta en la elección y coordina la inscripción. [Escribir por WhatsApp]({whatsapp}).",
+                "en": "Choose a program on the website and tap its sign-up button to open WhatsApp with the plan name. You can also message {telefono} and tell the team where you want to train, your experience level and your goal. The team can help you choose and arrange enrollment. [Message on WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué incluye el acompañamiento nutricional?", "en": "What does nutrition support include?" },
+              "respuesta": {
+                "es": "El equipo prepara orientación alimentaria individual según tu objetivo. En los planes que incluyen orientación de suplementación, el equipo la adapta a lo que corresponda para tu entrenamiento. Para asesoramiento clínico o un plan nutricional por una condición de salud, consultá a un médico o a un licenciado en nutrición. [Términos y condiciones]({terminos}).",
+                "en": "The team provides individual nutrition guidance based on your goal. In programs that include supplement guidance, the team tailors it to your training needs. For clinical advice or a nutrition plan related to a health condition, speak with a doctor or a registered nutrition professional. [Terms and conditions]({terminos})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué tengo que presentar antes de empezar y qué pasa si soy menor de edad?", "en": "What do I need before starting, and what if I’m under 18?" },
+              "respuesta": {
+                "es": "Para entrenar presencial u online, completás la declaración de aptitud física. Actualizala si cambia tu salud y al menos una vez al año. Si la declaración lo indica o el coach lo solicita, presentá un certificado médico. Para menores de 18, la madre, el padre o el tutor autoriza por escrito, completa la declaración para menores y acepta los términos. [Términos y condiciones]({terminos}).",
+                "en": "Complete a fitness declaration before training in person or online. Update it if your health changes and at least once a year. Provide a medical clearance certificate if the declaration indicates one or your coach asks for it. For clients under 18, a parent or legal guardian provides written permission, completes the declaration for minors and accepts the terms. [Terms and conditions]({terminos})."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Entrenamiento presencial en The VIP", "en": "In-person training at The VIP" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Qué incluye el Sistema Premium?", "en": "What does the Premium System include?" },
+              "respuesta": {
+                "es": "Incluye entrenamiento personalizado con Ronald Medina y dos asistentes premium, consulta antropométrica, evaluación física, plan de alimentación y orientación de suplementación, y acceso a The VIP. También incluye hidratación, bebidas premium sujetas a disponibilidad, acceso a un médico traumatólogo, un invitado mensual y la opción de pausar hasta una semana por viaje o fuerza mayor. La entrada con huella es opcional. [Ver programas]({programas}).",
+                "en": "It includes personalized training with Ronald Medina and two premium assistants, a body composition consultation, a physical assessment, a nutrition plan and supplement guidance, and access to The VIP. It also includes hydration, premium drinks subject to availability, access to an orthopedic doctor, one guest day a month and the option to pause for up to a week for travel or circumstances beyond your control. Fingerprint entry is optional. [See the programs]({programas})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué incluye el Sistema General Dirigido?", "en": "What does the Guided General System include?" },
+              "respuesta": {
+                "es": "Entrenás en The VIP con una rutina personalizada y supervisión de los asistentes del Zar, compartiendo el turno con otros alumnos. Incluye la consulta inicial de peso, estatura y porcentaje de grasa, controles mensuales con cita previa y plan de alimentación individual. El acceso es por clave y elegís cuándo entrenar dentro de las franjas del gimnasio. [Ver programas]({programas}).",
+                "en": "You train at The VIP on an individual routine under the Zar's assistants' supervision, sharing the session with other clients. It includes an initial assessment of weight, height and body fat percentage, monthly check-ins by appointment and an individual nutrition plan. You enter by code and choose when to train within gym hours. [See the programs]({programas})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Dónde queda The VIP y en qué horarios puedo entrenar?", "en": "Where is The VIP and when can I train?" },
+              "respuesta": {
+                "es": "The VIP by Zar del Fitness queda en {direccion}, Buenos Aires. Podés llegar cuando te convenga dentro de las franjas de atención y hasta el último ingreso de cada franja. Durante el entrenamiento te supervisa un entrenador. {horario} [Ver ubicación en Google Maps]({mapa}).",
+                "en": "The VIP by Zar del Fitness is at {direccion}, Buenos Aires. You can arrive whenever it suits you during gym hours, up to the last entry time for each opening period. A trainer supervises your workout. {horario} [See the gym on Google Maps]({mapa})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Tengo que reservar un horario para entrenar o avisar si llego tarde?", "en": "Do I need to book a workout time or tell the gym if I’m running late?" },
+              "respuesta": {
+                "es": "Para el entrenamiento habitual, la llegada es libre dentro de los horarios de The VIP. Elegís cada día cuándo venir, respetando el último ingreso. Los turnos con hora confirmada corresponden a las evaluaciones. [Pedir un turno de evaluación]({turno}).",
+                "en": "For your regular workouts, come in at a time of your choosing during The VIP's opening hours, before last entry. Confirmed appointment times apply to assessments. [Request an assessment]({turno})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Puedo visitar The VIP antes de inscribirme, hacer una prueba o pagar por un día?", "en": "Can I tour The VIP, try a class or buy a day pass before enrolling?" },
+              "respuesta": {
+                "es": "El acceso habitual es para miembros inscritos. La única prueba disponible es el día de invitado que puede ofrecerte un miembro Premium. Antes de inscribirte podés ver los planes y consultar al equipo por WhatsApp. [Ver programas]({programas}) · [WhatsApp]({whatsapp}).",
+                "en": "Regular gym access is for enrolled members. The only trial available is the guest day a Premium member can offer you. Before enrolling, you can review the plans and ask the team questions on WhatsApp. [See the programs]({programas}) · [WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo funciona el día de invitado del Sistema Premium?", "en": "How does the Premium System guest day work?" },
+              "respuesta": {
+                "es": "Un cliente Premium puede invitar a una persona a un día de prueba sin costo una vez al mes. La persona invitada completa la declaración de aptitud física y acepta los términos antes de entrenar. [Consultar al equipo por WhatsApp]({whatsapp}).",
+                "en": "A Premium client can bring one person for a free trial day once a month. The guest completes a fitness declaration and accepts the terms before training. [Ask the team on WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué bebidas ofrece Premium y para qué sirve el acceso al traumatólogo?", "en": "What drinks come with Premium, and how does access to the orthopedic doctor work?" },
+              "respuesta": {
+                "es": "El plan anuncia agua con y sin gas, y bebidas premium como pre-entreno, aminoácidos y proteína de suero, sujetas a disponibilidad. El servicio de traumatología está reservado a alumnos Premium. El profesional atiende bajo su propia responsabilidad profesional. Escribile al equipo para consultar cómo coordinar la atención. [WhatsApp]({whatsapp}).",
+                "en": "The plan lists sparkling and still water, plus premium drinks such as pre-workout, amino acids and whey protein, subject to availability. The orthopedic doctor is available to Premium clients and provides care under their own professional responsibility. Ask the team how to arrange a consultation. [WhatsApp]({whatsapp})."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Retos online y seguimiento a distancia", "en": "Online challenges and remote coaching" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Cuál es la diferencia entre el Reto de los 25 días y el Reto Internacional?", "en": "How do the 25-Day Challenge and International Challenge differ?" },
+              "respuesta": {
+                "es": "El Reto de los 25 días para Argentina se publica en ARS. El Reto Internacional está orientado a quienes entrenan desde el exterior y se publica en USD. Ambos ofrecen evaluación remota, un plan de entrenamiento, orientación alimentaria individual y seguimiento por WhatsApp. El equipo contempla suplementación según el programa y lo que necesites. [Ver los planes y precios]({programas}).",
+                "en": "The 25-Day Challenge for Argentina is priced in ARS. The International Challenge is intended for clients training abroad and is priced in USD. Both include remote assessment, a training plan, individual nutrition guidance and WhatsApp follow-up. The team considers supplement guidance based on the program and your needs. [See plans and prices]({programas})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo empieza el reto y qué revisa el equipo en los días 1, 15 y 25?", "en": "How does the challenge start and what does the team review on days 1, 15 and 25?" },
+              "respuesta": {
+                "es": "Al inscribirte completás un cuestionario sobre tus objetivos, hábitos y antecedentes. Con la evaluación a distancia el equipo adapta tu entrenamiento y alimentación. Enviás fotos y tu peso al inicio, en el control intermedio y al cierre del ciclo. El equipo revisa la evolución y ajusta el plan cuando corresponde.",
+                "en": "At enrollment, you fill out a questionnaire about your goals, habits and history. The team uses the remote assessment to tailor your training and nutrition. You send photos and your weight at the start, at the midway check-in and at the end of the cycle. The team reviews your progress and adjusts the plan when needed."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Por dónde recibo la rutina y los videos y hago los controles del reto online?", "en": "Where do I get my online workout plan and videos and complete my check-ins?" },
+              "respuesta": {
+                "es": "En los dos retos online, Mi Portal es el canal para recibir la rutina y los videos y hacer el seguimiento de fotos y peso. Entrá con el correo que registraste al inscribirte. Tu coach te indica cómo acceder al material y completar cada control. [Entrar a Mi Portal]({ingreso}).",
+                "en": "For both online challenges, My Portal is where we provide your workout plan and videos and track your photos and weight. Sign in with the email address you used to enroll. Your coach will explain how to access the materials and complete each check-in. [Sign in to My Portal]({ingreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Necesito ir a The VIP o comprar equipo para entrenar online?", "en": "Do I need to visit The VIP or buy equipment for online training?" },
+              "respuesta": {
+                "es": "Entrenás a tu ritmo con videos en casa o en tu propio gimnasio. Necesitás conexión a internet y un lugar seguro para entrenar. Contale al equipo con qué equipamiento contás al inscribirte para que adapte la rutina a tu espacio, nivel y objetivo.",
+                "en": "You follow video workouts at your own pace, at home or at your own gym. You need internet access and a safe place to train. Tell the team what equipment you have when you enroll so they can tailor the routine to your space, level and goal."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué significa que el reto dure 25 días y cómo se paga?", "en": "What does the 25-day challenge length mean and how is it billed?" },
+              "respuesta": {
+                "es": "Los 25 días marcan un ciclo de entrenamiento y seguimiento. Pagás por mes, por adelantado, en efectivo, con tarjeta o por transferencia. El reto para Argentina se cobra en pesos y el Internacional en dólares estadounidenses. Cada pago se hace manualmente. Escribile al equipo para coordinar el pago y el inicio. [WhatsApp]({whatsapp}).",
+                "en": "The 25 days are a training and follow-up cycle. You pay monthly in advance by cash, card or bank transfer. The Argentina challenge is billed in Argentine pesos and the International Challenge in US dollars. Each payment is made manually. Message the team to arrange payment and your start date. [WhatsApp]({whatsapp})."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Mi Portal y acceso de clientes", "en": "My Portal and client access" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Qué es Mi Portal de Zar del Fitness y para qué sirve?", "en": "What is the Zar del Fitness member portal and what can I do in it?" },
+              "respuesta": {
+                "es": "Es el espacio privado de los clientes registrados. En Mi progreso podés consultar tu objetivo, tu coach, tu evaluación más reciente, el historial de medidas y, cuando estén cargados, tu plan de alimentación y tus fotos. También podés pedir un turno de evaluación, revisar tus permisos y, si tenés un Premium activo, renovar tu pase con Mercado Pago. [Entrar a Mi Portal]({ingreso}).",
+                "en": "It's the private area for registered clients. In My Progress you can find your goal, coach, latest assessment and measurement history, plus your nutrition plan and photos when they have been added. You can also request an assessment, manage your permissions and, if you have an active Premium plan, renew your pass with Mercado Pago. [Sign in to My Portal]({ingreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué planes incluyen acceso a Mi Portal?", "en": "Which plans include access to My Portal?" },
+              "respuesta": {
+                "es": "Tienen acceso los clientes de los cuatro planes: Sistema Premium, Sistema General Dirigido, Reto de los 25 días en Argentina y Reto Internacional. Recepción o administración registra tu correo y el portal lo verifica cuando entrás por primera vez. [Entrar a Mi Portal]({ingreso}).",
+                "en": "Clients on all four plans get access: the Premium System, the Guided General System, the 25-Day Challenge in Argentina and the International Challenge. Reception or an administrator registers your email, and the portal verifies it when you first sign in. [Sign in to My Portal]({ingreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo inicio sesión y qué correo debo usar?", "en": "How do I sign in and which email should I use?" },
+              "respuesta": {
+                "es": "Entrá desde Iniciar sesión o Mi Portal en el menú del sitio. Podés usar Google o un código de verificación por correo. Usá el correo que el equipo tiene registrado en tu ficha de cliente. El sistema enlaza tu cuenta con tu ficha usando el correo verificado. [Página de ingreso]({ingreso}).",
+                "en": "Open Sign in or My Portal from the website menu. You can use Google or an email verification code. Use the email address on your client record. The portal links your account to that record using your verified email. [Sign-in page]({ingreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué hago si el portal dice que mi correo no está registrado?", "en": "What should I do if the portal says my email is not registered?" },
+              "respuesta": {
+                "es": "Cerrá sesión y volvé a entrar con el correo que diste al inscribirte. Si querés usar otro, pedile al equipo que revise o actualice el correo de tu ficha. La inscripción a un plan se coordina con el equipo por WhatsApp. [Consultar por WhatsApp]({whatsapp}).",
+                "en": "Sign out and sign back in with the email you gave when you enrolled. If you want to use another address, ask the team to check or update your client record. Plan enrollment is arranged with the team on WhatsApp. [Ask on WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Puedo usar el portal en inglés y en el celular?", "en": "Can I use the portal in English and on my phone?" },
+              "respuesta": {
+                "es": "Sí. Las pantallas de clientes están en castellano e inglés y se abren en el navegador del celular o la computadora. Cambiá el idioma con EN o ES en el menú. El portal recuerda tu elección en ese navegador. [Entrar a Mi Portal]({ingreso}).",
+                "en": "Yes. The client pages are available in Spanish and English and open in a phone or computer browser. Use EN or ES in the menu to change languages. The portal remembers your choice in that browser. [Sign in to My Portal]({ingreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué puede hacer el equipo dentro del portal?", "en": "What can staff do in the portal?" },
+              "respuesta": {
+                "es": "El equipo usa el portal para organizar la agenda de evaluaciones y llevar las fichas de clientes. Los coaches autorizados cargan medidas, planes de alimentación y fotos de progreso. Recepción puede dar de alta clientes y registrar pagos de pases en el local. Administración gestiona los permisos, la agenda, los clientes y los pagos según su rol.",
+                "en": "Staff use the portal to manage assessment scheduling and client records. Authorized coaches enter measurements, nutrition plans and progress photos. Reception can register clients and record in-person pass payments. Administrators manage permissions, scheduling, client records and payments according to their role."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Evaluaciones, alimentación y fotos de progreso", "en": "Assessments, nutrition and progress photos" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Qué datos se ven en Mi progreso y Mis medidas?", "en": "What can I see in My Progress and My Measurements?" },
+              "respuesta": {
+                "es": "Mi progreso resume el último control y lo compara con el anterior. Muestra peso, porcentaje de grasa, masa magra estimada y grasa en kilos. Mis medidas reúne las evaluaciones desde la más reciente, con sus variaciones y, si tu coach los registró, perímetros, grasa visceral, metabolismo basal y edad biológica. [Abrir Mis medidas]({medidas}).",
+                "en": "My Progress summarizes your latest check-in and compares it with the previous one. It shows weight, body fat percentage, estimated lean mass and fat mass in kilograms. My Measurements lists assessments newest first, with changes between visits and, when recorded, circumference measurements, visceral fat, basal metabolic rate and biological age. [Open My Measurements]({medidas})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Dónde encuentro el plan de alimentación vigente?", "en": "Where do I find my current nutrition plan?" },
+              "respuesta": {
+                "es": "Entrá a Alimentación en Mi progreso. Se muestra el plan más reciente que tu coach dejó cargado en una evaluación. Puede incluir el objetivo, desayuno, colaciones, almuerzo, cena y suplementos si corresponden. Si la sección todavía no aparece, consultale a tu coach. [Abrir Mi progreso]({progreso}).",
+                "en": "Open Nutrition in My Progress. It displays the most recent plan your coach entered with an assessment. It can include your goal, breakfast, snacks, lunch, dinner and supplements when relevant. If the section hasn't appeared yet, check with your coach. [Open My Progress]({progreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Quién carga las fotos y dónde comparo mi evolución?", "en": "Who uploads my photos and where can I compare my progress?" },
+              "respuesta": {
+                "es": "Tu coach carga las fotos de los controles. En Fotos, dentro de Mi progreso, podés comparar la primera con la más reciente. La galería privada está reservada para vos, tu coach y la administración. [Abrir Mi progreso]({progreso}).",
+                "en": "Your coach uploads photos from your check-ins. In the Photos section of My Progress, you can compare your first and latest photo. The private gallery is available to you, your coach and the administrator. [Open My Progress]({progreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cuándo aparecen mis resultados y a quién le aviso si falta algo?", "en": "When do my results appear and whom should I contact if something is missing?" },
+              "respuesta": {
+                "es": "Los resultados aparecen después de que tu coach carga la evaluación. Si falta un control o necesitás corregir una medida o revisar el plan, contactá a tu coach. Si su número está cargado, aparece el botón de WhatsApp en Mi progreso. También podés escribir al WhatsApp del gimnasio. [Abrir Mi progreso]({progreso}).",
+                "en": "Results appear after your coach enters the assessment. If a check-in is missing or you need a measurement corrected or your plan reviewed, contact your coach. If their number is on file, My Progress shows a WhatsApp button. You can also message the gym. [Open My Progress]({progreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Me llegan por correo mis resultados, mi plan y los recordatorios de control?", "en": "Will I get my results, nutrition plan and check-in reminders by email?" },
+              "respuesta": {
+                "es": "El portal envía avisos de evaluaciones y del plan de alimentación a clientes activos con correo registrado. Si pasaron dos meses desde el último control y todavía no tenés otro control futuro ni un turno pedido o confirmado, puede llegarte un recordatorio con un enlace para pedir el próximo.",
+                "en": "The portal sends assessment and nutrition plan updates to active clients with an email address on file. If two months have passed since your last assessment and you have no upcoming check-in or pending or confirmed appointment, you may receive a reminder with a link to request one."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Turnos de evaluación", "en": "Assessment appointments" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Cómo pido un turno de evaluación?", "en": "How do I request an assessment appointment?" },
+              "respuesta": {
+                "es": "En Mi progreso, tocá Pedí tu turno, elegí un viernes y un horario libre, y enviá el pedido. Podés tener un turno futuro pedido o confirmado a la vez. También podés coordinar la evaluación con el equipo por WhatsApp. [Pedir turno]({turno}) · [WhatsApp]({whatsapp}).",
+                "en": "From My Progress, select Book your check-in, choose a Friday and an available time, and submit the request. You can have one upcoming requested or confirmed appointment at a time. You can also arrange an assessment with the team on WhatsApp. [Request a check-in]({turno}) · [WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cuánto dura un turno y por qué no aparecen algunos horarios?", "en": "How long is an assessment slot, and why are some times unavailable?" },
+              "respuesta": {
+                "es": "El portal ofrece turnos de {minutosTurno} minutos para los viernes dentro de los próximos {diasTurno} días, en hora de Buenos Aires. Sólo muestra horarios futuros con anticipación suficiente y sin cruces en la agenda. El cupo es de {cupoTurnos} turnos pedidos o confirmados por día. Si un viernes está completo, elegí otro de los que aparecen. [Ver disponibilidad]({turno}).",
+                "en": "The portal offers {minutosTurno}-minute slots on Fridays within the next {diasTurno} days, in Buenos Aires time. It shows upcoming times with enough lead time and a clear calendar. Each day can have up to {cupoTurnos} pending or confirmed appointments. If a Friday is full, try another date shown. [Check availability]({turno})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo sé si mi turno quedó confirmado?", "en": "How do I know if my appointment is confirmed?" },
+              "respuesta": {
+                "es": "Cuando enviás el pedido, Mi Portal muestra Esperando confirmación. Ronald o el equipo revisa la solicitud. Una vez aprobada, el turno aparece como Confirmado y el equipo envía el aviso por correo. Si se agrega a Google Calendar, recibís la invitación en el correo registrado. [Ver mi turno]({turno}).",
+                "en": "After you submit a request, My Portal shows Awaiting confirmation. Ronald or the team reviews it. Once approved, the appointment shows as Confirmed and the team sends an email. If it is added to Google Calendar, the invitation goes to the email on file. [See my appointment]({turno})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo cancelo o cambio el horario de un turno?", "en": "How do I cancel or change my appointment?" },
+              "respuesta": {
+                "es": "Desde Tu turno podés cancelar y después pedir otro horario. También podés pedirle a Digui en el chat del portal con sesión iniciada que mueva un turno a otro horario disponible. Ese cambio vuelve a quedar pendiente de confirmación. Si necesitás ayuda del equipo, escribí por WhatsApp. [Ver o cancelar mi turno]({turno}).",
+                "en": "From Your Booking you can cancel and then request another time. You can also ask Digui in the signed-in portal chat to move your appointment to another available slot. The new time goes back to awaiting confirmation. If you need help from staff, message them on WhatsApp. [See or cancel my appointment]({turno})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿El equipo puede reprogramar una evaluación fuera del viernes?", "en": "Can the team reschedule an assessment outside Friday?" },
+              "respuesta": {
+                "es": "Un administrador puede mover un turno existente a otro día u horario futuro si hay un tramo de {minutosTurno} minutos libre en la agenda. Es un cambio que coordina el equipo. Cuando lo reprograman, el portal muestra la fecha y hora actualizadas. [Consultar al equipo]({whatsapp}).",
+                "en": "An administrator can move an existing appointment to another future day or time if a {minutosTurno}-minute block is free on the calendar. The team coordinates that change. The portal shows the updated date and time once it is rescheduled. [Ask the team]({whatsapp})."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Renovación del pase y pagos", "en": "Pass renewal and payments" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Quién puede pagar con Mercado Pago desde Mi Portal?", "en": "Who can pay with Mercado Pago in My Portal?" },
+              "respuesta": {
+                "es": "Los clientes que tienen asignado el Sistema Premium activo pueden abrir Mi progreso y elegir el botón de pago junto a Tu pase, cuando esté disponible. El botón abre el checkout de Mercado Pago y el portal te muestra el resultado al volver. Para el General Dirigido y los retos, coordiná el pago con el equipo. [Abrir Mi progreso]({progreso}).",
+                "en": "Clients assigned to an active Premium System plan can open My Progress and select the payment button next to Your Pass when available. The button opens Mercado Pago checkout and the portal shows the result when you return. For the Guided General System and the online challenges, arrange payment with the team. [Open My Progress]({progreso})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cuándo se renueva mi pase Premium y desde qué fecha se suma el mes?", "en": "When does my Premium pass renew and when does the new month start?" },
+              "respuesta": {
+                "es": "Cuando Mercado Pago aprueba el pago, el portal suma un mes de pase. Si tu pase está vigente, suma el mes desde su vencimiento. Si venció o todavía no tiene fecha de vencimiento, el mes corre desde el día del pago. Cada renovación es un pago manual, sin débitos automáticos. [Términos y condiciones]({terminos}).",
+                "en": "When Mercado Pago approves the payment, the portal adds one month to your pass. If it is still valid, the month is added from its expiry date. If it has expired or has no expiry date yet, the month starts on the payment date. Each renewal is a manual payment, with no automatic debits. [Terms and conditions]({terminos})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué hago si mi pago está en proceso o si falta el comprobante?", "en": "What should I do if my payment is processing or I can't find the receipt?" },
+              "respuesta": {
+                "es": "Si aparece En proceso o Confirmando, esperá la confirmación de Mercado Pago antes de intentar otro pago. El vencimiento se actualiza cuando se acredita y Mercado Pago envía el comprobante por correo. Si el pago figura aprobado en Mercado Pago pero el pase sigue igual, escribile al equipo con el comprobante. [WhatsApp]({whatsapp}).",
+                "en": "If you see In process or Confirming, wait for Mercado Pago's confirmation before trying to pay again. The expiry date updates when the payment is credited, and Mercado Pago emails the receipt. If Mercado Pago shows approval but your pass hasn't updated, send the receipt to the team. [WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Puedo pagar en el gimnasio y cómo avisan si cambia el precio?", "en": "Can I pay at the gym, and how are price changes communicated?" },
+              "respuesta": {
+                "es": "En el gimnasio se puede pagar en efectivo o con tarjeta. También podés consultar por transferencia. El equipo entrega comprobante y avisa los cambios de precio por correo o WhatsApp con al menos 30 días de anticipación. El precio nuevo se aplica a los períodos que pagues desde esa fecha. [Términos y condiciones]({terminos}).",
+                "en": "You can pay at the gym in cash or by card. You can also ask about bank transfer. The team provides a receipt and announces price changes by email or WhatsApp at least 30 days in advance. The new price applies to periods you pay for starting on that date. [Terms and conditions]({terminos})."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Privacidad, datos y permisos", "en": "Privacy, data and permissions" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Por qué el portal me lleva a Mis datos antes de mostrar mi progreso?", "en": "Why does the portal take me to My Data before showing my progress?" },
+              "respuesta": {
+                "es": "Al entrar por primera vez, el portal pide que aceptes los términos y la política de privacidad, autorices por separado el uso de proveedores en el exterior y des tu consentimiento expreso para el tratamiento de datos de salud. Si cambia la versión legal publicada, podés tener que revisar y aceptar las condiciones actualizadas. [Política de privacidad]({privacidad}).",
+                "en": "On first sign-in, the portal asks you to accept the terms and privacy policy, separately authorize the use of providers abroad and give express consent to the processing of health data. If the published legal version changes, you may need to review and accept the updated terms. [Privacy policy]({privacidad})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué permisos son opcionales y dónde puedo cambiarlos?", "en": "Which permissions are optional and where can I change them?" },
+              "respuesta": {
+                "es": "La huella para entrar al gimnasio, la publicación de fotos y las novedades y promociones por correo son opcionales. Podés revisarlos en Mis datos y permisos. Si preferís no usar tu huella, el equipo te ofrece otra forma de entrar. También podés darte de baja de las promociones desde el enlace del correo. [Abrir Mis datos]({datos}).",
+                "en": "Fingerprint entry, publication of photos, and promotional emails are optional. You can review them under My Data and Choices. If you prefer to skip fingerprint entry, the team offers an alternative. You can also unsubscribe from promotions using the link in the email. [Open My Data]({datos})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Mis fotos de progreso pueden publicarse en la web o en redes?", "en": "Can my progress photos be published on the website or social media?" },
+              "respuesta": {
+                "es": "El álbum de progreso es privado. Para publicar fotos, el gimnasio pide una autorización aparte. Podés retirarla desde Mis datos o por escrito. Los términos indican que el equipo retira esas fotos del sitio y de sus redes dentro de siete días. [Abrir Mis datos]({datos}) · [Términos y condiciones]({terminos}).",
+                "en": "The progress album is private. The gym asks for separate permission to publish photos. You can withdraw it through My Data or in writing. The terms say the team removes those photos from the website and its social channels within seven days. [Open My Data]({datos}) · [Terms and conditions]({terminos})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Cómo pido una copia o la corrección o eliminación de mis datos?", "en": "How do I request a copy, correction or deletion of my data?" },
+              "respuesta": {
+                "es": "Ingresá a Mis datos para pedir una copia, indicar qué dato querés corregir o solicitar su eliminación. También podés contactarte por WhatsApp, por correo o en el gimnasio, según la política de privacidad. El equipo puede pedirte que verifiques tu identidad. [Abrir Mis datos]({datos}) · [Política de privacidad]({privacidad}).",
+                "en": "Open My Data to request a copy, say what needs correcting or request deletion. You can also contact the team by WhatsApp, email or in person, as described in the privacy policy. The team may ask you to verify your identity. [Open My Data]({datos}) · [Privacy policy]({privacidad})."
+              }
+            }
+          ]
+        },
+        {
+          "titulo": { "es": "Digui.ai y contacto con el equipo", "en": "Digui.ai and contacting the team" },
+          "preguntas": [
+            {
+              "pregunta": { "es": "¿Qué es Digui y qué puede responder si todavía no soy cliente?", "en": "What is Digui and what can I ask it before becoming a client?" },
+              "respuesta": {
+                "es": "Digui es el recepcionista de inteligencia artificial de Zar del Fitness. Está disponible sólo en el chat web, en el sitio público o en Mi Portal, en español e inglés e incluso fuera del horario del gimnasio. Podés preguntar por los planes, precios, horarios y cómo empezar. Para hablar con una persona o coordinar la inscripción, escribí al equipo por WhatsApp. [WhatsApp]({whatsapp}).",
+                "en": "Digui is the Zar del Fitness AI receptionist. It is available only through web chat, on the public website or in My Portal, in Spanish and English, including outside gym hours. Ask about programs, prices, hours and getting started. To reach a person or arrange enrollment, message the team on WhatsApp. [WhatsApp]({whatsapp})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Qué puedo consultar a Digui si ya soy cliente?", "en": "What can I ask Digui if I already train with Zar del Fitness?" },
+              "respuesta": {
+                "es": "Usá el chat web de Mi Portal con tu sesión iniciada. Digui puede consultar tus turnos, tus evaluaciones recientes, el último plan de alimentación cargado, el vencimiento de tu pase y tus últimos pagos. La política de privacidad explica a qué datos puede acceder. [Entrar a Mi Portal]({ingreso}) · [Política de privacidad]({privacidad}).",
+                "en": "Use the web chat in My Portal while signed in. Digui can look up your appointments, recent assessments, latest saved nutrition plan, pass expiry and recent payments. The privacy policy explains what Digui can access. [Sign in to My Portal]({ingreso}) · [Privacy policy]({privacidad})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Puede Digui pedir, mover o cancelar un turno?", "en": "Can Digui request, move or cancel an appointment?" },
+              "respuesta": {
+                "es": "Sí, para clientes identificados. Digui consulta los horarios libres de la misma agenda que usa el portal y puede registrar un pedido, moverlo a otro horario disponible o cancelar el turno actual. Los pedidos y los cambios de horario ingresan como pendientes. El equipo confirma el turno. [Ver mi turno]({turno}).",
+                "en": "Yes, for identified clients. Digui checks the same availability as the portal and can submit a request, move it to another available time or cancel the current appointment. Requests and changes are recorded as pending. The team confirms the appointment. [See my appointment]({turno})."
+              }
+            },
+            {
+              "pregunta": { "es": "¿Con quién hablo si necesito ayuda personal o hay que corregir algo?", "en": "Who can I talk to if I need personal help or something needs correcting?" },
+              "respuesta": {
+                "es": "Escribile a tu coach por el botón de Mi progreso, si aparece, para revisar tu entrenamiento, plan, fotos o evaluaciones. Para inscripciones, acceso al portal, pagos o consultas generales con una persona del gimnasio, escribí al {telefono}. [Contactar al equipo por WhatsApp]({whatsapp}).",
+                "en": "Use your coach's WhatsApp button in My Progress, if shown, to review training, your plan, photos or assessments. For enrollment, portal access, payments or general help from a person at the gym, message {telefono}. [Contact the team on WhatsApp]({whatsapp})."
+              }
+            }
+          ]
+        }
+      ],
       "blog": {
         "es": "notas sobre entrenamiento, alimentación y mitos del fitness.",
         "en": "posts on training, nutrition and fitness myths."

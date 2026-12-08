@@ -12,13 +12,13 @@ listado: false
 
 ## Podés preguntar a cualquier hora
 
-El recepcionista atiende por teléfono, en el chat de nuestra web y en el chat del portal de alumnos. Responde en español o en inglés, según el idioma en el que llames o escribas. Eso también les sirve a quienes nos consultan desde otro país por nuestros programas online.
+El recepcionista atiende sólo por chat, tanto en nuestra web como en el portal de alumnos. Responde en español o en inglés, según el idioma en el que escribas. Eso también les sirve a quienes nos consultan desde otro país por nuestros programas online.
 
 Si estás pensando en entrenar con nosotros, podés preguntar qué incluye un plan presencial o cómo funciona un programa online. Si ya sos alumno, también podés consultar cuándo tenés tu próxima evaluación.
 
 ## Cómo pedir un turno para tu evaluación
 
-Imaginá que a la noche estás organizando tu semana y querés pedir un turno. Podés llamar desde el número que tenemos registrado o escribirnos en el chat del portal de alumnos con tu sesión iniciada. Digui consulta los horarios disponibles según las reglas del portal y la agenda del gimnasio, y puede registrar tu pedido ahí mismo.
+Imaginá que a la noche estás organizando tu semana y querés pedir un turno. Iniciá sesión en el portal de alumnos y escribile a Digui desde el chat. Digui consulta los horarios disponibles según las reglas del portal y la agenda del gimnasio, y puede registrar tu pedido ahí mismo.
 
 El pedido queda pendiente hasta que Ronald o alguien del equipo lo confirme. Así podés pedir turno cuando te quede cómodo y nosotros encontramos tu pedido en el portal de siempre.
 
