@@ -8,7 +8,7 @@ import { ArticleHeader } from "./ArticleHeader";
 import { PageShell } from "./PageShell";
 import { PostCard } from "./PostCard";
 import { Rich } from "./Rich";
-import { findPost, postAlternates, posts, type PostParams } from "@/lib/blog";
+import { findPost, listedPosts, postAlternates, type PostParams } from "@/lib/blog";
 import { content } from "@/lib/content";
 import { routes } from "@/lib/public-routes";
 import { fill, formatDate, otherLang, type Lang } from "@/lib/i18n";
@@ -33,7 +33,7 @@ export function BlogPost({ lang, params }: { lang: Lang; params: PostParams }) {
   if (!post) notFound();
   const { t, pages, team, onlineOffer } = content(lang);
   const ronald = team.find((m) => m.id === "ronald")!;
-  const more = posts[lang].filter((p) => p !== post).slice(0, 3);
+  const more = listedPosts(lang).filter((p) => p !== post).slice(0, 3);
   const byRonald = post.author === ronald.name;
   const other = otherLang(lang);
   const alternate = postAlternates(post)?.[other] ?? routes.blog[other];

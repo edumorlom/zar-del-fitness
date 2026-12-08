@@ -248,6 +248,7 @@ export function articleLd(post: {
   words: number;
 }) {
   const ronald = content(post.lang).team.find((m) => m.id === "ronald")!;
+  const authorType = post.author === business.name ? "Organization" : "Person";
   return {
     "@type": "BlogPosting",
     "@id": abs(`${post.path}#nota`),
@@ -255,7 +256,7 @@ export function articleLd(post: {
     description: post.description,
     datePublished: dateTime(post.date),
     dateModified: dateTime(post.date),
-    author: post.author === ronald.name ? { "@id": ids.ronald } : { "@type": "Person", name: post.author },
+    author: post.author === ronald.name ? { "@id": ids.ronald } : { "@type": authorType, name: post.author },
     publisher: { "@id": ids.business },
     image: abs(post.image),
     mainEntityOfPage: { "@id": abs(post.path) },

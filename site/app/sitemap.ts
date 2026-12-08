@@ -43,14 +43,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const legalUpdated = (id: (typeof LEGAL_IDS)[number]) => lastCommit(...LANGS.map((lang) => markdownPath("legal", lang, `${id}.md`))) ?? legalDocs[id].es.updated;
 
   const site = LANGS.flatMap((lang) => {
-    const updated = posts[lang].map(postUpdated);
+    const articles = posts[lang].map((post) => ({ post, lastModified: postUpdated(post) }));
+    const blogDates = articles.filter(({ post }) => post.listed).map(({ lastModified }) => lastModified);
     return [
       {
         ...page(home[lang], lang === "es" ? 1 : 0.9, home, ["/img/ronald-hero.jpg", "/img/ronald-seated.webp"]),
         lastModified: homeUpdated,
       },
-      { ...page(blog[lang], 0.7, blog), lastModified: updated.length ? latest(updated) : undefined, changeFrequency: "weekly" as const },
-      ...posts[lang].map((p, i) => ({ ...page(p.path, 0.6, postAlternates(p), [p.image]), lastModified: updated[i], changeFrequency: "yearly" as const })),
+      { ...page(blog[lang], 0.7, blog), lastModified: blogDates.length ? latest(blogDates) : undefined, changeFrequency: "weekly" as const },
+      ...articles.map(({ post, lastModified }) => ({ ...page(post.path, 0.6, postAlternates(post), [post.image]), lastModified, changeFrequency: "yearly" as const })),
       {
         ...page(podcasts[lang], 0.7, podcasts, episodes[lang].map((e) => e.image)),
         lastModified: podcastsUpdated,

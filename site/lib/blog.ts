@@ -32,6 +32,7 @@ export type Post = {
   author: string;
   category: string;
   description: string;
+  listed: boolean;
   image: string;
   imageSize: { w: number; h: number };
   path: string;
@@ -43,7 +44,11 @@ export type Post = {
 };
 
 function read(lang: Lang, file: string): Post {
-  const { meta, body } = readFrontmatter(markdownPath("blog", lang, file), KEYS, "fecha");
+  const path = markdownPath("blog", lang, file);
+  const { meta, body } = readFrontmatter(path, KEYS, "fecha");
+  if (meta.listado !== undefined && meta.listado !== "true" && meta.listado !== "false") {
+    throw new Error(`${path}: "listado" debe ser true o false`);
+  }
   const slug = file.replace(/\.md$/, "");
   const [year, month, day] = meta.fecha.split("-");
   const words = body.split(/\s+/).filter(Boolean).length;
@@ -56,6 +61,7 @@ function read(lang: Lang, file: string): Post {
     author: meta.autor,
     category: meta.categoria,
     description: meta.descripcion,
+    listed: meta.listado !== "false",
     image: meta.imagen,
     imageSize: blogImageSize(meta.imagen),
     path: localePath(lang, `/${year}/${month}/${day}/${slug}/`),
@@ -73,6 +79,7 @@ const load = (lang: Lang) =>
     .sort((a, b) => b.date.localeCompare(a.date));
 
 export const posts: Record<Lang, Post[]> = { es: load("es"), en: load("en") };
+export const listedPosts = (lang: Lang) => posts[lang].filter((post) => post.listed);
 
 // Cada nota en inglés dice de qué nota en castellano es la traducción ("original" en su encabezado).
 const originals = new Map(posts.es.map((post) => [post.slug, post]));

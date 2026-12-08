@@ -135,6 +135,8 @@ export function GET() {
     `- [${en.t.seo.llms.instagram}](${abs(`${en.pages.home}#instagram`)})`,
     ...gymLines("en"),
     `- [${en.t.menu.blog}](${abs(en.pages.blog)}): ${en.t.seo.llms.blog}`,
+    // Estas notas tienen URL propia y no se pueden encontrar en el índice del blog.
+    ...posts.en.filter((p) => !p.listed).map((p) => `- [${p.title}](${abs(p.path)}): ${p.description}`),
     `- [${en.t.menu.podcasts}](${abs(en.pages.podcasts)}): ${en.t.seo.llms.podcasts}`,
     ...legalLines("en"),
     "",

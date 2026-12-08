@@ -111,6 +111,7 @@ imagen: /img/blog/gluteos-de-acero.webp
 - Todas las imágenes del blog van en `img/blog/` y en WebP.
 - Si el autor es `Ronald Medina`, la nota muestra su recuadro y enlaza a su sección del inicio.
 - Una nota nueva aparece sola en el blog, en "Más notas" y en el mapa del sitio para Google (`sitemap.xml`).
+- Con `listado: false` en el encabezado, la nota conserva su URL pública y aparece en `sitemap.xml`, `robots.txt` indica dónde está el mapa, y la nota queda fuera del índice del blog y de "Más notas". Escribí el campo también en la traducción.
 
 ### En inglés (`blog/en/`)
 
