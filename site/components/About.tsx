@@ -19,27 +19,26 @@ export function About({ lang }: { lang: Lang }) {
       <div className={`container ${styles.grid}`}>
         <div className={styles.media}>
           <div className={styles.frame} aria-hidden="true" data-speed="0.08" />
-          <figure className={styles.img} data-reveal-img>
+          {/* Las dos fotos se cargan junto con la página y se ven apenas asoman al hacer scroll. */}
+          <figure className={styles.img}>
             <Image
               src="/img/ronald-vip.webp"
               alt={z.foto}
               width={841}
               height={1051}
-              sizes="(max-width: 900px) 90vw, 45vw"
-              // Sin lazy: la sección viene justo después del hero y, con lazy, el celular recién la pedía al llegar (y
-              // la animación de entrada mostraba el fondo negro). Sin fetchPriority="low": así el navegador la adelanta
-              // cuando entra en pantalla (fuera de pantalla ya arranca con prioridad baja).
+              sizes="(max-width: 900px) min(92vw - 40px, 440px), min(39vw - 40px, 470px)"
               loading="eager"
             />
           </figure>
           <div className={styles.floatWrap} data-speed="0.25">
-            <figure className={styles.float} data-reveal="scale">
+            <figure className={styles.float}>
               <Image
                 src="/img/press-funcional.webp"
                 alt={z.portada}
                 width={819}
                 height={1024}
-                sizes="(max-width: 900px) 36vw, 204px"
+                sizes="(max-width: 900px) min(38vw - 16px, 184px), min(16vw, 202px)"
+                loading="eager"
               />
               <figcaption>{z.portadaPie}</figcaption>
             </figure>

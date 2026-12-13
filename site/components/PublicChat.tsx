@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DiguiWidget, type ChatIdentity } from "~/components/DiguiWidget";
+import { DiguiWidget } from "~/components/DiguiWidget";
 import { CHAT_HOST } from "~/lib/digui-config";
+import type { ChatIdentity } from "~/lib/digui-widget";
 import { useSiteSessionKey } from "./Session";
 
 export function PublicChat() {
@@ -46,7 +47,6 @@ function WidgetSession() {
     };
   }, []);
 
-  // El script puede terminar de bajar después de un cambio de cuenta. Sólo el widget que siga montado
-  // le pasa la identidad en onReady.
+  // Sólo la sesión vigente le pasa su identidad al chat, nunca el script que queda en la página.
   return identity && <DiguiWidget {...identity} embedIdentity={false} />;
 }

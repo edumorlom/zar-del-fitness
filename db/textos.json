@@ -886,8 +886,8 @@
             {
               "pregunta": { "es": "¿Cómo cancelo o cambio el horario de un turno?", "en": "How do I cancel or change my appointment?" },
               "respuesta": {
-                "es": "Desde Tu turno podés cancelar y después pedir otro horario. También podés pedirle a Digui en el chat del portal con sesión iniciada que mueva un turno a otro horario disponible. Ese cambio vuelve a quedar pendiente de confirmación. Si necesitás ayuda del equipo, escribí por WhatsApp. [Ver o cancelar mi turno]({turno}).",
-                "en": "From Your Booking you can cancel and then request another time. You can also ask Digui in the signed-in portal chat to move your appointment to another available slot. The new time goes back to awaiting confirmation. If you need help from staff, message them on WhatsApp. [See or cancel my appointment]({turno})."
+                "es": "Desde Tu turno podés cancelar y después pedir otro horario. Si ya iniciaste sesión, también podés pedirle a Digui desde la página de inicio o Mi Portal que mueva el turno a otro horario disponible. Ese cambio vuelve a quedar pendiente de confirmación. Si necesitás ayuda del equipo, escribí por WhatsApp. [Ver o cancelar mi turno]({turno}).",
+                "en": "From Your Booking you can cancel and then request another time. While signed in, you can also ask Digui on the homepage or in My Portal to move your appointment to another available slot. The new time goes back to awaiting confirmation. If you need help from staff, message them on WhatsApp. [See or cancel my appointment]({turno})."
               }
             },
             {
@@ -978,8 +978,8 @@
             {
               "pregunta": { "es": "¿Qué puedo consultar a Digui si ya soy cliente?", "en": "What can I ask Digui if I already train with Zar del Fitness?" },
               "respuesta": {
-                "es": "Usá el chat web de Mi Portal con tu sesión iniciada. Digui puede consultar tus turnos, tus evaluaciones recientes, el último plan de alimentación cargado, el vencimiento de tu pase y tus últimos pagos. La política de privacidad explica a qué datos puede acceder. [Entrar a Mi Portal]({ingreso}) · [Política de privacidad]({privacidad}).",
-                "en": "Use the web chat in My Portal while signed in. Digui can look up your appointments, recent assessments, latest saved nutrition plan, pass expiry and recent payments. The privacy policy explains what Digui can access. [Sign in to My Portal]({ingreso}) · [Privacy policy]({privacidad})."
+                "es": "Si ya iniciaste sesión, podés usar el chat desde la página de inicio o Mi Portal. Digui puede consultar tus turnos, tus evaluaciones recientes, el último plan de alimentación cargado, el vencimiento de tu pase y tus últimos pagos. La política de privacidad explica a qué datos puede acceder. [Entrar a Mi Portal]({ingreso}) · [Política de privacidad]({privacidad}).",
+                "en": "While signed in, you can use the chat on the homepage or in My Portal. Digui can look up your appointments, recent assessments, latest saved nutrition plan, pass expiry and recent payments. The privacy policy explains what Digui can access. [Sign in to My Portal]({ingreso}) · [Privacy policy]({privacidad})."
               }
             },
             {
