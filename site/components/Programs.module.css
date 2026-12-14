@@ -142,20 +142,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
   margin-bottom: 18px;
+}
+.featured .cardTop {
+  flex-wrap: wrap;
 }
 
 .badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
   padding: 5px 10px;
   border-radius: 999px;
   background: var(--grad-gold-flat);
   color: var(--black);
   font-size: 0.62rem;
   font-weight: 800;
+  line-height: 1.2;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .index {

@@ -13,10 +13,11 @@ export const dynamic = "force-static";
 function programLines(lang: Lang, withTag = false) {
   const { programs, pages, t } = content(lang);
   return programs.map((p) => {
+    const labels = [withTag && p.tag, p.featured && t.programas.destacado].filter(Boolean).join(" · ");
     const monthly = p.monthly ? ` ${t.seo.llms.porMes}` : "";
     const includes = p.features.length ? ` ${t.seo.llms.incluye}: ${p.features.join("; ")}.` : "";
     const mobileBenefits = p.featured ? ` ${fill(t.seo.llms.beneficiosMovil, { boton: t.programas.verBeneficios })}` : "";
-    return `- [${p.title}](${abs(`${pages.home}#programas`)})${withTag ? ` (${p.tag})` : ""}: ${p.displayPrice}${monthly}. ${p.desc}${includes}${mobileBenefits}`;
+    return `- [${p.title}](${abs(`${pages.home}#programas`)})${labels ? ` (${labels})` : ""}: ${p.displayPrice}${monthly}. ${p.desc}${includes}${mobileBenefits}`;
   });
 }
 
