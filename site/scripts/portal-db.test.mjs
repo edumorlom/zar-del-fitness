@@ -84,10 +84,10 @@ test("portal en PostgreSQL", async (t) => {
     const [row] = await dashboardClients(coach, null, "");
     assert.deepEqual([row.last_fat, row.prev_fat], [22, 23]);
   });
-  await t.test("recordatorios concurrentes, reservas y reintentos con transporte simulado", async () => {
+  await t.test("recordatorios concurrentes, reservas y reintentos con transporte simulado", async (sub) => {
     let sent = 0;
     let ok = true;
-    t.mock.method(globalThis, "fetch", async () => {
+    sub.mock.method(globalThis, "fetch", async () => {
       sent++;
       return new Response("", { status: ok ? 200 : 503 });
     });
@@ -104,5 +104,127 @@ test("portal en PostgreSQL", async (t) => {
     assert.equal(await sendEvaluationReminders(), 1);
     assert.equal(await sendEvaluationReminders(), 0);
     assert.equal(sent, 3);
+  });
+  await t.test("Mercado Pago sin conexión retenida, devolución adelantada y avisos simultáneos", async (sub) => {
+    process.env.MP_ACCESS_TOKEN = "test";
+    const { settleMercadoPago } = await import("../portal/lib/payments-data.ts");
+    const { rows: [order] } = await db.query(
+      "insert into payments(client_id, method, plan, amount) values(2,'mercadopago','Premium',500) returning id"
+    );
+    const slow = Promise.withResolvers();
+    const started = Promise.withResolvers();
+    let first = true;
+    let status = "approved";
+    sub.mock.method(globalThis, "fetch", async (url) => {
+      const data = { id: url.split("/").at(-1), status, external_reference: String(order.id), transaction_amount: 500, currency_id: "ARS" };
+      if (first) {
+        first = false;
+        started.resolve();
+        await slow.promise;
+      }
+      return Response.json(data);
+    });
+    const late = settleMercadoPago("00101");
+    await started.promise;
+    assert.equal(db.totalCount, db.idleCount);
+    status = "refunded";
+    assert.equal((await settleMercadoPago("101")).state, "reversed");
+    slow.resolve();
+    assert.equal((await late).state, "reversed");
+    assert.equal((await getClient(2)).pass_expires, null);
+
+    status = "approved";
+    const results = await Promise.all([settleMercadoPago("102"), settleMercadoPago("102")]);
+    assert.ok(results.every((x) => x.state === "approved" && x.passAfter === results[0].passAfter));
+    assert.equal((await db.query("select from payments where status = 'approved'")).rowCount, 1);
+    const until = (await getClient(2)).pass_expires;
+    assert.ok(until);
+    assert.equal((await settleMercadoPago("103")).state, "approved");
+    assert.ok((await getClient(2)).pass_expires > until);
+    status = "charged_back";
+    assert.equal((await settleMercadoPago("103")).state, "reversed");
+    assert.equal((await getClient(2)).pass_expires, until);
+    status = "approved";
+    assert.equal((await settleMercadoPago("103")).state, "reversed");
+    assert.equal((await getClient(2)).pass_expires, until);
+  });
+  await t.test("Calendar sin transacciones abiertas, edición en vuelo y reintento tras una caída", async () => {
+    const { syncCalendarEvent } = await import("../portal/lib/calendar-sync.ts");
+    const eventId = randomUUID().replaceAll("-", "");
+    const { rows: [a] } = await db.query(
+      `insert into appointments(client_id, starts_at, ends_at, status, google_event_id)
+       values(2, now()+interval '3 days', now()+interval '3 days 30 minutes', 'confirmed', $1) returning id,starts_at`, [eventId]
+    );
+    const started = Promise.withResolvers();
+    const slow = Promise.withResolvers();
+    const first = syncCalendarEvent(eventId, async (id, event, create) => {
+      started.resolve({ id, event, create });
+      return slow.promise;
+    });
+    const job = await started.promise;
+    assert.equal(job.create, true);
+    assert.equal(job.event.start.getTime(), a.starts_at.getTime());
+    assert.equal(db.idleCount, db.totalCount);
+    let duplicate = false;
+    assert.equal(await syncCalendarEvent(eventId, async () => { duplicate = true; return true; }), false);
+    assert.equal(duplicate, false);
+    await db.query("update appointments set starts_at=starts_at+interval '1 hour', ends_at=ends_at+interval '1 hour' where id=$1", [a.id]);
+    slow.resolve(true);
+    assert.equal(await first, false);
+    let moved;
+    assert.equal(await syncCalendarEvent(eventId, async (_, e) => { moved = e; return true; }), true);
+    assert.equal(moved.start.getTime(), a.starts_at.getTime() + 3600000);
+    await db.query("update appointments set status='cancelled' where id=$1", [a.id]);
+    let cancelled;
+    assert.equal(await syncCalendarEvent(eventId, async (_, e) => { cancelled = e; return false; }), false);
+    assert.equal(cancelled, null);
+    assert.equal((await db.query("select attempts from calendar_sync")).rows[0].attempts, 1);
+    await db.query("update calendar_sync set due_at=now(),lease_until=now()-interval '1 second'");
+    assert.equal(await syncCalendarEvent(eventId, async (_, e) => e === null), true);
+    assert.equal((await db.query("select from calendar_sync")).rowCount, 0);
+  });
+  await t.test("una reversión de transacción no publica el turno y el borrado en cascada encola la baja", async () => {
+    const { tx } = await import("../portal/lib/db.ts");
+    const insert = `insert into appointments(client_id, starts_at, ends_at, status, google_event_id)
+      values(4, now()+interval '7 days', now()+interval '7 days 30 minutes','confirmed','calendar-test')`;
+    await assert.rejects(tx(async (c) => { await c.query(insert); throw Error("rollback"); }), /rollback/);
+    assert.equal((await db.query("select from calendar_sync")).rowCount, 0);
+    await db.query(insert);
+    await db.query("delete from users where id=4");
+    assert.equal((await db.query("select appointment_id from calendar_sync where event_id='calendar-test'")).rows[0].appointment_id, null);
+  });
+  await t.test("una carga privada incompleta limpia ambos tamaños y el original", async (sub) => {
+    const { uploadPhoto, deleteFiles } = await import("../portal/lib/client-photos.ts");
+    const { photoKeys } = await import("../portal/lib/photo-file.ts");
+    const { default: sharp } = await import("sharp");
+    Object.assign(process.env, {
+      BUCKET_ENDPOINT: "https://bucket.invalid", BUCKET_NAME: "test", BUCKET_ACCESS_KEY_ID: "test", BUCKET_SECRET_ACCESS_KEY: "test",
+    });
+    const original = key.split("?")[0];
+    const bytes = await sharp({ create: { width: 40, height: 60, channels: 3, background: "#f9f9f9" } }).jpeg().toBuffer();
+    const photo = { type: "jpg", contentType: "image/jpeg", bytes };
+    let fail = true;
+    const uploads = [];
+    const deleted = [];
+    sub.mock.method(console, "error", () => {});
+    sub.mock.method(globalThis, "fetch", async (url, init) => {
+      const path = new URL(url).pathname.slice(1);
+      if (init.method === "DELETE") deleted.push(path);
+      else {
+        uploads.push(init.headers["Content-Type"]);
+        if (fail && path.includes("/preview/")) return new Response(null, { status: 503 });
+      }
+      return new Response(null, { status: 200 });
+    });
+    assert.ok(await uploadPhoto(original, photo));
+    assert.deepEqual(uploads, ["image/webp", "image/webp"]);
+    assert.deepEqual(deleted.sort(), photoKeys(original).sort());
+    fail = false;
+    uploads.length = deleted.length = 0;
+    assert.equal(await uploadPhoto(original, photo), null);
+    assert.deepEqual(uploads, ["image/webp", "image/webp", "image/jpeg"]);
+    assert.equal(deleted.length, 0);
+    await deleteFiles([original]);
+    assert.deepEqual(deleted.sort(), photoKeys(original).sort());
   });
 });

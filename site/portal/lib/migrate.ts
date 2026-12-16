@@ -172,9 +172,55 @@ update users set certificate_url = '/portal' || certificate_url where certificat
 drop index if exists checkins_client, progress_photos_client;
 `;
 
+const PROVIDERS = `
+-- Una devolución puede llegar antes que la respuesta de aprobación del mismo cargo.
+-- El enlace de checkout puede tener varios cargos, cada uno con su propio estado.
+create table if not exists mp_reversals (
+  charge text primary key,
+  payment_id int not null references payments(id) on delete cascade,
+  recorded_at timestamptz not null default now()
+);
+
+-- Una tarea por evento, sin datos personales. Sólo se guarda el último estado deseado.
+-- Sobrevive a la eliminación del turno (incluido el borrado en cascada del cliente).
+create table if not exists calendar_sync (
+  event_id text primary key,
+  appointment_id int,
+  create_event boolean not null,
+  revision bigint not null default 1,
+  attempts int not null default 0,
+  due_at timestamptz not null default now(),
+  lease uuid,
+  lease_until timestamptz
+);
+create or replace function enqueue_calendar_sync() returns trigger language plpgsql as $$
+declare
+  previous_id text;
+  next_id text;
+begin
+  if tg_op <> 'INSERT' and old.status = 'confirmed' then previous_id := old.google_event_id; end if;
+  if tg_op <> 'DELETE' and new.status = 'confirmed' then next_id := new.google_event_id; end if;
+  if previous_id is not null and previous_id is distinct from next_id and old.ends_at > now() then
+    insert into calendar_sync(event_id, appointment_id, create_event) values(previous_id, null, false)
+    on conflict (event_id) do update set appointment_id = null, create_event = false,
+      revision = calendar_sync.revision + 1, attempts = 0, due_at = now();
+  end if;
+  if next_id is not null then
+    insert into calendar_sync(event_id, appointment_id, create_event) values(next_id, new.id, previous_id is distinct from next_id)
+    on conflict (event_id) do update set appointment_id = excluded.appointment_id,
+      create_event = calendar_sync.create_event or excluded.create_event,
+      revision = calendar_sync.revision + 1, attempts = 0, due_at = now();
+  end if;
+  return null;
+end $$;
+create or replace trigger appointments_calendar_sync
+after insert or update of starts_at, ends_at, status, google_event_id or delete on appointments
+for each row execute function enqueue_calendar_sync();
+`;
+
 // La versión 1 parte de una base vacía o del esquema en producción del 16/12/2026.
 // Cada cambio posterior se agrega al final. El bloqueo serializa el primer arranque de varias réplicas.
-const migrations = [SCHEMA];
+const migrations = [SCHEMA, PROVIDERS];
 
 export async function migrate() {
   await tx(async (c) => {

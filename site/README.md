@@ -171,7 +171,15 @@ SSL "Full", delante de Railway:
   con bloqueo entre réplicas. Agregá las nuevas migraciones al final de la lista. Si falla, el sitio público sigue
   disponible y los recordatorios quedan detenidos hasta el siguiente arranque exitoso.
 - Probá con PostgreSQL 18 local y `TEST_DATABASE_URL=postgres://…@127.0.0.1:5432/postgres npm run test:db`.
-  La prueba usa un esquema temporal y simula el envío de correo. También se ejecuta en GitHub Actions.
+  La prueba usa un esquema temporal y simula correo, pagos, calendario y almacenamiento. También se ejecuta en GitHub Actions.
+- Las fotos privadas tienen copias WebP para avatares y vistas previas. Con las variables de la base y del
+  bucket del mismo entorno, `node --conditions=react-server scripts/backfill-thumbnails.mjs` verifica las
+  copias sin modificar archivos. Agregá `--write` para generar las faltantes.
+- El portal consulta Mercado Pago antes de bloquear el pago. `mp_reversals` registra las devoluciones por cargo.
+  Cada cambio de turno actualiza `calendar_sync` en la misma transacción. El servidor procesa la cola
+  al confirmar la transacción, al arrancar y cada 30 segundos en producción. Si falla, los reintentos se espacian
+  hasta 64 minutos. Revisá la conexión de Google en Agenda si crece la cantidad de tareas con `attempts > 0`.
+  No borres la cola al reiniciar, también contiene cancelaciones pendientes.
 - Al actualizar desde el esquema anterior a la versión 1, esperá a que salga la última réplica vieja antes de
   ejecutar `scripts/retire-portal.sql`. Sólo retira columnas y la tabla de solicitudes si los datos están verificados.
   Una base nueva ya nace sin esos objetos.

@@ -115,7 +115,7 @@ export function ProgressPhotos({ clientId, photos, you, lang = "es" }: { clientI
             {shown.map((p, i) => (
               <li key={p.id}>
                 <button type="button" className="photos__item" onClick={() => setOpen(i)} aria-label={tr(`Ver la ${p.label.toLowerCase()} foto, del ${shortDate(p.taken_on)}`, `See the ${p.label.toLowerCase()} photo, from ${shortDate(p.taken_on)}`)}>
-                  <PortalPhoto src={p.url} alt="" fill />
+                  <PortalPhoto size="preview" src={p.url} alt="" fill />
                   <span className="photos__date">
                     <span className="photos__label">{p.label}</span>
                     {shortDate(p.taken_on)}

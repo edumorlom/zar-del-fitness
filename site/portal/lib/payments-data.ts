@@ -1,11 +1,11 @@
 import "server-only";
 import type { PoolClient } from "pg";
-import { PHOTO_URL } from "./data";
+import { PHOTO_URL } from "./data.ts";
 import { GYM_TIME_ZONE } from "../../lib/gym-time.ts";
-import { db, isRowId, tx } from "./db";
-import { todayISO } from "./format";
-import { createPreference, getPayment } from "./mercadopago";
-import { extendPass, MP_IN_PROCESS, MP_REVERSED, mpMatches, PASS_PLAN, type InPersonMethod, type Method, type PaymentStatus } from "./payments";
+import { db, isRowId, tx } from "./db.ts";
+import { todayISO } from "./format.ts";
+import { createPreference, getPayment } from "./mercadopago.ts";
+import { extendPass, MP_IN_PROCESS, MP_REVERSED, mpMatches, PASS_PLAN, type InPersonMethod, type Method, type PaymentStatus } from "./payments.ts";
 
 // Cada cambio bloquea la fila del pago y después la del cliente, siempre en ese orden: dos avisos de Mercado Pago al
 // mismo tiempo, o un aviso y la vuelta del cliente al portal, no extienden el pase dos veces.
@@ -72,20 +72,26 @@ type Settled =
  * vez; uno devuelto (refunded, charged_back) se anula. "error": no se pudo preguntar a Mercado Pago (que vuelva a avisar).
  */
 export async function settleMercadoPago(mpId: string): Promise<Settled> {
-  return tx(async (c): Promise<Settled> => {
-    // Una devolución puede hacerse visible en el proveedor mientras la respuesta a un aviso anterior sigue en tránsito.
-    const charge = mpId.replace(/^0+(?=\d)/, "");
-    await c.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [`mercadopago:${charge}`]);
-    const p = await getPayment(mpId);
-    if (!p) return { state: "error" };
-    const ref = Number(p.external_reference);
-    if (!isRowId(ref)) return { state: "unknown" };
-    const id = String(p.id);
+  // El proveedor puede tardar segundos. La conexión se toma sólo para aplicar el resultado.
+  const id = mpId.replace(/^0+(?=\d)/, "");
+  const p = await getPayment(id);
+  if (!p || String(p.id) !== id) return { state: "error" };
+  const ref = Number(p.external_reference);
+  if (!isRowId(ref)) return { state: "unknown" };
 
+  return tx(async (c): Promise<Settled> => {
     const { rows } = await c.query<Locked & { method: string }>(`select ${LOCKED}, method from payments where id = $1 for update`, [ref]);
     const row = rows[0];
     if (!row || row.method !== "mercadopago") return { state: "unknown" };
     const clientId = row.client_id;
+
+    // La referencia bloqueada serializa los avisos de todos los cargos de este checkout.
+    // Registrar también la devolución que se observa antes de acreditar evita resucitar el cargo.
+    if (MP_REVERSED.includes(p.status)) {
+      await c.query("insert into mp_reversals(charge, payment_id) values ($1, $2) on conflict do nothing", [id, ref]);
+    } else if ((await c.query("select 1 from mp_reversals where charge = $1", [id])).rowCount) {
+      return { state: "reversed", clientId };
+    }
 
     // ¿Este pago de Mercado Pago ya se acreditó? En su fila o, si pagó dos veces con el mismo link, en otra.
     const credited =
@@ -100,6 +106,7 @@ export async function settleMercadoPago(mpId: string): Promise<Settled> {
 
     if (p.status !== "approved") {
       await c.query("update payments set mp_status = $2 where id = $1 and status = 'pending'", [row.id, p.status]);
+      if (MP_REVERSED.includes(p.status)) return { state: "reversed", clientId };
       return { state: MP_IN_PROCESS.includes(p.status) ? "pending" : "rejected", clientId };
     }
     if (!mpMatches(p, row)) {

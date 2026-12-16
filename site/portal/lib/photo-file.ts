@@ -34,3 +34,17 @@ export function managedProfileKey(url: string | null | undefined) {
   const key = storedKey(url);
   return key && (key.includes("/perfil/") || key.includes("/foto.")) ? key : null;
 }
+
+export const PHOTO_SIZES = ["avatar", "preview"] as const;
+export type PhotoSize = typeof PHOTO_SIZES[number];
+
+// Las miniaturas nunca tienen una ruta pública ni se aceptan como claves de entrada.
+export function thumbnailKey(key: string, size: string) {
+  const match = FILE_KEY.exec(key);
+  if (!match || match[2] === "certificado" || match[3] === "pdf" || !PHOTO_SIZES.some((s) => s === size)) return null;
+  return `thumbs/v1/${size}/${key}.webp`;
+}
+
+export function photoKeys(key: string) {
+  return [key, ...PHOTO_SIZES.map((size) => thumbnailKey(key, size)).filter((s) => s !== null)];
+}

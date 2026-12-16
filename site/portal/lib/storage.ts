@@ -2,7 +2,7 @@
 // revisa quién pide y lo manda a un enlace firmado que vence en minutos. Firma S3 (SigV4) a mano, sin el SDK de AWS.
 import { createHash, createHmac } from "node:crypto";
 
-type Bucket = { endpoint: string; name: string; accessKeyId: string; secretAccessKey: string; region: string };
+export type Bucket = { endpoint: string; name: string; accessKeyId: string; secretAccessKey: string; region: string };
 
 export function bucketFromEnv(): Bucket | null {
   const { BUCKET_ENDPOINT, BUCKET_NAME, BUCKET_ACCESS_KEY_ID, BUCKET_SECRET_ACCESS_KEY } = process.env;
@@ -21,7 +21,7 @@ const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 const hmac = (key: string | Buffer, s: string) => createHmac("sha256", key).update(s).digest();
 
 /** Un enlace firmado (query string, como "aws s3 presign") al objeto `key`, con el bucket en el subdominio. */
-export function signedUrl(bucket: Bucket, key: string, now = new Date(), expiresSeconds = 300, method: "GET" | "PUT" | "DELETE" = "GET") {
+export function signedUrl(bucket: Bucket, key: string, now = new Date(), expiresSeconds = 300, method: "GET" | "PUT" | "DELETE" | "HEAD" = "GET") {
   const host = `${bucket.name}.${new URL(bucket.endpoint).host}`;
   const amzDate = now.toISOString().replace(/[-:]|\.\d{3}/g, ""); // 20130524T000000Z
   const date = amzDate.slice(0, 8);

@@ -14,6 +14,7 @@ export type Appointment = {
   status: AppointmentStatus;
   requested_at: Date | null;
   google_event_id: string | null;
+  calendar_retry: boolean;
   client_name: string;
   client_email: string | null;
   coach_id: number | null;
@@ -21,6 +22,7 @@ export type Appointment = {
 };
 
 const APPT = `select a.id, a.client_id, a.starts_at, a.ends_at, a.status, a.requested_at, a.google_event_id,
+                     exists (select 1 from calendar_sync s where s.event_id = a.google_event_id and s.attempts > 0) as calendar_retry,
                      u.name as client_name, u.email as client_email, u.coach_id, c.name as coach_name
               from appointments a join users u on u.id = a.client_id left join users c on c.id = u.coach_id`;
 
@@ -33,7 +35,7 @@ export async function openAppointments(clientId: number, connection: Connection 
   return rows;
 }
 
-export async function getAppointment(id: number, connection: Connection) {
+export async function getAppointment(id: number, connection: Connection = db) {
   const { rows } = await connection.query<Appointment>(`${APPT} where a.id = $1`, [id]);
   return rows[0] ?? null;
 }

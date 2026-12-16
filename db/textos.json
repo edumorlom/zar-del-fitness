@@ -879,8 +879,8 @@
             {
               "pregunta": { "es": "¿Cómo sé si mi turno quedó confirmado?", "en": "How do I know if my appointment is confirmed?" },
               "respuesta": {
-                "es": "Cuando enviás el pedido, Mi Portal muestra Esperando confirmación. Ronald o el equipo revisa la solicitud. Una vez aprobada, el turno aparece como Confirmado y el equipo envía el aviso por correo. Si se agrega a Google Calendar, recibís la invitación en el correo registrado. [Ver mi turno]({turno}).",
-                "en": "After you submit a request, My Portal shows Awaiting confirmation. Ronald or the team reviews it. Once approved, the appointment shows as Confirmed and the team sends an email. If it is added to Google Calendar, the invitation goes to the email on file. [See my appointment]({turno})."
+                "es": "Cuando enviás el pedido, Mi Portal muestra Esperando confirmación. Ronald o el equipo revisa la solicitud. Una vez aprobada, el turno aparece como Confirmado y el equipo envía el aviso por correo. La invitación de Google Calendar puede llegar más tarde al correo registrado. [Ver mi turno]({turno}).",
+                "en": "After you submit a request, My Portal shows Awaiting confirmation. Ronald or the team reviews it. Once approved, the appointment shows as Confirmed and the team sends an email. The Google Calendar invitation may arrive later at the email address on file. [See my appointment]({turno})."
               }
             },
             {

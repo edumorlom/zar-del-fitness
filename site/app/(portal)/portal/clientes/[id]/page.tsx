@@ -105,7 +105,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         <h2 className="card-title">Datos del cliente</h2>
         <div className="profile__body">
           {client.photo_url ? (
-            <PortalPhoto className="profile__photo" src={client.photo_url} alt="" width={88} height={88} />
+            <PortalPhoto size="avatar" className="profile__photo" src={client.photo_url} alt="" width={88} height={88} />
           ) : (
             <span className="profile__mono" aria-hidden="true">
               {initials(client.name)}

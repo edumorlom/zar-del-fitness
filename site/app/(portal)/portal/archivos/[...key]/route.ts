@@ -1,7 +1,7 @@
 import { canManage, isTeam, type Scope } from "~/lib/access";
 import { getViewer } from "~/lib/auth";
 import { LATEST_PHOTO_KEY } from "~/lib/data";
-import { storedKey, FILE_KEY } from "~/lib/photo-file";
+import { storedKey, FILE_KEY, thumbnailKey } from "~/lib/photo-file";
 import { db } from "~/lib/db";
 import { bucketFromEnv, signedUrl } from "~/lib/storage";
 
@@ -9,7 +9,7 @@ import { bucketFromEnv, signedUrl } from "~/lib/storage";
 // al que sí.
 const notFound = () => new Response("No encontrado", { status: 404, headers: { "Cache-Control": "private, no-store" } });
 
-export async function GET(_req: Request, { params }: { params: Promise<{ key: string[] }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ key: string[] }> }) {
   const key = (await params).key.join("/");
   const match = FILE_KEY.exec(key);
   const viewer = await getViewer();
@@ -28,10 +28,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ key: st
   const allowed = viewer.id === owner.id || (profile ? isTeam(viewer) || isTeam(owner) : canManage(viewer, owner));
   if (!allowed) return notFound();
 
+  const size = new URL(req.url).searchParams.get("size");
+  const target = size === null ? key : thumbnailKey(key, size);
+  if (!target) return notFound();
   const bucket = bucketFromEnv();
   if (!bucket) return new Response("Faltan las variables del bucket", { status: 503 });
   return new Response(null, {
     status: 302,
-    headers: { Location: signedUrl(bucket, key), "Cache-Control": "private, max-age=240" },
+    headers: { Location: signedUrl(bucket, target), "Cache-Control": "private, max-age=240" },
   });
 }

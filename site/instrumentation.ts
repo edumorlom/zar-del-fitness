@@ -26,6 +26,9 @@ export async function register() {
   }
 
   if (process.env.NODE_ENV === "production") {
+    const { startCalendarSync } = await import("~/lib/calendar-sync");
+    const { deliverCalendarEvent } = await import("~/lib/google");
+    startCalendarSync(deliverCalendarEvent);
     (await import("~/lib/reminders")).startEvaluationReminders();
     log?.("portal_evaluation_reminders_started");
   }

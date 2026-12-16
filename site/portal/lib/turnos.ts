@@ -1,4 +1,5 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { after } from "next/server";
 import horarios from "@db/horarios.json";
@@ -8,9 +9,10 @@ import { reservesSlot } from "./appointment-status";
 import { getAppointment, openAppointments, takenIntervals, type Appointment } from "./appointment-data";
 import { renderConfirmedEmail, renderRequestEmail } from "./appointment-emails";
 import { addDays, gymTime } from "./calendar";
-import { db, tx } from "./db";
+import { syncCalendarEvent } from "./calendar-sync";
+import { db, isRowId, tx } from "./db";
 import { dateOf, longDate, longDateTime, timeOf, todayISO } from "./format";
-import { busy, CALENDAR_OWNER, calendarConflict, createEvent, deleteEvent, moveEvent } from "./google";
+import { busy, CALENDAR_OWNER, calendarConflict, deliverCalendarEvent } from "./google";
 import { sendMail } from "./mail";
 import { BAD_DAY, bookableDays, DAILY_LIMIT_MESSAGE, DAYS_AHEAD, dayIsFull, daySlots, freeSlots, hoursFrom, ONLY_FRIDAYS, overlaps, SLOT_MINUTES, slotTimeError, type SlotPolicy } from "./slots";
 
@@ -43,6 +45,24 @@ export async function availableSlots(day: string) {
   return freeSlots(day, hours, appointments, (await busy(from, to)) ?? [], new Date());
 }
 
+// Nunca esperar a Clerk ni a Google dentro de una transacción. Al volver, verificar de nuevo el
+// turno y los límites locales, esta vez bajo los bloqueos de cliente y día.
+async function preflight(start: Date, current: Appointment | null, policy: SlotPolicy): Promise<BookingError | null> {
+  const error = slotTimeError(start, hours, new Date(), policy);
+  if (error) return error;
+  return await calendarConflict({ start, end: slotEnd(start) }, current?.google_event_id ?? null) ? "occupied" : null;
+}
+
+function unchanged(a: Appointment, before: Appointment) {
+  return a.id === before.id && a.starts_at.getTime() === before.starts_at.getTime()
+    && a.ends_at.getTime() === before.ends_at.getTime() && a.status === before.status
+    && a.google_event_id === before.google_event_id;
+}
+
+function scheduleSync(eventId: string | null) {
+  if (eventId) after(async () => { await syncCalendarEvent(eventId, deliverCalendarEvent); });
+}
+
 async function slotError(connection: PoolClient, start: Date, current: Appointment | null, policy: SlotPolicy): Promise<BookingError | null> {
   const timeError = slotTimeError(start, hours, new Date(), policy);
   if (timeError) return timeError;
@@ -57,7 +77,7 @@ async function slotError(connection: PoolClient, start: Date, current: Appointme
   if (policy !== "adminMove" && dayIsFull(day, appointments)) return "full";
   const slot = { start, end };
   if (appointments.some((a) => overlaps(a, slot))) return "occupied";
-  return await calendarConflict(slot, current?.google_event_id ?? null, connection) ? "occupied" : null;
+  return null;
 }
 
 function withClient(clientId: number, change: (connection: PoolClient) => Promise<Result>, lang: Lang = "es") {
@@ -74,6 +94,9 @@ function withClient(clientId: number, change: (connection: PoolClient) => Promis
 const slotEnd = (start: Date) => new Date(start.getTime() + SLOT_MINUTES * 60_000);
 
 export async function requestSlot(clientId: number, start: Date, lang: Lang = "es"): Promise<Result> {
+  if ((await openAppointments(clientId)).length) return fail("booked", lang);
+  const conflict = await preflight(start, null, "customer");
+  if (conflict) return fail(conflict, lang);
   const result = await withClient(clientId, async (connection) => {
     if ((await openAppointments(clientId, connection)).length) return fail("booked", lang);
     const error = await slotError(connection, start, null, "customer");
@@ -127,16 +150,19 @@ export async function cancelSlot(clientId: number): Promise<Result> {
     eventId = a.google_event_id;
     return { ok: true, mensaje: `Cancelado tu turno del ${longDateTime(a.starts_at)}.` };
   });
-  if (result.ok && eventId) await deleteEvent(eventId);
+  if (result.ok) scheduleSync(eventId);
   return result;
 }
 
 export async function moveSlot(clientId: number, start: Date): Promise<Result> {
-  let eventId: string | null = null;
+  const [before] = await openAppointments(clientId);
+  if (!before) return { ok: false, mensaje: "No tenés un turno para mover: pedí uno nuevo." };
+  if (before.starts_at.getTime() === start.getTime()) return { ok: false, mensaje: "Tu turno ya es en ese horario." };
+  const conflict = await preflight(start, before, "customer");
+  if (conflict) return fail(conflict);
   const result = await withClient(clientId, async (connection) => {
     const [a] = await openAppointments(clientId, connection);
-    if (!a) return { ok: false, mensaje: "No tenés un turno para mover: pedí uno nuevo." };
-    if (a.starts_at.getTime() === start.getTime()) return { ok: false, mensaje: "Tu turno ya es en ese horario." };
+    if (!a || !unchanged(a, before)) return fail("gone");
     const error = await slotError(connection, start, a, "customer");
     if (error) return fail(error);
     await connection.query(
@@ -145,11 +171,10 @@ export async function moveSlot(clientId: number, start: Date): Promise<Result> {
       [a.id, start, slotEnd(start)]
     );
     await clearControl(connection, a);
-    eventId = a.google_event_id;
     return { ok: true, mensaje: `Movido: ${longDateTime(start)}. Queda pedido hasta que el Zar lo confirme.` };
   });
   if (result.ok) {
-    if (eventId) await deleteEvent(eventId);
+    scheduleSync(before.google_event_id);
     mailRequest(clientId, start);
   }
   return result;
@@ -160,17 +185,24 @@ type Decision = { kind: "confirm" | "cancel" | "reject" } | { kind: "move"; star
 export async function decideAppointment(viewer: { id: number; scopes: Scope[] }, id: number, decision: Decision, lang: Lang = "es"): Promise<Result> {
   const pendingOnly = decision.kind === "confirm" || decision.kind === "reject";
   const gone = pendingOnly ? { ok: false, mensaje: "Ese pedido ya no está." } : fail("gone", lang);
-  const { rows: [owner] } = await db.query<{ client_id: number }>("select client_id from appointments where id = $1", [id]);
-  if (!owner) return gone;
-  let afterCommit: (() => void | Promise<unknown>) | undefined;
-  const result = await withClient(owner.client_id, async (connection) => {
+  if (!isRowId(id)) return gone;
+  const before = await getAppointment(id);
+  const allowed = (a: Appointment) => reservesSlot(a.status) && (!pendingOnly || a.status === "requested")
+    && (canManage(viewer, a) || (decision.kind === "cancel" && viewer.id === a.client_id));
+  if (!before || !allowed(before)) return gone;
+  const policy = viewer.scopes.includes("admin") ? "adminMove" : "coach";
+  if (decision.kind === "move") {
+    if (decision.start.getTime() === before.starts_at.getTime()) return { ok: false, mensaje: "Es el mismo horario." };
+    const conflict = await preflight(decision.start, before, policy);
+    if (conflict) return fail(conflict);
+  }
+  let afterCommit: (() => void) | undefined;
+  const result = await withClient(before.client_id, async (connection) => {
     const a = await getAppointment(id, connection);
-    if (!a || !reservesSlot(a.status) || (pendingOnly && a.status !== "requested")) return gone;
-    if (!canManage(viewer, a) && !(decision.kind === "cancel" && viewer.id === a.client_id)) return gone;
+    if (!a || !unchanged(a, before) || !allowed(a)) return gone;
     if (decision.kind === "cancel") {
       await cancel(connection, a, viewer.id);
-      const eventId = a.google_event_id;
-      if (eventId) afterCommit = () => deleteEvent(eventId);
+      afterCommit = () => scheduleSync(a.google_event_id);
       return { ok: true, mensaje: pick(lang)("Turno cancelado.", "Booking cancelled.") };
     }
     if (decision.kind === "reject") {
@@ -180,25 +212,23 @@ export async function decideAppointment(viewer: { id: number; scopes: Scope[] },
     const moved = decision.kind === "move";
     const start = decision.kind === "move" ? decision.start : a.starts_at;
     if (moved) {
-      if (start.getTime() === a.starts_at.getTime()) return { ok: false, mensaje: "Es el mismo horario." };
-      const error = await slotError(connection, start, a, viewer.scopes.includes("admin") ? "adminMove" : "coach");
+      const error = await slotError(connection, start, a, policy);
       if (error) return fail(error);
     }
     const end = moved ? slotEnd(start) : a.ends_at;
     const requested = a.requested_at ?? (moved ? a.starts_at : null);
-    const event = { start, end, client: a.client_name, email: a.client_email, coach: a.coach_name };
-    let eventId = a.google_event_id;
-    const updated = eventId ? await moveEvent(eventId, event, connection) : false;
-    if (!eventId) eventId = await createEvent(event, connection);
+    const eventId = a.google_event_id ?? randomUUID().replaceAll("-", "");
     await connection.query(
       `update appointments set starts_at = $2, ends_at = $3, status = 'confirmed',
               google_event_id = $4, decided_by = $5, requested_at = $6 where id = $1`, [id, start, end, eventId, viewer.id, requested]
     );
     await connection.query("update users set next_control_at = $2 where id = $1", [a.client_id, start]);
-    afterCommit = () => mailConfirmed(a.client_id, start, requested);
-    return { ok: true, mensaje: moved ? `Movido al ${longDateTime(start)} y confirmado.${a.google_event_id && !updated ? " No se pudo actualizar el Google Calendar." : ""}`
-      : eventId ? "Confirmado y agregado al calendario." : "Confirmado. No se pudo agregar al Google Calendar (¿está conectado?)." };
+    afterCommit = () => {
+      scheduleSync(eventId);
+      mailConfirmed(a.client_id, start, requested);
+    };
+    return { ok: true, mensaje: moved ? `Movido al ${longDateTime(start)} y confirmado.` : "Confirmado. Se sincronizará con Google Calendar." };
   }, lang);
-  if (result.ok) await afterCommit?.();
+  if (result.ok) afterCommit?.();
   return result;
 }

@@ -50,6 +50,7 @@ function Row({ a, pending, isAdmin }: { a: Appointment; pending?: boolean; isAdm
           <span className="person__sub">
             {pending ? `${longDate(dateOf(a.starts_at))} · ` : ""}
             {timeOf(a.starts_at)} h · {a.status === "requested" ? "Pedido, sin confirmar" : "Confirmado"}
+            {a.calendar_retry && a.status === "confirmed" && " · Se reintentará la sincronización con Google Calendar"}
             {a.requested_at && ` · había pedido el ${shortDate(dateOf(a.requested_at))} a las ${timeOf(a.requested_at)}`}
             {a.coach_name && ` · coach: ${a.coach_name}`}
           </span>
@@ -102,7 +103,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
           title="El Google Calendar del Zar no está conectado"
           text={
             status === "not-signed-in"
-              ? `El Zar tiene que entrar al portal con ${CALENDAR_OWNER} y conectarlo acá. Mientras tanto se ofrecen los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día, y los turnos no van al calendario.`
+              ? `El Zar tiene que entrar al portal con ${CALENDAR_OWNER} y conectarlo acá. Mientras tanto se ofrecen los viernes, hasta ${MAX_DAILY_APPOINTMENTS} turnos por día, y los turnos confirmados quedan pendientes de sincronización.`
               : "Falta darle permiso al portal para ver lo ocupado y crear los turnos en su calendario."
           }
           aside={viewer.email === CALENDAR_OWNER ? <ConnectCalendar scopes={CALENDAR_SCOPES} /> : undefined}
