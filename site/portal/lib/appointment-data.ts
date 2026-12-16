@@ -1,8 +1,8 @@
 import "server-only";
 import type { PoolClient } from "pg";
-import { db } from "./db";
-import type { Scope } from "./access";
-import { RESERVES_SLOT, type AppointmentStatus } from "./appointment-status";
+import { db } from "./db.ts";
+import type { Scope } from "./access.ts";
+import { RESERVES_SLOT, type AppointmentStatus } from "./appointment-status.ts";
 
 type Connection = Pick<PoolClient, "query">;
 

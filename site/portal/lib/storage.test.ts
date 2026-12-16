@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { signedUrl } from "./storage.ts";
-import { FILE_KEY, imageType } from "./photo-file.ts";
+import { FILE_KEY, imageType, managedProfileKey, storedKey } from "./photo-file.ts";
 
 test("el enlace firmado da la firma del ejemplo de AWS (GET test.txt, 24 h)", () => {
   const url = signedUrl(
@@ -36,4 +36,12 @@ test("sólo se piden fotos, certificados y fotos de progreso de un cliente", () 
   assert.doesNotMatch("alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/progreso/otra/foto.jpg", FILE_KEY);
   assert.doesNotMatch("alumnos/../secreto/foto.jpg", FILE_KEY);
   assert.doesNotMatch("otros/acfe1a85-7a44-4609-97c8-34725ac361ad/foto.jpg", FILE_KEY);
+});
+
+test("los archivos privados usan la ruta canónica y la clave sin parámetros", () => {
+  const key = "alumnos/acfe1a85-7a44-4609-97c8-34725ac361ad/foto.jpg";
+  assert.equal(managedProfileKey(`/portal/archivos/${key}?v=123`), key);
+  assert.equal(storedKey(`/archivos/${key}`), null);
+  assert.equal(managedProfileKey(`/portal/archivos/${key.replace("foto.jpg", "certificado.pdf")}`), null);
+  assert.equal(storedKey("/portal/archivos/../usuario"), null);
 });

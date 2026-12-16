@@ -2,13 +2,13 @@ import { isPortalPath } from "@/lib/portal-path";
 import { sanitizePostHogEvent } from "@/lib/posthog-events";
 import { maskReplayAttribute, maskReplayText } from "@/lib/replay-masking";
 import { replayUrl } from "@/lib/replay-url";
-import posthog from "posthog-js";
 
 const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 const isPortal = isPortalPath(window.location.pathname);
 
-if (token && navigator.doNotTrack !== "1") {
+async function initialize(token: string) {
+  const { default: posthog } = await import("posthog-js");
   posthog.init(token, {
     api_host: host || "https://us.i.posthog.com",
     defaults: "2026-08-30",
@@ -61,4 +61,11 @@ if (token && navigator.doNotTrack !== "1") {
     before_send: (event) => sanitizePostHogEvent(event, window.location.href),
     debug: process.env.NODE_ENV === "development",
   });
+}
+
+// El portal necesita la analítica desde el ingreso. En el sitio no competir con la foto del hero ni la hidratación.
+if (token && navigator.doNotTrack !== "1") {
+  const start = () => void initialize(token).catch(() => console.warn("No se pudo iniciar la analítica"));
+  if (isPortal || document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
 }

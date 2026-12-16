@@ -1,7 +1,6 @@
 'use client'
 
 import NextError from 'next/error'
-import posthog from 'posthog-js'
 import { useEffect } from 'react'
 
 export default function GlobalError({
@@ -10,7 +9,11 @@ export default function GlobalError({
   error: Error & { digest?: string }
 }) {
   useEffect(() => {
-    if (posthog.__loaded && !error.digest) posthog.captureException(error)
+    if (!error.digest && process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && navigator.doNotTrack !== '1') {
+      void import('posthog-js').then(({ default: sdk }) => {
+        if (sdk.__loaded) sdk.captureException(error)
+      }).catch(() => {})
+    }
   }, [error])
 
   return (

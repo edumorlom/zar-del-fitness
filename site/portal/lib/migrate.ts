@@ -1,15 +1,10 @@
 import { GYM_TIME_ZONE } from "../../lib/gym-time.ts";
-import { SCOPES } from "./access";
-import { CONSENT_KINDS, CONSENT_SOURCES } from "./consent-policy";
-import { db } from "./db";
-import { METHODS, PAYMENT_STATUSES } from "./payments";
-import { APPOINTMENT_STATUSES, RESERVES_SLOT } from "./appointment-status";
+import { SCOPES } from "./access.ts";
+import { CONSENT_KINDS, CONSENT_SOURCES } from "./consent-policy.ts";
+import { tx } from "./db.ts";
+import { METHODS, PAYMENT_STATUSES } from "./payments.ts";
+import { APPOINTMENT_STATUSES, RESERVES_SLOT } from "./appointment-status.ts";
 
-/**
- * Las columnas con una lista de valores (las de portal/lib/consent.ts, payments.ts y turnos.ts). `create table if not
- * exists` no cambia el check de una tabla que ya estaba: si cambia una lista, fixCheck lo cambia en la base (a una
- * base creada con db91f6c, siete minutos antes de 'transferencia', le faltaba ese valor).
- */
 const CHECKS = {
   "users.scopes": SCOPES,
   "consents.kind": CONSENT_KINDS,
@@ -23,23 +18,6 @@ const quoted = (col: Checked) => CHECKS[col].map((v) => `'${v}'`).join(", ");
 const check = (col: Checked) => col === "users.scopes"
   ? `check (scopes <> '{}' and scopes <@ array[${quoted(col)}])`
   : `check (${col.split(".")[1]} in (${quoted(col)}))`;
-
-function fixCheck(col: Checked) {
-  const [table, column] = col.split(".");
-  const ofColumn = `conrelid = '${table}'::regclass and contype = 'c'
-    and conkey = array[(select attnum from pg_attribute where attrelid = '${table}'::regclass and attname = '${column}')]`;
-  return `
-do $$ declare c record; begin
-  for c in select conname, pg_get_constraintdef(oid) as def from pg_constraint where ${ofColumn} loop
-    if exists (select 1 from unnest(array[${quoted(col)}]) v where c.def not like '%''' || v || '''%') then
-      execute format('alter table ${table} drop constraint %I', c.conname);
-    end if;
-  end loop;
-  if not exists (select 1 from pg_constraint where ${ofColumn}) then
-    alter table ${table} add constraint ${table}_${column}_check ${check(col)};
-  end if;
-end $$;`;
-}
 
 const SCHEMA = `
 create table if not exists users (
@@ -56,6 +34,19 @@ create table if not exists users (
   pass_expires date,
   next_control_at timestamptz,
   goal text,
+  external_id text unique,
+  dni text,
+  sex text check (sex in ('M', 'F')),
+  birth_year int check (birth_year between 1900 and 2100),
+  height_cm int check (height_cm between 80 and 250),
+  body_type text,
+  conditions text[] not null default '{}',
+  medications text,
+  notes text,
+  active boolean not null default true,
+  title text,
+  certificate_url text,
+  evaluation_reminder_on date,
   created_at timestamptz not null default now()
 );
 
@@ -66,43 +57,23 @@ create table if not exists checkins (
   weight_kg numeric(5, 1) not null check (weight_kg between 20 and 400),
   body_fat_pct numeric(4, 1) not null check (body_fat_pct between 1 and 80),
   created_by int references users(id) on delete set null,
+  chest_cm numeric(5, 1),
+  abdomen_cm numeric(5, 1),
+  biceps_r_cm numeric(5, 1),
+  biceps_l_cm numeric(5, 1),
+  leg_r_cm numeric(5, 1),
+  leg_l_cm numeric(5, 1),
+  biological_age int,
+  visceral_fat numeric(4, 1),
+  bmr_kcal int,
+  waist_cm numeric(5, 1),
+  hip_cm numeric(5, 1),
+  bust_cm numeric(5, 1),
   created_at timestamptz not null default now()
 );
-create index if not exists checkins_client on checkins(client_id, date);
+create index if not exists checkins_recent on checkins(client_id, date desc, id desc) include (weight_kg, body_fat_pct);
 
--- La ficha del cliente (importada del portal anterior o cargada por el admin). Lo de salud lo ve sólo el equipo.
-alter table users add column if not exists external_id text unique;
-alter table users add column if not exists dni text;
-alter table users add column if not exists sex text check (sex in ('M', 'F'));
-alter table users add column if not exists birth_year int check (birth_year between 1900 and 2100);
-alter table users add column if not exists height_cm int check (height_cm between 80 and 250);
-alter table users add column if not exists body_type text;
-alter table users add column if not exists conditions text[] not null default '{}';
-alter table users add column if not exists medications text;
-alter table users add column if not exists notes text;
-alter table users add column if not exists active boolean not null default true;
-alter table users add column if not exists title text;
--- Del portal anterior sólo vino la fecha y el peso de la última evaluación, sin el resto: hasta el próximo control.
-alter table users add column if not exists legacy_last_checkin date;
-alter table users add column if not exists legacy_last_weight numeric(5, 1);
--- El certificado médico, en el bucket (/archivos/...): lo ve el cliente y quien lo maneja.
-alter table users add column if not exists certificate_url text;
-
--- Lo demás de una evaluación, todo opcional: perímetros (cm) y lo que da la balanza.
-alter table checkins add column if not exists chest_cm numeric(5, 1);
-alter table checkins add column if not exists abdomen_cm numeric(5, 1);
-alter table checkins add column if not exists biceps_r_cm numeric(5, 1);
-alter table checkins add column if not exists biceps_l_cm numeric(5, 1);
-alter table checkins add column if not exists leg_r_cm numeric(5, 1);
-alter table checkins add column if not exists leg_l_cm numeric(5, 1);
-alter table checkins add column if not exists biological_age int;
-alter table checkins add column if not exists visceral_fat numeric(4, 1);
-alter table checkins add column if not exists bmr_kcal int;
-alter table checkins add column if not exists waist_cm numeric(5, 1);
-alter table checkins add column if not exists hip_cm numeric(5, 1);
-alter table checkins add column if not exists bust_cm numeric(5, 1);
-
--- El plan de alimentación que se le da en una evaluación (como en el portal anterior). Lo ven el cliente y quien lo maneja.
+-- El plan de alimentación que se le da en una evaluación. Lo ven el cliente y quien lo maneja.
 create table if not exists diets (
   id serial primary key,
   checkin_id int not null unique references checkins(id) on delete cascade,
@@ -130,10 +101,11 @@ create table if not exists appointments (
   created_at timestamptz not null default now()
 );
 create index if not exists appointments_time on appointments(starts_at);
+create index if not exists appointments_open_client on appointments(client_id, ends_at) where ${RESERVES_SLOT};
 -- Un solo calendario: dos turnos vivos no pueden empezar a la misma hora.
 create unique index if not exists appointments_slot on appointments(starts_at) where ${RESERVES_SLOT};
 
--- Las fotos de progreso del cliente, en el bucket (/archivos/alumnos/<external_id>/progreso/<uuid>.jpg). Las suben su
+-- Las fotos de progreso del cliente, en el bucket (/portal/archivos/alumnos/<external_id>/progreso/<uuid>.jpg). Las suben su
 -- coach o el admin; las ven él, su coach y el admin.
 create table if not exists progress_photos (
   id serial primary key,
@@ -143,7 +115,7 @@ create table if not exists progress_photos (
   uploaded_by int references users(id) on delete set null,
   created_at timestamptz not null default now()
 );
-create index if not exists progress_photos_client on progress_photos(client_id, taken_on);
+create index if not exists progress_photos_recent on progress_photos(client_id, taken_on desc, id desc);
 
 -- Los pagos del pase (por ahora, sólo Premium: portal/lib/payments.ts). Con Mercado Pago lo paga el cliente desde el
 -- portal: la fila queda 'pending' hasta que Mercado Pago lo aprueba (mp_status: lo último que dijo). En efectivo o con
@@ -193,22 +165,35 @@ create table if not exists consents (
   created_at timestamptz not null default now()
 );
 create index if not exists consents_user on consents(user_id, kind, created_at desc);
-${(Object.keys(CHECKS) as Checked[]).map(fixCheck).join("\n")}
 
--- El día que se le mandó al cliente el último recordatorio de evaluación (portal/lib/reminders.ts): uno por evaluación.
-alter table users add column if not exists evaluation_reminder_on date;
+-- Conserva las claves del bucket y los parámetros de versión. El servidor saliente también admite estas rutas.
+update users set photo_url = '/portal' || photo_url where photo_url like '/archivos/%';
+update users set certificate_url = '/portal' || certificate_url where certificate_url like '/archivos/%';
+drop index if exists checkins_client, progress_photos_client;
 `;
 
-export async function migrate() {
-  await db.query(SCHEMA);
+// La versión 1 parte de una base vacía o del esquema en producción del 16/12/2026.
+// Cada cambio posterior se agrega al final. El bloqueo serializa el primer arranque de varias réplicas.
+const migrations = [SCHEMA];
 
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (email) {
-    await db.query(
-      `insert into users (scopes, email, name)
-       select '{admin}'::text[], $1, 'Admin' where not exists (select 1 from users where 'admin' = any(scopes))
-       on conflict (email) do nothing`,
-      [email]
-    );
-  }
+export async function migrate() {
+  await tx(async (c) => {
+    await c.query("set local lock_timeout = '5s'");
+    await c.query("select pg_advisory_xact_lock(hashtextextended('zar:portal:migrate', 0))");
+    await c.query("create table if not exists portal_migrations (version int primary key, applied_at timestamptz not null default now())");
+    const { rows } = await c.query<{ version: number }>("select coalesce(max(version), 0) as version from portal_migrations");
+    for (let i = rows[0].version; i < migrations.length; i++) {
+      await c.query(migrations[i]);
+      await c.query("insert into portal_migrations (version) values ($1)", [i + 1]);
+    }
+    const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    if (email) {
+      await c.query(
+        `insert into users (scopes, email, name)
+         select '{admin}'::text[], $1, 'Admin' where not exists (select 1 from users where 'admin' = any(scopes))
+         on conflict (email) do nothing`,
+        [email]
+      );
+    }
+  });
 }

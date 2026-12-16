@@ -18,6 +18,15 @@ function Field({ label, hint, wide, children }: { label: string; hint?: string; 
   );
 }
 
+function Revision({ client }: { client: Client }) {
+  return (
+    <>
+      <input type="hidden" name="id" value={client.id} />
+      <input type="hidden" name="revision" value={client.revision} />
+    </>
+  );
+}
+
 function Plan({ client }: { client?: Client }) {
   return (
     <>
@@ -36,7 +45,7 @@ export function ClientForm({ viewer, client, coaches }: { viewer: Viewer; client
   if (client && !admin)
     return (
       <Form action={saveClient} submit="Guardar cambios" event="client_updated" className="card form">
-        {client && <input type="hidden" name="id" value={client.id} />}
+        {client && <Revision client={client} />}
         <div className="fields">
           <Plan client={client} />
         </div>
@@ -196,7 +205,7 @@ export function ClientForm({ viewer, client, coaches }: { viewer: Viewer; client
 
   return (
     <Form action={saveClient} submit={client ? "Guardar cambios" : "Crear cliente"} event={client ? "client_updated" : "client_created"} className="card form form--steps">
-      {client && <input type="hidden" name="id" value={client.id} />}
+      {client && <Revision client={client} />}
       <Steps
         steps={[
           { id: "personales", label: "Personales", content: personal },

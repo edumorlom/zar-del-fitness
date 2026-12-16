@@ -1,17 +1,14 @@
 import "server-only";
-import { DIET_FIELDS, MEASURES, type DietFields, type MeasureKey, type Measured } from "./clients";
-import { db } from "./db";
-import type { Scope } from "./access";
+import type { DashboardRow } from "./stats.ts";
+import { DUE_DAYS, LATE_DAYS, type ControlStatus, DIET_FIELDS, MEASURES, type DietFields, type MeasureKey, type Measured } from "./clients.ts";
+import { db } from "./db.ts";
+import type { Scope } from "./access.ts";
 
 export const LATEST_PHOTO_KEY = "(select pp.key from progress_photos pp where pp.client_id = u.id order by pp.taken_on desc, pp.id desc limit 1)";
-export const PHOTO_URL = `coalesce('/archivos/' || ${LATEST_PHOTO_KEY}, u.photo_url) as photo_url`;
-
-export const LAST_CHECKINS_JOIN = `left join lateral (select date, weight_kg, body_fat_pct from checkins where client_id = u.id
-                                                      order by date desc, id desc limit 1) l on true
-  left join lateral (select date, weight_kg, body_fat_pct from checkins where client_id = u.id
-                     order by date desc, id desc offset 1 limit 1) p on true`;
+export const PHOTO_URL = `coalesce('/portal/archivos/' || ${LATEST_PHOTO_KEY}, u.photo_url) as photo_url`;
 
 export type Client = {
+  revision: string;
   id: number;
   scopes: Scope[];
   email: string | null;
@@ -34,8 +31,6 @@ export type Client = {
   medications: string | null;
   notes: string | null;
   active: boolean;
-  legacy_last_checkin: string | null;
-  legacy_last_weight: number | null;
   certificate_url: string | null;
   linked: boolean;
   coach_name: string | null;
@@ -48,9 +43,9 @@ export type Checkin = Measured & { id: number; date: string } & Record<MeasureKe
 
 export async function getClient(id: number) {
   const { rows } = await db.query<Client>(
-    `select u.id, u.scopes, u.email, u.name, u.coach_id, u.phone, ${PHOTO_URL}, u.title, u.plan, u.client_since,
+    `select u.xmin::text as revision, u.id, u.scopes, u.email, u.name, u.coach_id, u.phone, ${PHOTO_URL}, u.title, u.plan, u.client_since,
             u.pass_expires, u.next_control_at, u.goal, u.dni, u.sex, u.birth_year, u.height_cm, u.body_type,
-            u.conditions, u.medications, u.notes, u.active, u.legacy_last_checkin, u.legacy_last_weight,
+            u.conditions, u.medications, u.notes, u.active,
             u.certificate_url, u.clerk_id is not null as linked,
             c.name as coach_name, c.phone as coach_phone, c.photo_url as coach_photo, c.title as coach_title
      from users u left join users c on c.id = u.coach_id
@@ -106,7 +101,7 @@ export type ProgressPhoto = { id: number; url: string; taken_on: string };
 
 export async function getProgressPhotos(clientId: number) {
   const { rows } = await db.query<ProgressPhoto>(
-    `select id, '/archivos/' || key as url, taken_on from progress_photos
+    `select id, '/portal/archivos/' || key as url, taken_on from progress_photos
      where client_id = $1 order by taken_on desc, id desc`,
     [clientId]
   );
@@ -125,41 +120,69 @@ type ClientRow = {
   height_cm: number | null;
   body_type: string | null;
   conditions: string[];
-  active: boolean;
-  pass_expires: string | null;
-  client_since: string;
-  coach_id: number | null;
   coach_name: string | null;
   coach_photo: string | null;
-  /** La última evaluación (la del portal o, si no hay, la que vino del portal anterior). */
   last_date: string | null;
   last_weight: number | null;
-  last_fat: number | null;
-  prev_fat: number | null;
-  checkins: number;
 };
 
-type ClientFilters = { q?: string; coach?: number | null; plan?: string; active?: boolean };
+export const CLIENT_PAGE_SIZE = 40;
+type Viewer = { id: number; scopes: Scope[] };
+type ClientFilters = {
+  q?: string; coach?: number | null; plan?: string; active: boolean;
+  status?: ControlStatus | null; today: string; order?: string; page: number;
+};
 
-export async function listClients(viewer: { id: number; scopes: Scope[] }, f: ClientFilters = {}) {
-  const coach = viewer.scopes.includes("admin") ? (f.coach ?? null) : viewer.id;
-  const { rows } = await db.query<ClientRow>(
+const sortColumns = new Map([
+  ["cliente", 'u.name collate "es-AR-x-icu"'],
+  ["coach", 'c.name collate "es-AR-x-icu"'],
+  ["control", "l.date"],
+  ["medidas", "l.weight_kg"],
+  ["perfil", `nullif(concat_ws(' ', u.sex, u.body_type), '') collate "es-AR-x-icu"`],
+]);
+
+// Sólo interpolar expresiones fijas. Desempatar por id para que nadie se repita al cambiar de página.
+export async function listClients(viewer: Viewer, f: ClientFilters) {
+  const coach = viewer.scopes.includes("admin") ? f.coach : viewer.id;
+  const sort = sortColumns.get(f.order?.replace(/^-/, "") ?? "");
+  const order = sort ? `${sort} ${f.order?.startsWith("-") ? "desc" : "asc"} nulls last,` : "";
+  const { rows } = await db.query<ClientRow & { total: number }>(
     `select u.id, u.name, u.email, ${PHOTO_URL}, u.dni, u.plan, u.sex, u.birth_year, u.height_cm, u.body_type, u.conditions,
-            u.active, u.pass_expires, u.client_since, u.coach_id, c.name as coach_name, c.photo_url as coach_photo,
-            coalesce(l.date, u.legacy_last_checkin) as last_date,
-            coalesce(l.weight_kg, u.legacy_last_weight) as last_weight,
-            l.body_fat_pct as last_fat, p.body_fat_pct as prev_fat,
-            (select count(*)::int from checkins where client_id = u.id) as checkins
+            c.name as coach_name, c.photo_url as coach_photo, l.date as last_date, l.weight_kg as last_weight,
+            (count(*) over ())::int as total
      from users u
      left join users c on c.id = u.coach_id
-     ${LAST_CHECKINS_JOIN}
-     where 'user' = any(u.scopes)
+     left join lateral (select date, weight_kg from checkins where client_id = u.id order by date desc, id desc limit 1) l on true
+     where 'user' = any(u.scopes) and u.active = $4
        and ($1::int is null or u.coach_id = $1)
        and ($2::text = '' or u.name ilike '%' || $2 || '%' or u.dni ilike $2 || '%' or u.email ilike '%' || $2 || '%')
        and ($3::text = '' or ($3 = '-' and u.plan is null) or u.plan = $3)
-       and ($4::boolean is null or u.active = $4)
-     order by u.name`,
-    [coach, (f.q ?? "").trim(), f.plan ?? "", f.active ?? null]
+       and ($5::text is null or $5 = case
+         when l.date is null then 'sin-control'
+         when $6::date - l.date <= ${DUE_DAYS} then 'al-dia'
+         when $6::date - l.date <= ${LATE_DAYS} then 'por-vencer'
+         else 'atrasado' end)
+     order by ${order} u.name collate "es-AR-x-icu", u.id
+     limit $7 offset $8`,
+    [coach, (f.q ?? "").trim(), f.plan ?? "", f.active, f.status, f.today, CLIENT_PAGE_SIZE, (f.page - 1) * CLIENT_PAGE_SIZE]
+  );
+  return { rows, total: rows[0]?.total ?? 0 };
+}
+
+// El tablero no necesita fichas, fotos de clientes ni contar su historial completo.
+export async function dashboardClients(viewer: Viewer, coach: number | null, plan: string) {
+  const { rows } = await db.query<DashboardRow>(
+    `select u.id, u.plan, u.active, u.client_since, u.coach_id, c.name as coach_name, c.photo_url as coach_photo,
+            l.date as last_date, l.body_fat_pct as last_fat, l.prev_fat
+     from users u left join users c on c.id = u.coach_id
+     left join lateral (
+       select date, body_fat_pct, lead(body_fat_pct) over (order by date desc, id desc) as prev_fat
+       from (select id, date, body_fat_pct from checkins where client_id = u.id order by date desc, id desc limit 2) recent
+       order by date desc, id desc limit 1
+     ) l on true
+     where 'user' = any(u.scopes) and ($1::int is null or u.coach_id = $1)
+       and ($2::text = '' or ($2 = '-' and u.plan is null) or u.plan = $2)`,
+    [viewer.scopes.includes("admin") ? coach : viewer.id, plan]
   );
   return rows;
 }

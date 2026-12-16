@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isRowId } from "~/lib/db";
 import { notFound } from "next/navigation";
 import { AdminShell, PageHead } from "~/components/AdminShell";
 import { EvaluationsTable } from "~/components/EvaluationsTable";
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Detalle de evaluaciones" };
 export default async function EvaluationsPage({ params }: { params: Promise<{ id: string }> }) {
   const viewer = await requireViewer();
   const id = Number((await params).id);
-  if (!Number.isInteger(id)) notFound();
+  if (!isRowId(id)) notFound();
   const client = await getClient(id);
   if (!client || !canManage(viewer, client)) notFound();
   const checkins = (await getCheckins(id)).reverse(); // la última primero

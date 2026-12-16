@@ -1,7 +1,7 @@
 import { canManage, isTeam, type Scope } from "~/lib/access";
 import { getViewer } from "~/lib/auth";
 import { LATEST_PHOTO_KEY } from "~/lib/data";
-import { managedProfileKey, FILE_KEY } from "~/lib/photo-file";
+import { storedKey, FILE_KEY } from "~/lib/photo-file";
 import { db } from "~/lib/db";
 import { bucketFromEnv, signedUrl } from "~/lib/storage";
 
@@ -15,20 +15,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ key: st
   const viewer = await getViewer();
   if (!match || !viewer || viewer === "unregistered") return notFound();
 
-  const { rows } = await db.query<{ id: number; scopes: Scope[]; coach_id: number | null; latest: string | null; photo_url: string | null; progress: boolean }>(
-    `select u.id, u.scopes, u.coach_id, u.photo_url, ${LATEST_PHOTO_KEY} as latest,
+  const { rows } = await db.query<{ id: number; scopes: Scope[]; coach_id: number | null; latest: string | null; photo_url: string | null; certificate_url: string | null; progress: boolean }>(
+    `select u.id, u.scopes, u.coach_id, u.photo_url, u.certificate_url, ${LATEST_PHOTO_KEY} as latest,
             exists (select 1 from progress_photos where client_id = u.id and key = $2) as progress
      from users u where u.external_id = $1`,
     [match[1], key]
   );
   const owner = rows[0];
-  const legacyProfile = owner?.photo_url?.split("?")[0] === `/archivos/${key}`;
-  if (match[2].startsWith("progreso/") && !owner?.progress && !legacyProfile) return notFound();
-  const generatedProfile = match[2].startsWith("perfil/");
-  if (generatedProfile && key !== managedProfileKey(owner?.photo_url)) return notFound();
-  const profile = generatedProfile || match[2] === "foto" || key === owner?.latest;
-  const allowed =
-    owner && (viewer.id === owner.id || (profile ? isTeam(viewer) || isTeam(owner) : canManage(viewer, owner)));
+  if (!owner) return notFound();
+  const profile = key === storedKey(owner.photo_url) || key === owner.latest;
+  if (!profile && !owner.progress && key !== storedKey(owner.certificate_url)) return notFound();
+  const allowed = viewer.id === owner.id || (profile ? isTeam(viewer) || isTeam(owner) : canManage(viewer, owner));
   if (!allowed) return notFound();
 
   const bucket = bucketFromEnv();

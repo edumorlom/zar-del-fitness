@@ -13,38 +13,16 @@ import { Person } from "~/components/Person";
 import { canCreate, homeOf, isTeam } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
 import { age, bmi, controlStatus, STATUS_LABEL, type ControlStatus } from "~/lib/clients";
-import { getCoaches, listClients } from "~/lib/data";
+import { isRowId } from "~/lib/db";
+import { CLIENT_PAGE_SIZE, getCoaches, listClients } from "~/lib/data";
 import { days, num, shortDate, todayISO } from "~/lib/format";
 
 export const metadata: Metadata = { title: "Clientes" };
 
-type Row = Awaited<ReturnType<typeof listClients>>[number];
-const SORTS: Record<string, (r: Row) => string | number | null> = {
-  cliente: (r) => r.name,
-  coach: (r) => r.coach_name,
-  control: (r) => r.last_date,
-  medidas: (r) => r.last_weight,
-  perfil: (r) => [r.sex, r.body_type].filter(Boolean).join(" ") || null,
-};
-
-function sortRows(rows: Row[], orden?: string) {
-  const desc = orden?.startsWith("-") ?? false;
-  const by = SORTS[orden?.replace(/^-/, "") ?? ""];
-  if (!by) return rows;
-  return rows.sort((a, b) => {
-    const x = by(a);
-    const y = by(b);
-    if (x === y) return 0;
-    if (x === null) return 1;
-    if (y === null) return -1;
-    const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "es");
-    return desc ? -c : c;
-  });
-}
-
 function SortTh({ col, label, sp, className }: { col: string; label: string; sp: Record<string, string | undefined>; className?: string }) {
   const current = sp.orden === col ? "ascending" : sp.orden === `-${col}` ? "descending" : undefined;
   const params = new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => Boolean(e[1])));
+  params.delete("pagina");
   params.set("orden", current === "ascending" ? `-${col}` : col);
   return (
     <th scope="col" className={className} aria-sort={current}>
@@ -59,25 +37,36 @@ function SortTh({ col, label, sp, className }: { col: string; label: string; sp:
 export default async function ClientsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; coach?: string; plan?: string; estado?: string; bajas?: string; orden?: string }>;
+  searchParams: Promise<{ q?: string; coach?: string; plan?: string; estado?: string; bajas?: string; orden?: string; pagina?: string }>;
 }) {
   const viewer = await requireViewer();
   if (!isTeam(viewer)) redirect(homeOf(viewer));
-  const sp = await searchParams;
+  const sp = Object.fromEntries(Object.entries(await searchParams).filter((pair): pair is [string, string] => typeof pair[1] === "string"));
+  const page = isRowId(Number(sp.pagina)) ? Number(sp.pagina) : 1;
+  function pageHref(n: number) {
+    const params = new URLSearchParams(sp);
+    if (n > 1) params.set("pagina", String(n));
+    else params.delete("pagina");
+    return `/portal/clientes?${params}`;
+  }
   const admin = viewer.scopes.includes("admin");
   const inactive = sp.bajas === "1";
   const today = todayISO();
-  const [all, coaches] = await Promise.all([
-    listClients(viewer, { q: sp.q, coach: admin && sp.coach ? Number(sp.coach) : null, plan: sp.plan, active: !inactive }),
+  const estado = STATUSES.includes(sp.estado as ControlStatus) ? (sp.estado as ControlStatus) : null;
+  const [{ rows, total }, coaches] = await Promise.all([
+    listClients(viewer, {
+      q: sp.q, coach: admin && isRowId(Number(sp.coach)) ? Number(sp.coach) : null,
+      plan: sp.plan, active: !inactive, status: estado, today, order: sp.orden, page,
+    }),
     admin ? getCoaches() : [],
   ]);
-  const estado = STATUSES.includes(sp.estado as ControlStatus) ? (sp.estado as ControlStatus) : null;
-  const rows = sortRows(estado ? all.filter((r) => controlStatus(r.last_date, today) === estado) : all, sp.orden);
+  if (page > 1 && !rows.length) redirect(pageHref(1));
+  const pages = Math.ceil(total / CLIENT_PAGE_SIZE);
   const filtered = Boolean(sp.q || sp.coach || sp.plan || estado);
 
   return (
     <AdminShell viewer={viewer}>
-      <PageHead title={inactive ? "Dados de" : admin ? "Todos los" : "Tus"} accent={inactive ? "baja" : "clientes"} sub={`${rows.length} ${rows.length === 1 ? "cliente" : "clientes"}`}>
+      <PageHead title={inactive ? "Dados de" : admin ? "Todos los" : "Tus"} accent={inactive ? "baja" : "clientes"} sub={`${total} ${total === 1 ? "cliente" : "clientes"}`}>
         <Link className="btn btn--ghost btn--sm" href={inactive ? "/portal/clientes" : "/portal/clientes?bajas=1"}>
           {inactive ? "Ver activos" : "Dados de baja"}
         </Link>
@@ -193,6 +182,13 @@ export default async function ClientsPage({
             </tbody>
           </table>
         </div>
+      )}
+      {pages > 1 && (
+        <nav className="filters" aria-label="Páginas de clientes">
+          {page > 1 && <Link className="btn btn--ghost btn--sm" href={pageHref(page - 1)}>Anterior</Link>}
+          <span>Página {page} de {pages}</span>
+          {page < pages && <Link className="btn btn--ghost btn--sm" href={pageHref(page + 1)}>Siguiente</Link>}
+        </nav>
       )}
     </AdminShell>
   );

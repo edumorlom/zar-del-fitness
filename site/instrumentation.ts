@@ -22,6 +22,7 @@ export async function register() {
     log?.("portal_database_migration_failed", "error");
     const { captureServerException } = await import("@/lib/posthog-server");
     await captureServerException(err, { surface: "portal", route: "/portal", kind: "migration" });
+    return;
   }
 
   if (process.env.NODE_ENV === "production") {

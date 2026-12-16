@@ -5,9 +5,9 @@ import { refresh } from "next/cache";
 import { canCreate, canManage, isTeam, scopesToSave } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
 import { BODY_TYPES, CONDITIONS, PLANS } from "~/lib/clients";
-import { deleteFiles, ensureExternalId, uploadPhoto } from "~/lib/client-photos";
-import { managedProfileKey, newPhotoKey, readPhoto } from "~/lib/photo-file";
-import { db, tx } from "~/lib/db";
+import { deleteFiles, uploadPhoto } from "~/lib/client-photos";
+import { managedProfileKey, newPhotoKey, readPhoto, storedKey } from "~/lib/photo-file";
+import { db, isRowId, tx } from "~/lib/db";
 import { parseDay } from "~/lib/calendar";
 import { type FormState, isEmail, text } from "~/lib/form";
 import { fromLocalInput, todayISO } from "~/lib/format";
@@ -17,16 +17,23 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
   const viewer = await requireViewer();
   const id = form.get("id") ? Number(form.get("id")) : null;
   if (id === null && !canCreate(viewer)) return { error: "No podés crear clientes." };
-  if (id !== null && !(await managedClient(viewer, id))) return { error: "No podés editar este cliente." };
+  const current = id === null ? null : await managedClient(viewer, id);
+  if (id !== null && !current) return { error: "No podés editar este cliente." };
 
+  // Una ficha abierta no puede deshacer un pago, un turno ni la edición de otro integrante del equipo.
+  const revision = text(form, "revision");
+  const conflict = { error: "La ficha cambió. Actualizá la página y revisá los datos antes de guardar." };
   const goal = text(form, "goal") || null;
   const next = text(form, "next_control_at");
   const nextControl = fromLocalInput(next);
   if (next && !nextControl) return { error: "Revisá la fecha del próximo control." };
 
   if (id !== null && !viewer.scopes.includes("admin")) {
-    const { rowCount } = await db.query("update users set goal = $1, next_control_at = $2 where id = $3", [goal, nextControl, id]);
-    if (!rowCount) return { error: "Ese cliente ya no existe." };
+    const { rowCount } = await db.query(
+      "update users set goal = $1, next_control_at = $2 where id = $3 and coach_id = $4 and xmin::text = $5",
+      [goal, nextControl, id, viewer.id, revision]
+    );
+    if (!rowCount) return conflict;
     refresh();
     return { ok: "Guardado." };
   }
@@ -48,7 +55,7 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
   if (email && !isEmail(email)) return { error: "Revisá el correo: con él entra al portal." };
   if (!scopes) return { error: "Elegí al menos un rol." };
   if (id === viewer.id && !scopes.includes("admin")) return { error: "No podés quitarte el rol de admin." };
-  if (coachId !== null && (!Number.isInteger(coachId) || coachId === id)) return { error: "Elegí otro coach." };
+  if (coachId !== null && (!isRowId(coachId) || coachId === id)) return { error: "Elegí otro coach." };
   if (coachId !== null) {
     const { rowCount } = await db.query("select 1 from users where id = $1 and scopes && array['coach', 'admin']", [coachId]);
     if (!rowCount) return { error: "Ese coach no existe." };
@@ -72,8 +79,7 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
   if (file instanceof File && file.size > 0) {
     const photo = await readPhoto(file);
     if ("error" in photo) return photo;
-    externalId = id !== null ? await ensureExternalId(id) : randomUUID();
-    if (!externalId) return { error: "Ese cliente ya no existe." };
+    externalId = current?.external_id ?? randomUUID();
     const team = isTeam({ scopes });
     if (!team || scopes.includes("user")) progressKey = newPhotoKey(externalId, "progreso", photo);
     if (team) profileKey = newPhotoKey(externalId, "perfil", photo);
@@ -87,7 +93,7 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
       uploaded.push(key);
     }
   }
-  const photoUrl = profileKey ? `/archivos/${profileKey}` : null;
+  const photoUrl = profileKey ? `/portal/archivos/${profileKey}` : null;
 
   const fields = [name, email, scopes, coachId, text(form, "phone") || null, photoUrl, plan,
     clientSince, passExpires, nextControl, goal, text(form, "dni") || null, sex,
@@ -123,8 +129,8 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
                   birth_year = $14, height_cm = $15, body_type = $16, conditions = $17, medications = $18, notes = $19,
                   active = $20, title = $21, external_id = coalesce(external_id, $22),
                   clerk_id = case when email is not distinct from $2 then clerk_id end
-           where id = $23`,
-          [...fields, id]
+           where id = $23 and xmin::text = $24`,
+          [...fields, id, revision]
         );
         if (!rowCount) return;
       }
@@ -140,7 +146,7 @@ export async function saveClient(_: FormState, form: FormData): Promise<FormStat
   }
   if (!saved) {
     await deleteFiles(uploaded);
-    return { error: "Ese cliente ya no existe." };
+    return conflict;
   }
   if (previousProfileKey) await deleteFiles([previousProfileKey]);
   // Recepción no puede abrir la ficha que creó: vuelve al formulario, vacío para cargar otro.
@@ -156,14 +162,18 @@ export async function deleteClient(_: FormState, form: FormData): Promise<FormSt
   const viewer = await requireViewer();
   if (!viewer.scopes.includes("admin")) return { error: "Sólo el admin puede borrar clientes." };
   const id = Number(form.get("id"));
+  if (!isRowId(id)) return { error: "Ese cliente ya no existe." };
   if (id === viewer.id) return { error: "No podés borrar tu propia cuenta." };
   const keys = await tx(async (connection) => {
-    const { rows: [client] } = await connection.query<{ photo_url: string | null }>("select photo_url from users where id = $1 for update", [id]);
+    const { rows: [client] } = await connection.query<{ photo_url: string | null; certificate_url: string | null }>(
+      "select photo_url, certificate_url from users where id = $1 for update", [id]
+    );
     if (!client) return null;
     const { rows } = await connection.query<{ key: string }>("select key from progress_photos where client_id = $1", [id]);
     const profile = managedProfileKey(client.photo_url);
+    const certificate = storedKey(client.certificate_url);
     await connection.query("delete from users where id = $1", [id]);
-    return [...rows.map((p) => p.key), ...(profile ? [profile] : [])];
+    return [...rows.map((p) => p.key), ...(profile ? [profile] : []), ...(certificate ? [certificate] : [])];
   });
   if (!keys) return { error: "Ese cliente ya no existe." };
   await deleteFiles(keys);

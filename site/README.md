@@ -42,13 +42,13 @@ todavía no soporta el 7.
 | Aviso a Bing de las páginas que cambiaron, en cada despliegue (IndexNow) | `scripts/indexnow.mjs`; la clave es `public/<clave>.txt` |
 | Ícono del sitio (pestaña, Google) | `app/icon.svg`; `app/favicon.ico` y `app/icon1.png` salen de ahí con `node scripts/favicons.mjs` |
 | Imágenes para compartir (WhatsApp, redes) | `opengraph-image.tsx` de cada página, con el diseño de `lib/og.tsx` |
-| Redirecciones de las URLs del sitio anterior | `lib/public-redirects.ts` |
+| Dominio canónico, barra final y limpieza de enlaces | `lib/public-redirects.ts` |
 
 ## Idiomas
 
 El sitio está en castellano en la raíz (`/`) y en inglés en `/en/`, con las mismas páginas: `/en/`,
 `/en/blog/`, cada nota traducida en `/en/año/mes/día/nota-en-ingles/`, `/en/podcasts/` y cada episodio en
-`/en/podcasts/<id>/`. `/es/` redirige a `/`.
+`/en/podcasts/<id>/`.
 
 - Cada idioma tiene su layout raíz, con su `<html lang>`: `app/(es)/layout.tsx` y `app/(en)/layout.tsx` (los dos
   usan `components/RootShell.tsx`). Las páginas de cada idioma son archivos cortos que llaman al mismo componente
@@ -81,7 +81,7 @@ en las variables del servicio web de Railway o en `site/.env.local` para desarro
 Railway o reiniciá el servidor local. El token del panel dura 60 días y hay que renovarlo antes de que venza.
 [Guía de Meta](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started)
 
-El servidor consulta Instagram al recibir visitas y conserva la última respuesta válida en la caché de
+El navegador pide las publicaciones al acercarse a la sección. El servidor consulta Instagram y conserva la última respuesta válida en la caché de
 Next.js durante la actualización horaria. Para usar una selección manual, cargá objetos en
 `../db/instagram.json` con el enlace original (`permalink`), la fecha y hora ISO (`timestamp`) y,
 opcionalmente, el texto (`caption`) y la portada (`image`, por ejemplo una ruta en `/img/`).
@@ -95,9 +95,7 @@ Los podcasts son `/podcasts/` y cada episodio en `/podcasts/<id>/` (`../db/podca
 cambia la URL a la de su página sin recargar (`components/motion/VideoLink.tsx`); entrando directo a esa URL (desde
 Google o un link compartido) se ve la página del episodio, con el video embebido.
 
-Las páginas viejas cuyo contenido hoy es una sección del inicio redirigen ahí (301: por ejemplo
-`/entrenamiento-online/` → `/#programas`, `/sobre-ronald/` → `/#zar`); las que ya no existen (tienda, carrito,
-mi cuenta, guías, categorías, archivos por fecha) responden 410, para que Google las saque. Las reglas están en `lib/public-redirects.ts`.
+Las rutas retiradas devuelven la 404 común. No se traducen enlaces de WordPress ni prefijos antiguos de idioma.
 Un link con caracteres invisibles pegados (pasa al copiarlo o escribirlo en Instagram o WhatsApp) redirige a la misma
 URL sin ellos.
 
@@ -122,9 +120,10 @@ build que el sitio; lo que lo separa es la ruta: [zardelfitness.com.ar/portal](h
 (`portalUrl` en `lib/site-address.ts`). El DNS de `zardelfitness.com.ar` está en Cloudflare, con el proxy (nube naranja) y
 SSL "Full", delante de Railway:
 
-- `proxy.ts`: `/portal/…` y `/archivos/…` (las fotos y certificados, así guardados en la base) van al portal, con
-  Clerk, en cualquier dominio. El resto, las reglas del sitio (las URLs viejas de WordPress, la `/` final, el `.com` y los
-  `www`).
+- `proxy.ts` aplica Clerk al portal, incluidos los archivos privados en `/portal/archivos/…`. El sitio
+  normaliza el dominio y la barra final. El bucket conserva las claves originales.
+- El listado de clientes filtra y ordena antes de paginar de a 40. Las ediciones de una ficha comprueban la versión
+  de la fila para evitar que un formulario abierto sobrescriba un pago o turno reciente.
 - Las páginas del portal están en `app/(portal)/portal/`, con su layout raíz en `app/(portal)/layout.tsx`. Adentro,
   los links y las redirecciones llevan `/portal` (`/portal/clientes`). Sus componentes, `lib/`, los
   formularios (`client-actions.ts`, `checkin-actions.ts`, `photo-actions.ts`, `agenda-actions.ts`) están en `portal/`, importados con `~/`.
@@ -168,8 +167,14 @@ SSL "Full", delante de Railway:
   al arrancar y una vez por hora, de 9 a 21 h, sólo en producción. Uno por evaluación (`users.evaluation_reminder_on`):
   con una evaluación nueva, otro a los dos meses. No le llega si ya tiene un turno pedido o confirmado, o el próximo control
   puesto. Si Resend no lo acepta, se reintenta a la hora siguiente.
-- `instrumentation.ts` crea las tablas que falten al arrancar el servidor. Si la base no responde, el servidor arranca
-  igual: el sitio no depende de ella.
+- Al arrancar, `instrumentation.ts` aplica las versiones pendientes de `portal/lib/migrate.ts` en una transacción
+  con bloqueo entre réplicas. Agregá las nuevas migraciones al final de la lista. Si falla, el sitio público sigue
+  disponible y los recordatorios quedan detenidos hasta el siguiente arranque exitoso.
+- Probá con PostgreSQL 18 local y `TEST_DATABASE_URL=postgres://…@127.0.0.1:5432/postgres npm run test:db`.
+  La prueba usa un esquema temporal y simula el envío de correo. También se ejecuta en GitHub Actions.
+- Al actualizar desde el esquema anterior a la versión 1, esperá a que salga la última réplica vieja antes de
+  ejecutar `scripts/retire-portal.sql`. Sólo retira columnas y la tabla de solicitudes si los datos están verificados.
+  Una base nueva ya nace sin esos objetos.
 - Las variables (`.env.local` para `npm run dev`; en producción, las del servicio en Railway):
   `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, `ADMIN_EMAIL` (el primer admin) y las del
   bucket (`BUCKET_ENDPOINT`, `BUCKET_NAME`, `BUCKET_ACCESS_KEY_ID`, `BUCKET_SECRET_ACCESS_KEY`). `DIGUI_SIGNING_SECRET`
@@ -207,7 +212,7 @@ es opcional y por defecto es `https://us.i.posthog.com`.
 - En el portal se registran interacciones definidas por la aplicación y rechazos de formularios sin motivo
   ni contenido. La aplicación no identifica cuentas ante PostHog. Las URLs de diagnóstico se limpian de
   parámetros e identificadores de clientes. Los errores conservan el tipo y las ubicaciones en el código,
-  con mensajes genéricos. La captura en el navegador respeta «No rastrear».
+  con mensajes genéricos. La captura en el navegador respeta «No rastrear». En las páginas públicas el SDK empieza a cargar después del evento `load`.
 - Para ver el código original de los errores compilados, el build puede subir los mapas de origen a PostHog.
   Configurá el secret de Actions `POSTHOG_API_KEY` con permiso de escritura en Error Tracking y la variable
   `POSTHOG_PROJECT_ID`. `POSTHOG_API_HOST` es opcional y por defecto es `https://us.posthog.com`.

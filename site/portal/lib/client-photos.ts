@@ -4,7 +4,7 @@ import type { Photo } from "./photo-file";
 import { db } from "./db";
 import { bucketFromEnv, deleteObject, putObject } from "./storage";
 
-/** La carpeta del cliente en el bucket usa su external_id, como las fotos del portal anterior; quien no tiene, recibe uno. */
+/** La carpeta del cliente en el bucket usa su external_id. Si todavía no tiene uno, se genera. */
 export async function ensureExternalId(clientId: number) {
   const { rows } = await db.query<{ external_id: string }>(
     "update users set external_id = coalesce(external_id, $1) where id = $2 returning external_id",

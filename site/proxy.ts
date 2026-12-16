@@ -13,13 +13,7 @@ import { attachChatSession } from "~/lib/chat-session";
 // (/portal/api/mercadopago), también: los manda su servidor.
 const NO_SESSION = /^\/portal\/api\/(digui|mercadopago)(\/|$)/;
 
-function toPortal(req: NextRequest) {
-  const url = req.nextUrl.clone();
-  if (!url.pathname.startsWith("/portal")) url.pathname = `/portal${url.pathname}`;
-  return url;
-}
-
-const clerk = clerkMiddleware((_auth, req) => NextResponse.rewrite(toPortal(req)));
+const clerk = clerkMiddleware(() => NextResponse.next());
 
 const publicClerk = clerkMiddleware((_auth, req) => publicSite(req));
 
@@ -45,10 +39,9 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    // Todo menos los archivos internos de Next.js y los estáticos. Las fotos y certificados del portal (/archivos/…)
+    // Todo menos los archivos internos de Next.js y los estáticos. Las fotos y certificados del portal (/portal/archivos/…)
     // terminan en .jpg/.png, pero pasan: el portal revisa quién los pide.
     "/((?!_next/static|_next/image|[^?]*\\.(?:css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|webmanifest)$).*)",
-    "/archivos/(.*)",
     "/portal/archivos/(.*)",
   ],
 };

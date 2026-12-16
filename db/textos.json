@@ -604,8 +604,8 @@
       "programas": { "es": "Programas", "en": "Programs" },
       "servicios": { "es": "Servicios de entrenamiento, planes y precios", "en": "Training services, plans and prices" },
       "portalIntro": {
-        "es": "Portal privado para clientes registrados. Consultá tus evaluaciones, tu plan de alimentación, tus fotos, tus turnos y, si tenés un Premium activo, la renovación de tu pase.",
-        "en": "Private portal for registered clients. View assessments, your nutrition plan, photos and appointments, and renew your pass if you have an active Premium plan."
+        "es": "Portal privado para clientes registrados. Iniciá sesión para ver tus fotos de progreso, evaluaciones, plan de alimentación y turnos. Si tenés un Premium activo, también podés renovar el pase.",
+        "en": "Private portal for registered clients. Sign in to view your progress photos, assessments, nutrition plan and appointments. You can also renew your pass if you have an active Premium plan."
       },
       "pagos": {
         "es": "Los planes se pueden pagar en efectivo, con tarjeta o por transferencia. Los clientes Premium activos también pueden renovar su pase con Mercado Pago desde Mi Portal.",

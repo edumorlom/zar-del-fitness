@@ -15,9 +15,10 @@ test("le toca desde el día que se cumplen dos meses de su última evaluación",
   assert.equal(reminderDue({ ...base, last: null }, "2026-12-13", now), null);
 });
 
-test("uno por evaluación, incluso si ya se mandó con el plazo anterior", () => {
+test("uno por evaluación, sin repetir envíos", () => {
   assert.equal(reminderDue({ ...base, reminded: "2026-11-13" }, "2027-01-20", now), null);
   assert.equal(reminderDue({ ...base, reminded: "2026-12-13" }, "2027-01-20", now), null);
+  assert.equal(reminderDue({ ...base, reminded: base.last }, "2026-12-13", now), "2026-12-13");
   assert.equal(reminderDue({ ...base, reminded: "2026-10-05" }, "2026-12-13", now), "2026-12-13");
 });
 
@@ -49,7 +50,6 @@ test("el correo: saludo, cuándo fue, sus números contra la anterior y el botó
     today: "2026-12-13",
     last: { date: "2026-10-13", weight: 78.6, fat: 15.2 },
     prev: { date: "2026-09-10", weight: 80, fat: 16 },
-    legacy: false,
   });
   assert.equal(subject, "Es hora de tu nueva evaluación");
   assert.match(html, /Hola, Juan\. Ya pasaron 2 meses desde tu última evaluación, el 13 de octubre\./);
@@ -70,15 +70,7 @@ test("el correo: saludo, cuándo fue, sus números contra la anterior y el botó
   );
 });
 
-test("la primera evaluación, y la del portal anterior (sólo el peso, sin decir que es la primera)", () => {
-  const first = renderReminderEmail({ name: "Ana", today: "2026-11-13", last: { date: "2026-10-13", weight: 60, fat: 25 }, prev: null, legacy: false }).html;
+test("el correo identifica la primera evaluación", () => {
+  const first = renderReminderEmail({ name: "Ana", today: "2026-11-13", last: { date: "2026-10-13", weight: 60, fat: 25 }, prev: null }).html;
   assert.match(first, /Tu primera evaluación/);
-
-  const legacy = renderReminderEmail({ name: "Ana", today: "2026-11-13", last: { date: "2025-06-02", weight: 61.5, fat: null }, prev: null, legacy: true }).html;
-  assert.match(legacy, /Ya pasó más de un año desde tu última evaluación, el 2 de junio de 2025\./);
-  assert.match(emailText(legacy), /61,5 kg/);
-  assert.doesNotMatch(legacy, /% graso|Tu primera evaluación/);
-
-  const none = renderReminderEmail({ name: "Ana", today: "2026-11-13", last: { date: "2025-06-02", weight: null, fat: null }, prev: null, legacy: true }).html;
-  assert.doesNotMatch(none, /Estos fueron tus números|Peso/);
 });

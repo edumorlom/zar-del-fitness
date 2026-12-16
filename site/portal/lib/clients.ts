@@ -21,7 +21,7 @@ export const CONDITIONS = [
 
 export const BODY_TYPES = ["Ectomorfo", "Mesomorfo", "Endomorfo"] as const;
 
-const DUE_DAYS = 30;
+export const DUE_DAYS = 30;
 export const LATE_DAYS = 45;
 
 export type ControlStatus = "al-dia" | "por-vencer" | "atrasado" | "sin-control";
@@ -39,7 +39,7 @@ export function controlStatus(last: string | null, today: string): ControlStatus
   return d <= DUE_DAYS ? "al-dia" : d <= LATE_DAYS ? "por-vencer" : "atrasado";
 }
 
-/** Edad aproximada: del portal anterior vino la edad, no la fecha de nacimiento (se guarda el año). */
+/** Edad aproximada a partir del año de nacimiento. */
 export const age = (birthYear: number | null, today: string) => (birthYear ? Number(today.slice(0, 4)) - birthYear : null);
 
 export const bmi = (weightKg: number | null, heightCm: number | null) =>
@@ -51,7 +51,7 @@ export const fatMass = (c: Measured) => (c.weight_kg * c.body_fat_pct) / 100;
 
 /**
  * Las cuatro medidas que se siguen (los resultados, la evolución y las tablas): la masa magra y la grasa en kg salen del
- * peso y el % graso, como en el portal anterior. `better`: hacia dónde es mejorar (0: ni para un lado ni para el otro).
+ * peso y el % graso. `better`: hacia dónde es mejorar (0: ni para un lado ni para el otro).
  */
 export const BODY_STATS = [
   { key: "weight", label: "Peso", en: "Weight", unit: "kg", better: 0, delta: "kg", of: (c: Measured) => c.weight_kg },
@@ -85,7 +85,7 @@ export const MEASURES = [
 ] as const;
 
 export const measuresFor = (sex: "M" | "F" | null) => MEASURES.filter((m) => sex !== "M" || !("womenOnly" in m));
-// El plan de alimentación, en el orden del día. Los nombres salen del portal anterior (sumar-to-sqlite.mjs).
+// El plan de alimentación en el orden del día.
 export const MEALS = [
   { key: "breakfast", label: "Desayuno", en: "Breakfast" },
   { key: "morning_snack", label: "Colación de la mañana", en: "Morning snack" },

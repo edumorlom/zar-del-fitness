@@ -28,3 +28,12 @@ test("dashboard: cobertura, controles por semana, mejoras y por coach", () => {
   assert.equal(d.plans.find((p) => p.plan === "Premium")!.n, 1);
   assert.deepEqual(d.perCoach[0], { id: 7, name: "Zar", photo: null, clients: 4, coverage: 25, checkins30: 1, late: 1 });
 });
+
+test("el tablero no adelanta altas ni controles futuros de la misma semana", () => {
+  const row = { id: 1, plan: null, active: true, client_since: "2026-11-04", coach_id: null, coach_name: null, coach_photo: null,
+    last_date: null, last_fat: null, prev_fat: null };
+  const d = dashboard([row], [{ date: "2026-11-04", client_id: 1 }], "2026-11-03");
+  assert.equal(d.newLast, 0);
+  assert.equal(d.last30, 0);
+  assert.equal(d.weeks.at(-1)!.count, 0);
+});

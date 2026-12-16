@@ -10,6 +10,8 @@ const root = path.join(__dirname, "..");
 const nextConfig: NextConfig = {
   // El servidor con sólo lo que usa (server.js y sus node_modules), en .next/standalone/, para deploy/Dockerfile.
   output: "standalone",
+  // Una pestaña abierta durante un despliegue debe renovar sus chunks al navegar.
+  deploymentId: process.env.GITHUB_SHA,
   // Las URLs del sitio terminan en "/" (/blog/), como las tenía WordPress: así las conoce Google.
   trailingSlash: true,
   // …pero la redirección a la URL con "/" la hace proxy.ts, sólo en el sitio: las del portal (/clientes, /ingresar y

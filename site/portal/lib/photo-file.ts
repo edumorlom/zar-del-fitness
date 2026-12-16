@@ -24,7 +24,13 @@ export function imageType(bytes: Uint8Array): "jpg" | "png" | null {
 export const newPhotoKey = (externalId: string, collection: "progreso" | "perfil", photo: Photo) =>
   `alumnos/${externalId}/${collection}/${randomUUID()}.${photo.type}`;
 
+export function storedKey(url: string | null | undefined) {
+  const prefix = "/portal/archivos/";
+  const key = url?.startsWith(prefix) ? url.slice(prefix.length).split("?")[0] : null;
+  return key && FILE_KEY.test(key) ? key : null;
+}
+
 export function managedProfileKey(url: string | null | undefined) {
-  const key = url?.startsWith("/archivos/") ? url.slice("/archivos/".length) : null;
-  return key && FILE_KEY.exec(key)?.[2].startsWith("perfil/") ? key : null;
+  const key = storedKey(url);
+  return key && (key.includes("/perfil/") || key.includes("/foto.")) ? key : null;
 }

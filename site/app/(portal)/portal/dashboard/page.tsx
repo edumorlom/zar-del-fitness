@@ -10,7 +10,8 @@ import { Person } from "~/components/Person";
 import { homeOf, isTeam } from "~/lib/access";
 import { requireViewer } from "~/lib/auth";
 import { LATE_DAYS, STATUS_LABEL, type ControlStatus } from "~/lib/clients";
-import { checkinDates, getCoaches, listClients } from "~/lib/data";
+import { checkinDates, getCoaches, dashboardClients } from "~/lib/data";
+import { isRowId } from "~/lib/db";
 import { todayISO } from "~/lib/format";
 import { dashboard } from "~/lib/stats";
 
@@ -39,13 +40,16 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   if (!isTeam(viewer)) redirect(homeOf(viewer));
   const sp = await searchParams;
   const admin = viewer.scopes.includes("admin");
-  const coach = admin && sp.coach ? Number(sp.coach) : null;
-  const plan = sp.plan ?? "";
+  const coach = admin && isRowId(Number(sp.coach)) ? Number(sp.coach) : null;
+  const plan = typeof sp.plan === "string" ? sp.plan : "";
+  const lateFilters = new URLSearchParams({ estado: "atrasado" });
+  if (coach) lateFilters.set("coach", String(coach));
+  if (plan) lateFilters.set("plan", plan);
   const today = todayISO();
   const since = new Date(Date.parse(today) - 90 * 86_400_000).toISOString().slice(0, 10);
 
   const [rows, dates, coaches] = await Promise.all([
-    listClients(viewer, { coach, plan }),
+    dashboardClients(viewer, coach, plan),
     checkinDates(viewer, since, coach),
     admin ? getCoaches() : [],
   ]);
@@ -77,7 +81,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </ul>
           <p className="kpi__note">
             Midiendo a los {d.by["por-vencer"]} que están por vencer, la cobertura llega a <b>{d.coverageWithDue} %</b>. Los
-            atrasados son la lista de llamados: <Link href="/portal/clientes?estado=atrasado">verlos</Link>.
+            atrasados son la lista de llamados: <Link href={`/portal/clientes?${lateFilters}`}>verlos</Link>.
           </p>
         </Kpi>
         <Kpi label="Controles" sub="Últimos 30 días" value={d.last30} foot={<Delta now={d.last30} before={d.prev30} />} />
@@ -95,7 +99,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           value={d.by.atrasado}
           foot={
             <p className="kpi__foot">
-              <Link href="/portal/clientes?estado=atrasado">Ver la lista</Link>
+              <Link href={`/portal/clientes?${lateFilters}`}>Ver la lista</Link>
             </p>
           }
         />

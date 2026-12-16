@@ -20,16 +20,13 @@ const stat = (label: string, value: string, unit: string, diff: string) =>
     `${smallLabel(label)}<div style="padding-top:6px;${ANTON};font-size:40px;line-height:46px;color:#ffffff">${value}<span style="font-size:20px;color:#dcdcdc"> ${unit}</span></div>${diff ? `<div style="padding-top:4px;${F};font-size:14px;line-height:22px;color:#a3a3a3">${diff}</div>` : ""}`
   )}</td>`;
 
-type Numbers = { weight: number | null; fat: number | null };
+type Numbers = { weight: number; fat: number };
 
-export function statsRow(now: Numbers, prev: Numbers | null, since: string | undefined, first = "Tu primera evaluación") {
-  const diff = (n: number, before: number | null | undefined, unit: string) =>
-    prev ? change(n, before ?? undefined, unit, since) : first;
+export function statsRow(now: Numbers, prev: Numbers | null, since: string | undefined) {
   const stats = [
-    now.weight !== null && stat("Peso", num(now.weight), "kg", diff(now.weight, prev?.weight, "kg")),
-    now.fat !== null && stat("% graso", num(now.fat), "%", diff(now.fat, prev?.fat, "puntos")),
-  ].filter(Boolean);
-  if (!stats.length) return "";
+    stat("Peso", num(now.weight), "kg", change(now.weight, prev?.weight, "kg", since)),
+    stat("% graso", num(now.fat), "%", change(now.fat, prev?.fat, "puntos", since)),
+  ];
   return bandRow(`<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>\n${stats.join("\n")}\n</tr></table>`);
 }
 

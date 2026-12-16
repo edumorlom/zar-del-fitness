@@ -1,6 +1,7 @@
 import { daysBetween } from "~/lib/calendar";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isRowId } from "~/lib/db";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { addCheckin, deleteCheckin, saveDiet } from "~/checkin-actions";
@@ -38,7 +39,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 export default async function ClientPage({ params }: { params: Promise<{ id: string }> }) {
   const viewer = await requireViewer();
   const id = Number((await params).id);
-  if (!Number.isInteger(id)) notFound();
+  if (!isRowId(id)) notFound();
   const client = await getClient(id);
   if (!client || !canManage(viewer, client)) notFound();
   const admin = viewer.scopes.includes("admin");
@@ -52,8 +53,8 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
 
   const today = todayISO();
   const last = checkins[checkins.length - 1];
-  const lastDate = last?.date ?? client.legacy_last_checkin;
-  const lastWeight = last?.weight_kg ?? client.legacy_last_weight;
+  const lastDate = last?.date ?? null;
+  const lastWeight = last?.weight_kg ?? null;
   const st = controlStatus(lastDate, today);
   const passLeft = client.pass_expires ? daysBetween(today, client.pass_expires) : null;
   const years = age(client.birth_year, today);
@@ -215,7 +216,6 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
           <h2 className="card-title">Histórico</h2>
           <p className="kpi__sub">
             {checkins.length} {checkins.length === 1 ? "evaluación cargada" : "evaluaciones cargadas"}
-            {!checkins.length && client.legacy_last_checkin && ` · en el portal anterior, la última fue el ${shortDate(client.legacy_last_checkin)}${client.legacy_last_weight ? ` (${num(client.legacy_last_weight)} kg)` : ""}`}
           </p>
           {checkins.length > 0 && (
             <>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isRowId } from "~/lib/db";
 import { notFound } from "next/navigation";
 import { updateCheckin } from "~/checkin-actions";
 import { AdminShell, PageHead } from "~/components/AdminShell";
@@ -17,7 +18,7 @@ export default async function EditCheckinPage({ params }: { params: Promise<{ id
   const { id: rawId, evaluacion } = await params;
   const id = Number(rawId);
   const checkinId = Number(evaluacion);
-  if (!Number.isInteger(id) || !Number.isInteger(checkinId)) notFound();
+  if (!isRowId(id) || !isRowId(checkinId)) notFound();
   const [client, found] = await Promise.all([getClient(id), getCheckin(checkinId)]);
   if (!client || !found || found.clientId !== client.id || !canManage(viewer, client)) notFound();
 

@@ -18,6 +18,7 @@ export async function sendMail(mail: { to: string; subject: string; html: string
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(15000),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: "Zar del Fitness <no-reply@zardelfitness.com.ar>", ...mail, to: [mail.to] }),
     });

@@ -20,6 +20,7 @@ export function InstagramFeed({ profile, text, lang, initialPosts }: Props) {
   const [posts, setPosts] = useState(initialPosts);
   const hasPosts = posts.length > 0;
   const hadPosts = useRef(hasPosts);
+  const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ previous: false, next: false });
   const dates = new Intl.DateTimeFormat(locales[lang].intl, {
@@ -36,8 +37,16 @@ export function InstagramFeed({ profile, text, lang, initialPosts }: Props) {
         // El enlace al perfil y la selección manual también funcionan sin conexión a la API.
       }
     }
-    void load();
-    return () => controller.abort();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void load();
+    }, { rootMargin: "1000px" });
+    observer.observe(section.current!);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
 
   useEffect(() => {
@@ -72,7 +81,7 @@ export function InstagramFeed({ profile, text, lang, initialPosts }: Props) {
   }
 
   return (
-    <section className={styles.feed} id="instagram" aria-labelledby="instagram-title">
+    <section ref={section} className={styles.feed} id="instagram" aria-labelledby="instagram-title">
       <div className="container">
         <header className={styles.header}>
           <h2 id="instagram-title" className="h2 h2--sm">

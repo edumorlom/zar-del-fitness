@@ -47,6 +47,7 @@ export function signedUrl(bucket: Bucket, key: string, now = new Date(), expires
 export async function putObject(bucket: Bucket, key: string, body: Uint8Array<ArrayBuffer>, contentType: string) {
   const res = await fetch(signedUrl(bucket, key, new Date(), 300, "PUT"), {
     method: "PUT",
+    signal: AbortSignal.timeout(30000),
     body,
     headers: { "Content-Type": contentType },
   });
@@ -54,6 +55,6 @@ export async function putObject(bucket: Bucket, key: string, body: Uint8Array<Ar
 }
 
 export async function deleteObject(bucket: Bucket, key: string) {
-  const res = await fetch(signedUrl(bucket, key, new Date(), 300, "DELETE"), { method: "DELETE" });
+  const res = await fetch(signedUrl(bucket, key, new Date(), 300, "DELETE"), { method: "DELETE", signal: AbortSignal.timeout(10000) });
   if (!res.ok && res.status !== 404) throw new Error(`Bucket DELETE ${key}: ${res.status} ${await res.text()}`);
 }

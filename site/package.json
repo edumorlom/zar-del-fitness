@@ -11,7 +11,8 @@
     "start": "node .next/standalone/site/server.js",
     "lint": "eslint",
     "test": "node --test lib/*.test.ts portal/*/*.test.ts",
-    "check": "npm run lint && npm test && npm run build"
+    "check": "npm run lint && npm test && npm run build",
+    "test:db": "node --conditions=react-server --test scripts/portal-db.test.mjs"
   },
   "dependencies": {
     "@clerk/localizations": "4.24.8",

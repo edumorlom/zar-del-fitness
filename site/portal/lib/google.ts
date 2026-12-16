@@ -41,6 +41,7 @@ async function call(method: string, path: string, body?: unknown, connection: Pi
   try {
     const res = await fetch(`${API}${path}`, {
       method,
+      signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${t.token}`, "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,
       cache: "no-store",
