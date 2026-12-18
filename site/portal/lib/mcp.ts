@@ -2,9 +2,8 @@ import "server-only";
 // La identidad la proporciona el servidor del agente. Las herramientas exponen sólo los datos de la ficha que ve el cliente.
 import gimnasio from "@db/gimnasio.json";
 import horarios from "@db/horarios.json";
-import { McpServer, type ToolCallback } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer, type ToolAnnotations, type ToolCallback } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import { tools } from "./mcp-tools";
 import { programContent } from "@/lib/programs";
 import { getClient, getDiet, recentMeasurements } from "./data";
@@ -51,9 +50,9 @@ export function portalMcp() {
   function register<Shape extends z.ZodRawShape>(
     name: keyof typeof tools,
     config: { inputSchema: Shape; annotations: ToolAnnotations },
-    handle: ToolCallback<Shape>,
+    handle: ToolCallback<z.ZodObject<Shape>>,
   ) {
-    server.registerTool(name, { ...tools[name], ...config }, handle);
+    server.registerTool(name, { ...tools[name], ...config, inputSchema: z.object(config.inputSchema) }, handle);
   }
   const readOnly = { readOnlyHint: true, openWorldHint: false };
 
