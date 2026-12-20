@@ -1,5 +1,27 @@
 [
   {
+    "id": "que-cuerpo-premia-el-fisicoculturismo",
+    "video": "https://www.youtube.com/watch?v=IoXJtEUJsfE",
+    "fecha": "2026-12-20",
+    "duracion": "47:46",
+    "invitado": "Pablo Staffolarini",
+    "titulo": { "es": "¿Qué cuerpo premia el fisicoculturismo?", "en": "What kind of body does bodybuilding reward?" },
+    "descripcion": {
+      "es": "Con Pablo Staffolarini, IFBB Pro: tamaño, simetría, estética y límites. Las exigencias, los criterios y la realidad del fisicoculturismo competitivo.",
+      "en": "With Pablo Staffolarini, IFBB Pro: size, symmetry, aesthetics and limits. The demands, the judging criteria and the reality of competitive bodybuilding."
+    },
+    "resumen": {
+      "es": [
+        "¿Se premia el tamaño muscular, la simetría, la estética o la capacidad de llevar el cuerpo al límite? En este episodio de Detrás del Espejo conversamos con Pablo Staffolarini, atleta profesional IFBB Pro, sobre las exigencias, los criterios y la realidad del fisicoculturismo competitivo.",
+        "Una conversación honesta, profunda y sin filtros, que nos invita a mirar más allá del físico."
+      ],
+      "en": [
+        "Is it muscle size that gets rewarded, symmetry, aesthetics or the ability to push the body to its limit? In this episode of Detrás del Espejo we talk with Pablo Staffolarini, an IFBB Pro athlete, about the demands, the judging criteria and the reality of competitive bodybuilding.",
+        "An honest, deep and unfiltered conversation that invites us to look beyond the physique."
+      ]
+    }
+  },
+  {
     "id": "el-precio-oculto-de-un-cuerpo-perfecto",
     "video": "https://www.youtube.com/watch?v=WsSOBVA4r4A",
     "fecha": "2026-12-12",
