@@ -1,5 +1,27 @@
 [
   {
+    "id": "el-precio-oculto-de-un-cuerpo-perfecto",
+    "video": "https://www.youtube.com/watch?v=WsSOBVA4r4A",
+    "fecha": "2026-12-12",
+    "duracion": "41:54",
+    "invitado": "@nelsonfitcoach",
+    "titulo": { "es": "El precio oculto de un cuerpo perfecto", "en": "The hidden price of a perfect body" },
+    "descripcion": {
+      "es": "Con @nelsonfitcoach, licenciado en nutrición y atleta: los límites de la disciplina, la obsesión estética, la farmacología y el precio del fisicoculturismo.",
+      "en": "With @nelsonfitcoach, nutritionist and athlete: the limits of discipline, the obsession with aesthetics, drugs and the real price of bodybuilding."
+    },
+    "resumen": {
+      "es": [
+        "¿Cuánto estarías dispuesto a sacrificar por alcanzar el físico de tus sueños? En este episodio de Detrás del Espejo conversamos con @nelsonfitcoach, licenciado en nutrición, entrenador y atleta, sobre los límites de la disciplina, la obsesión por la estética, la farmacología y el precio físico y emocional del fisicoculturismo.",
+        "Un mano a mano sin filtros, donde cuestionamos aquello que la industria del fitness no siempre se atreve a mostrar. Porque detrás de un cuerpo admirable existe una historia que no todos conocen."
+      ],
+      "en": [
+        "How much would you be willing to sacrifice to reach the body of your dreams? In this episode of Detrás del Espejo we talk with @nelsonfitcoach, a nutritionist, coach and athlete, about the limits of discipline, the obsession with aesthetics, performance drugs and the physical and emotional price of bodybuilding.",
+        "An unfiltered one-on-one conversation that questions what the fitness industry does not always dare to show. Because behind an admirable body there is a story not everyone knows."
+      ]
+    }
+  },
+  {
     "id": "la-inteligencia-artificial-nos-hara-inutiles",
     "video": "https://www.youtube.com/watch?v=BcMRw0mKf9w",
     "fecha": "2026-11-15",
