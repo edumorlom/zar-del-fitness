@@ -103,6 +103,7 @@ export function portalMcp() {
           customer_id: c.id,
           nombre: c.name,
           nombre_de_pila: nombre,
+          correo: c.email,
           activo: c.active,
           plan: c.plan,
           cliente_desde: c.client_since,

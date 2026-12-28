@@ -9,7 +9,7 @@ export const tools = {
   },
   ver_cliente: {
     title: "Ficha del cliente",
-    description: "La ficha de la persona: nombre, plan, coach, desde cuándo es cliente, vencimiento del pase, próximo control y objetivo. Sin datos de salud.",
+    description: "La ficha de la persona: nombre, correo (con el que entra al portal; null si no tiene), plan, coach, desde cuándo es cliente, vencimiento del pase, próximo control y objetivo. Sin datos de salud.",
   },
   ver_evaluaciones: {
     title: "Evaluaciones del cliente",
