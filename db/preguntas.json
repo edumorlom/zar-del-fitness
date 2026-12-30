@@ -95,6 +95,16 @@
   },
   {
     "pregunta": {
+      "es": "¿Cuántas veces por semana puedo entrenar con los planes presenciales?",
+      "en": "How many times a week can I train with the in-person plans?"
+    },
+    "respuesta": {
+      "es": "Las que quieras. Con el Sistema Premium y el Sistema General Dirigido podés venir a entrenar todos los días que abre el gimnasio, de lunes a viernes, sin límite de veces por semana.",
+      "en": "As many as you like. With the Premium System and the Guided General System you can come and train every day the gym is open, Monday to Friday, with no weekly limit."
+    }
+  },
+  {
+    "pregunta": {
       "es": "¿Puedo pausar el Sistema Premium?",
       "en": "Can I pause the Premium System?"
     },
